@@ -1,0 +1,37 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Changes Around Us — Physical and Chemical",
+  "topic": "A Substance May Change in Appearance but Remain the Same",
+  "topicId": "ch5_appearance_same",
+  "experiment": "changes",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "Students Describing Changes",
+      "body": "Some students are describing changes they have seen:\n• \"I placed a cube of ice here half an hour ago. It has now become water!\"\n• \"A bud that I saw yesterday on this rose plant has become a flower today.\"\n• \"The bottle containing cold water is not cold anymore.\"\n• \"Yesterday, I saw some brown spots on a banana, but today it has more brown spots and a strong smell.\"\n\nThese students are describing some changes. What kinds of changes are they talking about?"
+    },
+    {
+      "template": "introduce",
+      "heading": "Activity 5.1: Let us Think and Reflect",
+      "body": "You might have observed various changes happening around you. Some of them are listed in Table 5.1; you may notice that something is changing in each case. Take a moment to reflect on the changes in each case. Record your observations in Table 5.1.\n\nTable 5.1 — Some changes observed around us: melting ice cubes; chopping vegetables; boiling water; making popcorn from corn; cutting a piece of paper; adding beetroot extract to water; burning wood; drying wet clothes; making small balls of dough; rolling small balls of dough into chapatis; and any other.\n\nYou might have noticed that these changes could be in the size, shape, smell, or other property of the substance or object. Can you think of some other changes that happen in your surroundings? Make a list of those changes too. We observe the changes occurring around us with the help of our senses of sight, smell, touch, hearing, and taste. Can we arrange these changes into categories? Let us try to answer this question.",
+      "imageCaption": "Table 5.1: Some changes observed around us"
+    },
+    {
+      "template": "fill_table",
+      "heading": "Table 5.1: Some changes observed around us",
+      "rows": []
+    },
+    {
+      "template": "introduce",
+      "heading": "5.1 Appearance Changes, Substance Stays — Activity 5.2",
+      "body": "Activity 5.2: Let us create and discuss —\nA. Creating some objects with paper: Take a few sheets of paper and fold them to create new objects (Fig. 5.1). Do you get the same paper back when you unfold these objects?\nB. Playing with a balloon: Take a balloon and inflate it. Now, loosen your grip and let the air escape out. Do you get the uninflated balloon back? Take another balloon; inflate it and grip the opening tightly. Now, prick it with a pin. (Caution: be careful while using a pin.) What happens? Will you be able to get the uninflated balloon back?\nC. Crushing a piece of chalk: Crush a small piece of chalk into powder. Can you get the chalk piece back from the powder?\n\nIs there any similarity in the changes listed in A, B, and C?",
+      "imageCaption": "Fig. 5.1: Objects made from paper"
+    },
+    {
+      "template": "introduce",
+      "heading": "Physical Changes",
+      "body": "During all these changes, materials, such as the paper, the rubber sheet of the balloon, and the chalk, remained the same, though their appearances (shape or size) may have changed. You may also recall from the Grade 6 Science textbook Curiosity that water can exist in different states (solid, liquid, and gas), and can change from one state to another.\n\nIn all these cases, although we observe a change in the appearance, no new substance is formed. Such changes in which only physical properties like shape, size, and state of substances change are called physical changes.\n\nLet us explore a different type of change."
+    }
+  ]
+}

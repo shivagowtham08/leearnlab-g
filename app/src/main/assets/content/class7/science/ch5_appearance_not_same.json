@@ -1,0 +1,27 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Changes Around Us — Physical and Chemical",
+  "topic": "A Substance May Change in Appearance and Not Remain the Same",
+  "topicId": "ch5_appearance_not_same",
+  "experiment": "changes",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "5.2 Appearance Changes and Substance Changes — Activity 5.3",
+      "body": "Activity 5.3: Let us explore — Take two glass tumblers or small transparent bottles. Mark them A and B. Fill one-fourth of glass tumbler A with tap water and one-fourth of glass tumbler B with lime water. Now, blow air (exhale) into each glass tumbler, one at a time, using separate straws (Fig. 5.2) and observe them. (Caution: do not suck the water or lime water while doing this.) Do you notice any changes?",
+      "imageCaption": "Fig. 5.2: Blowing air in (a) tap water; (b) lime water"
+    },
+    {
+      "template": "introduce",
+      "heading": "A New Substance is Formed — Chemical Change",
+      "body": "In glass tumbler A, blowing air into water creates bubbles only, and there is no change in the appearance of the water. In glass tumbler B, blowing air into lime water creates bubbles, and turns the lime water milky (or cloudy). If we leave it for some time, a white substance settles at the bottom of the glass tumbler, indicating something new has formed. Such changes, in which one or more new substances are formed, are called chemical changes. New substances are formed through a process called chemical reaction. In this case, carbon dioxide from the air you breathe out (exhale) reacts with lime water, and forms a new white-coloured substance (calcium carbonate) that is insoluble in water. Therefore, the liquid in the bottle appears milky. Along with this a small amount of water is also formed. This formation of a new substance indicates a chemical change. The chemical reaction involved in this change can be represented in short form as a chemical equation:\n\nCalcium hydroxide (Lime water) + Carbon dioxide → Calcium carbonate (Insoluble substance) + Water\n\nThe turning of lime water milky is also used as a test for carbon dioxide."
+    },
+    {
+      "template": "introduce",
+      "heading": "Activity 5.4: Vinegar and Baking Soda",
+      "body": "Let us explore this with another activity using some substances from our kitchen.\n\nActivity 5.4: Let us experiment — Take a teaspoonful of vinegar or lemon juice in a test tube. Add a pinch of baking soda (sodium hydrogen carbonate) to it. What do you observe? You would hear a fizzing bubbling sound and see the gas bubbles forming. Pass this gas through freshly prepared lime water kept in another test tube, as shown in Fig. 5.3a. What do you observe? The lime water turns milky. What do you infer about the gas formed by mixing vinegar and baking soda? This indicates that the gas formed is carbon dioxide. This activity can also be performed using two small used bottles instead of test tubes and a flexible straw, as shown in Fig. 5.3b.\n\nSince a new substance, carbon dioxide, is formed in this reaction, we say that a chemical change has occurred here as well. It can be represented as —\nVinegar + Baking soda → Carbon dioxide + Other substances\n\nRepeat the above activity using baking soda and water. Do you observe any bubble formation? Is this a physical or a chemical change?",
+      "imageCaption": "Fig. 5.3: Reaction of vinegar and baking soda"
+    }
+  ]
+}

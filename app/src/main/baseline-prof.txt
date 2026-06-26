@@ -1,0 +1,29 @@
+# Baseline profile (human-readable format).
+#
+# AGP packages this into the APK as assets/dexopt/baseline.prof; the
+# profileinstaller dependency applies it at install time, so the listed code is
+# AOT-compiled on first launch instead of being JIT-warmed over many runs.
+#
+# This is a hand-written STARTER profile (broad wildcards over the app + the
+# Compose hot paths). It already helps, but the most effective profile is one
+# MEASURED on a device — see BASELINE_PROFILE.md to generate and replace this.
+#
+# Flags: H = hot, S = startup, P = post-startup, L = include class.
+
+# ── App code: startup + render path ─────────────────────────────────────────
+HSPLcom/learnlab/g/**;->**(**)**
+Lcom/learnlab/g/**;
+
+# ── Jetpack Compose runtime / UI / foundation / material3 ────────────────────
+HSPLandroidx/compose/runtime/**;->**(**)**
+Landroidx/compose/runtime/**;
+HSPLandroidx/compose/ui/**;->**(**)**
+Landroidx/compose/ui/**;
+HSPLandroidx/compose/foundation/**;->**(**)**
+Landroidx/compose/foundation/**;
+HSPLandroidx/compose/animation/**;->**(**)**
+Landroidx/compose/animation/**;
+HSPLandroidx/compose/material3/**;->**(**)**
+Landroidx/compose/material3/**;
+HSPLandroidx/navigation/**;->**(**)**
+Landroidx/navigation/**;

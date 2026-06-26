@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Neutralisation Lab · Interactive</title>
+<link rel="stylesheet" href="fonts.css"><!-- bundled offline fonts (no internet needed) -->
+<style>
+  :root{
+    --bg0:#0c0907; --bg1:#16100a; --bg2:#1d150c;
+    --surface:rgba(38,28,15,.62); --surface-2:rgba(26,19,11,.78); --card:rgba(34,25,13,.7);
+    --txt:#f5ead7; --txt-2:#c0ad88; --txt-3c:#8a7a5d;
+    --line:rgba(255,232,190,.10); --line-2:rgba(255,232,190,.16);
+    --amber:#f0a92b; --amber-2:#ffc24d; --amber-deep:#b9781a; --amber-ink:#2a1c06;
+    --red:#e0596a; --red-2:#ff8a9b; --red-soft:rgba(224,89,106,.16);
+    --blue:#6f8cf0; --blue-2:#9fb4ff; --blue-soft:rgba(111,140,240,.16);
+    --pur:#9b8ee0; --pur-2:#c3b9f5; --pur-soft:rgba(155,142,224,.18);
+    --glow:rgba(240,169,43,.6);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    font-family:'Hanken Grotesk',sans-serif;color:var(--txt);
+    background:
+      radial-gradient(1100px 540px at 50% -10%, rgba(240,169,43,.18) 0%, transparent 58%),
+      radial-gradient(800px 600px at 100% 110%, rgba(185,120,26,.14) 0%, transparent 55%),
+      linear-gradient(180deg,var(--bg1),var(--bg0));
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding:8px clamp(8px,1.4vw,16px);overflow:hidden;
+  }
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");}
+  .wrap{position:relative;z-index:1;width:100%;height:100%;max-width:none;margin:0 auto;display:flex;flex-direction:column;min-height:0}
+
+  /* ===== header ===== */
+  .topline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px;flex:0 0 auto}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:23px;
+    background:radial-gradient(circle at 35% 28%, #3a2a12, #1c1408);border:1.5px solid var(--amber);color:var(--amber-2);
+    box-shadow:0 8px 20px -6px rgba(240,169,43,.5), inset 0 1px 0 rgba(255,210,120,.25)}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.4rem,3.1vw,2.1rem);margin:2px 0 0;line-height:1;letter-spacing:-.012em;color:var(--txt)}
+  h1 em{font-style:italic;font-weight:500;color:var(--amber-2)}
+  .controls{display:flex;gap:9px;flex-wrap:wrap}
+  .btn{font-family:'Hanken Grotesk';font-weight:700;font-size:.82rem;cursor:pointer;border:1px solid var(--line-2);
+    background:var(--surface);color:var(--txt);padding:10px 15px;border-radius:12px;transition:.16s}
+  .btn:hover{border-color:var(--amber);color:var(--amber-2);transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px)}
+
+  /* ===== 16:9 stage ===== */
+  .stage-fit{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+  .stage{position:relative;flex:1 1 auto;height:100%;width:100%;max-width:100%;max-height:100%;min-height:0;
+    border-radius:22px;overflow:hidden;border:1px solid var(--line-2);touch-action:none;isolation:isolate;
+    background:linear-gradient(180deg,#1a130b 0%, #140e08 60%, #0e0a06 100%);
+    box-shadow:0 40px 90px -34px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,210,120,.06)}
+  .stage::before{content:"";position:absolute;left:50%;top:-12%;width:760px;height:620px;transform:translateX(-50%);pointer-events:none;
+    background:radial-gradient(closest-side, rgba(255,205,120,.30), rgba(255,190,90,.10) 45%, transparent 72%);filter:blur(4px)}
+  .stage::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:22px;
+    box-shadow:inset 0 0 160px 30px rgba(0,0,0,.45), inset 0 0 60px 0 rgba(0,0,0,.25)}
+  .world{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:top left;will-change:transform}
+
+  /* bench */
+  .counter{position:absolute;left:0;top:560px;width:1280px;height:160px;background:linear-gradient(180deg,#271a0d 0%, #160f08 100%)}
+  .counter::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;
+    background:linear-gradient(90deg,transparent,rgba(255,190,90,.55),transparent);box-shadow:0 0 14px rgba(240,169,43,.4)}
+  .counter::after{content:"";position:absolute;left:0;top:3px;width:100%;height:60px;background:linear-gradient(180deg,rgba(255,190,90,.06),transparent)}
+
+  /* ===== apparatus ===== */
+  .rack{position:absolute;left:0;top:0;pointer-events:none}
+  .tube{position:absolute;left:556px;top:300px;width:72px;height:266px;z-index:5}
+  .tube svg{filter:drop-shadow(0 16px 16px rgba(0,0,0,.5))}
+  .heatglow{position:absolute;left:512px;top:360px;width:160px;height:200px;border-radius:50%;z-index:4;opacity:0;pointer-events:none;
+    background:radial-gradient(circle, rgba(255,150,80,.5), transparent 68%);filter:blur(6px)}
+  .dropper{position:absolute;left:552px;top:100px;width:80px;height:210px;z-index:9;cursor:pointer;transition:transform .15s ease}
+  .dropper svg{display:block;filter:drop-shadow(0 14px 12px rgba(0,0,0,.55))}
+  .dropper:hover{transform:translateY(-3px)}
+  .bulb{transform-origin:40px 12px;transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
+  .dropper.squeeze .bulb{transform:scaleY(.72)}
+  .tlabel{position:absolute;left:470px;top:576px;width:244px;text-align:center;
+    font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,228,176,.85)}
+  .dlabel{position:absolute;left:492px;top:62px;width:200px;text-align:center;
+    font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-2)}
+
+  /* falling drop + swirl */
+  .ndrop{position:absolute;width:14px;height:19px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;z-index:20;opacity:0;
+    background:linear-gradient(180deg,#eef5f1,#cfe0d8);box-shadow:inset -2px -2px 4px rgba(0,0,0,.18),0 0 10px rgba(220,235,228,.6)}
+  .swirl{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:12;will-change:transform,opacity}
+  .ripple-ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.7);pointer-events:none;opacity:0;z-index:13}
+  @keyframes ringgo{0%{opacity:.8;transform:scale(.3)}100%{opacity:0;transform:scale(2.2)}}
+
+  .endbadge{position:absolute;z-index:60;display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;
+    font-family:'Space Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;
+    transform:translate(-50%,0) scale(.6);opacity:0;white-space:nowrap;pointer-events:none;
+    color:var(--pur-2);background:var(--pur-soft);border:1px solid var(--pur);box-shadow:0 12px 30px -8px rgba(0,0,0,.7)}
+  .endbadge.go{animation:endpop 2.2s cubic-bezier(.2,1.2,.4,1) forwards}
+  @keyframes endpop{0%{opacity:0;transform:translate(-50%,0) scale(.6)}14%{opacity:1;transform:translate(-50%,-16px) scale(1.06)}
+    24%{transform:translate(-50%,-18px) scale(1)}82%{opacity:1;transform:translate(-50%,-20px) scale(1)}100%{opacity:0;transform:translate(-50%,-34px) scale(.96)}}
+  .spark{position:absolute;width:7px;height:7px;pointer-events:none;z-index:59}
+
+  /* ===== left readout rail ===== */
+  .rail{position:absolute;left:0;top:0;bottom:0;z-index:48;width:clamp(264px,27%,348px);
+    display:flex;flex-direction:column;background:linear-gradient(180deg,#1b130b,#110b06);
+    border-right:1px solid var(--line-2);box-shadow:18px 0 50px -28px rgba(0,0,0,.85)}
+  .rail-head{padding:14px 16px 12px;border-bottom:1px solid var(--line);flex:none}
+  .rail-title{font-family:'Fraunces',serif;font-weight:600;font-size:1.12rem;color:var(--txt);display:flex;align-items:center;gap:8px;line-height:1}
+  .rail-sub{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-top:6px}
+  .rail-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 15px 16px;display:flex;flex-direction:column;gap:14px}
+
+  .status-card{border:1px solid var(--line-2);background:var(--card);border-radius:16px;padding:16px;transition:border-color .4s}
+  .st-word{font-family:'Fraunces',serif;font-weight:700;font-size:2.1rem;line-height:1;letter-spacing:-.01em}
+  .st-mean{font-size:.94rem;color:var(--txt-2);line-height:1.42;margin-top:8px}
+  .status-card.acidic{border-color:rgba(224,89,106,.5)} .status-card.acidic .st-word{color:var(--red-2)}
+  .status-card.neutral{border-color:var(--pur)} .status-card.neutral .st-word{color:var(--pur-2)}
+  .status-card.basic{border-color:rgba(111,140,240,.5)} .status-card.basic .st-word{color:var(--blue-2)}
+
+  .uscale{position:relative;height:14px;border-radius:999px;
+    background:linear-gradient(90deg,#cc3a50 0%, #d4607f 30%, #9b8ee0 50%, #6f8cf0 70%, #4a63d4 100%)}
+  .umark{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #fff;
+    transform:translate(-50%,-50%);transition:left .45s cubic-bezier(.3,1,.4,1),border-color .4s;box-shadow:0 2px 9px rgba(0,0,0,.55)}
+  .uends{display:flex;justify-content:space-between;margin-top:8px;font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700}
+  .uends .a{color:var(--red-2)} .uends .n{color:var(--pur-2)} .uends .b{color:var(--blue-2)}
+
+  .eqn{border:1px solid var(--line-2);background:var(--surface);border-radius:14px;padding:12px 13px;text-align:center}
+  .eqn .r{font-family:'Fraunces',serif;font-size:1rem;color:var(--txt);line-height:1.3}
+  .eqn .r b{color:var(--pur-2);font-weight:700}
+  .eqn .note{font-size:.74rem;color:var(--txt-3c);margin-top:5px}
+
+  .stat{border:1px solid var(--line-2);border-radius:13px;padding:11px 13px;background:var(--surface);display:flex;align-items:baseline;gap:10px}
+  .stat .v{font-family:'Fraunces',serif;font-weight:700;font-size:1.5rem;line-height:1;color:var(--txt)}
+  .stat .l{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt-2)}
+
+  .acts{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+  .act{position:relative;display:flex;align-items:center;gap:11px;width:100%;text-align:left;cursor:pointer;font-family:inherit;color:inherit;
+    border:1px solid var(--line-2);background:var(--surface);border-radius:14px;padding:14px;transition:transform .14s,border-color .14s,box-shadow .14s}
+  .act:hover{transform:translateX(2px);border-color:var(--amber)}
+  .act:active{transform:scale(.98)}
+  .act .ico{width:32px;height:32px;border-radius:9px;flex:none;display:grid;place-items:center;font-size:16px;border:1px solid var(--line-2)}
+  .act .tx{flex:1 1 auto}
+  .act .tx .n{font-family:'Hanken Grotesk';font-weight:800;font-size:1rem;color:var(--txt);display:block}
+  .act .tx .s{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;color:var(--txt-3c);margin-top:2px;display:block}
+  .act.base{border-color:rgba(111,140,240,.5);background:linear-gradient(180deg,rgba(111,140,240,.14),rgba(111,140,240,.04))}
+  .act.base .ico{border-color:var(--blue);color:var(--blue-2)}
+  .act.base:hover{border-color:var(--blue-2);box-shadow:0 0 22px -6px rgba(111,140,240,.5)}
+  .act.acid .ico{border-color:var(--red);color:var(--red-2)}
+  .act.acid:hover{border-color:var(--red-2);box-shadow:0 0 22px -6px rgba(224,89,106,.5)}
+  .busy .act{pointer-events:none;opacity:.55}
+
+  /* ===== demo caption ===== */
+  .demo-caption{position:absolute;left:calc(50% + 130px);top:60px;z-index:90;display:none;align-items:center;gap:11px;max-width:56%;
+    background:rgba(12,9,6,.94);border:1px solid var(--line-2);padding:12px 18px;border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);transform:translateX(-50%)}
+  .demo-caption.show{display:flex}
+  .dc-badge{font-family:'Space Mono',monospace;font-weight:700;font-size:.58rem;letter-spacing:.14em;color:var(--amber-ink);
+    background:linear-gradient(135deg,var(--amber-2),var(--amber));padding:5px 9px;border-radius:7px;flex:none}
+  #demoCapTxt{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:500;color:var(--txt);line-height:1.35}
+
+  /* ===== intro overlay ===== */
+  .intro{position:absolute;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:14px;
+    background:radial-gradient(800px 460px at 50% 0%,rgba(240,169,43,.16),transparent 60%),rgba(0,0,0,.66);transition:opacity .4s}
+  .intro.hide{opacity:0;pointer-events:none}
+  .intro-card{position:relative;width:min(820px,94%);max-height:94%;overflow:hidden;border-radius:24px;padding:18px clamp(16px,2.4vw,28px);
+    background:linear-gradient(180deg,#1f160c,#140e08);border:1px solid var(--line-2);display:flex;flex-direction:column;
+    box-shadow:0 50px 100px -34px rgba(0,0,0,.85), 0 0 80px -20px rgba(240,169,43,.2);animation:pop .45s cubic-bezier(.2,1.2,.4,1)}
+  @keyframes pop{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  .intro-eyebrow{font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);flex:0 0 auto}
+  .intro-card h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.3rem,2.6vw,1.8rem);margin:3px 0 8px;letter-spacing:-.012em;color:var(--txt);flex:0 0 auto}
+  .intro-card h2 span{font-style:italic;color:var(--amber-2)}
+  .intro-aim{color:var(--txt-2);font-size:.95rem;line-height:1.5;margin-bottom:14px;flex:0 0 auto}
+  .intro-aim b{color:var(--txt)}
+  .steps3{display:flex;flex-direction:column;gap:11px;flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:4px}
+  .s3{display:flex;gap:13px;align-items:center;border:1px solid var(--line-2);background:var(--surface);border-radius:14px;padding:13px 15px}
+  .s3 .d{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:20px}
+  .s3.red .d{background:rgba(224,89,106,.18);border:1px solid var(--red)} .s3.blue .d{background:rgba(111,140,240,.18);border:1px solid var(--blue)} .s3.back .d{background:rgba(240,169,43,.16);border:1px solid var(--amber)}
+  .s3 p{margin:0;font-size:.92rem;color:var(--txt-2);line-height:1.4} .s3 p b{color:var(--txt);font-weight:700}
+  .intro-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);flex:0 0 auto}
+  .bigbtn{flex:1;min-width:150px;font-family:'Fraunces',serif;font-weight:600;font-size:.98rem;cursor:pointer;border-radius:14px;padding:13px 16px;border:1px solid var(--line-2);background:var(--surface);color:var(--txt);transition:.16s}
+  .bigbtn:hover{transform:translateY(-2px);border-color:var(--amber);color:var(--amber-2)}
+  .bigbtn.primary{border:none;color:var(--amber-ink);background:linear-gradient(135deg,var(--amber-2),var(--amber-deep));box-shadow:0 14px 30px -8px rgba(240,169,43,.55)}
+
+  .toast{position:absolute;left:calc(50% + 130px);bottom:24px;transform:translateX(-50%) translateY(20px);background:rgba(12,9,6,.95);
+    color:var(--txt);padding:12px 20px;border-radius:13px;font-family:'Hanken Grotesk';font-size:.92rem;font-weight:600;
+    opacity:0;pointer-events:none;transition:.3s;z-index:120;border:1px solid var(--line-2);box-shadow:0 16px 34px -10px rgba(0,0,0,.7)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .touchwave{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;z-index:70;
+    background:radial-gradient(circle,rgba(255,210,140,.5),transparent 70%);animation:tw .5s ease-out forwards}
+  @keyframes tw{from{opacity:.8;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="bulbg" cx="36%" cy="26%" r="80%">
+    <stop offset="0" stop-color="#ff9d7d"/><stop offset="40%" stop-color="#e1543f"/><stop offset="100%" stop-color="#902d22"/>
+  </radialGradient>
+  <linearGradient id="glassg" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="rgba(255,240,210,.55)"/><stop offset="22%" stop-color="rgba(120,110,90,.10)"/>
+    <stop offset="55%" stop-color="rgba(40,32,20,.18)"/><stop offset="82%" stop-color="rgba(80,68,46,.14)"/>
+    <stop offset="100%" stop-color="rgba(255,220,150,.22)"/>
+  </linearGradient>
+  <linearGradient id="streak" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset="55%" stop-color="rgba(255,255,255,.16)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+  </linearGradient>
+  <linearGradient id="lqd" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="rgba(255,255,255,.24)"/><stop offset="16%" stop-color="rgba(255,255,255,0)"/>
+    <stop offset="66%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="rgba(0,0,0,.32)"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7a5326"/><stop offset="20%" stop-color="#6a451f"/><stop offset="100%" stop-color="#3f2913"/>
+  </linearGradient>
+  <linearGradient id="woodTop" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9a6f38"/><stop offset="100%" stop-color="#6a451f"/>
+  </linearGradient>
+</defs></svg>
+
+<div class="wrap">
+  <div class="topline">
+    <div class="brand">
+      <button class="btn" style="font-size:1.15rem;padding:9px 14px;line-height:1" onclick="window.LearnLab&&LearnLab.exit()" aria-label="Back" title="Back to lesson">&#8592;</button>
+      <div class="logo">&#129514;</div>
+      <div>
+        <div class="eyebrow">Grade 7 Science · Activity 2.7</div>
+        <h1>Neutralisation <em>Lab</em></h1>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="guideBtn">&#128218; Guide</button>
+      <button class="btn" id="soundBtn">&#128266; Sound</button>
+      <button class="btn" id="resetBtn">&#8634; Reset</button>
+    </div>
+  </div>
+
+  <div class="stage-fit">
+  <div class="stage" id="stage">
+
+    <!-- ===== left readout rail ===== -->
+    <aside class="rail" id="rail">
+      <div class="rail-head">
+        <div class="rail-title">&#9879; Neutralisation</div>
+        <div class="rail-sub">Add lime water to the acid</div>
+      </div>
+      <div class="rail-body">
+        <div class="status-card acidic" id="statusCard">
+          <div class="st-word" id="stWord">Acidic</div>
+          <div class="st-mean" id="stMean">Lemon juice turned the blue litmus red. Add lime water.</div>
+        </div>
+
+        <div>
+          <div class="uscale"><div class="umark" id="uMark"></div></div>
+          <div class="uends"><span class="a">Red &middot; acid</span><span class="n">neutral</span><span class="b">Blue &middot; base</span></div>
+        </div>
+
+        <div class="eqn">
+          <div class="r">Acid + Base &rarr; <b>Salt + Water + Heat</b></div>
+          <div class="note">lime water neutralises the acid</div>
+        </div>
+
+        <div class="stat"><span class="v" id="dropsV">0</span><span class="l">Lime water drops added</span></div>
+
+        <div class="acts" id="acts">
+          <button class="act base" id="addBase" type="button">
+            <span class="ico">&#128167;</span>
+            <span class="tx"><span class="n">Add lime water</span><span class="s">a base &mdash; one drop in</span></span>
+          </button>
+          <button class="act acid" id="addAcid" type="button">
+            <span class="ico">&#127819;</span>
+            <span class="tx"><span class="n">Add lemon juice</span><span class="s">an acid &mdash; tip it back</span></span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="world" id="world">
+      <div class="counter"></div>
+
+      <!-- wooden test-tube stand -->
+      <svg class="rack" viewBox="0 0 1280 720" width="1280" height="720">
+        <rect x="500" y="544" width="184" height="20" rx="6" fill="url(#wood)"/>
+        <rect x="500" y="544" width="184" height="5" rx="2.5" fill="url(#woodTop)"/>
+        <ellipse cx="592" cy="564" rx="96" ry="6" fill="rgba(0,0,0,.45)"/>
+        <rect x="508" y="470" width="14" height="78" rx="4" fill="url(#wood)"/>
+        <rect x="662" y="470" width="14" height="78" rx="4" fill="url(#wood)"/>
+        <rect x="500" y="458" width="184" height="20" rx="6" fill="url(#wood)"/>
+        <rect x="500" y="458" width="184" height="5" rx="2.5" fill="url(#woodTop)"/>
+        <ellipse cx="592" cy="468" rx="26" ry="5" fill="rgba(0,0,0,.4)"/>
+      </svg>
+
+      <div class="heatglow" id="heatglow"></div>
+
+      <!-- ===== test tube (lemon juice + blue litmus) ===== -->
+      <div class="tlabel">Lemon juice + blue litmus</div>
+      <div class="tube" id="tube">
+        <svg width="72" height="266" viewBox="0 0 72 266">
+          <defs><clipPath id="tclip"><path d="M16 10 V196 a20 20 0 0 0 40 0 V10 z"/></clipPath></defs>
+          <path d="M16 10 V196 a20 20 0 0 0 40 0 V10 z" fill="rgba(10,8,5,.40)"/>
+          <g clip-path="url(#tclip)">
+            <rect id="tubeLiquid" x="16" y="108" width="40" height="120" fill="#e0596a" style="transition:fill .55s ease"/>
+            <ellipse id="tubeTop" cx="36" cy="108" rx="22" ry="6" fill="#ef8090" style="transition:fill .55s ease"/>
+            <rect x="16" y="60" width="40" height="170" fill="url(#lqd)"/>
+            <g id="bubbles"></g>
+          </g>
+          <path d="M16 10 V196 a20 20 0 0 0 40 0 V10" fill="none" stroke="rgba(255,225,170,.32)" stroke-width="1.8"/>
+          <rect x="20" y="16" width="3.4" height="180" rx="1.7" fill="url(#streak)"/>
+          <ellipse cx="36" cy="10" rx="20.5" ry="5" fill="rgba(20,16,10,.55)" stroke="rgba(255,235,180,.55)" stroke-width="1.6"/>
+          <ellipse cx="36" cy="9" rx="14" ry="2.6" fill="rgba(0,0,0,.45)"/>
+        </svg>
+      </div>
+
+      <!-- ===== dropper of lime water ===== -->
+      <div class="dlabel">Lime water</div>
+      <div class="dropper" id="dropper">
+        <svg width="80" height="210" viewBox="0 0 80 210">
+          <g class="bulb">
+            <ellipse cx="40" cy="30" rx="25" ry="29" fill="url(#bulbg)"/>
+            <ellipse cx="40" cy="47" rx="20" ry="9" fill="#6e2118" opacity=".35"/>
+            <ellipse cx="31" cy="18" rx="7.5" ry="11" fill="#fff" opacity=".55"/>
+          </g>
+          <rect x="30" y="53" width="20" height="130" rx="6" fill="url(#glassg)" stroke="rgba(255,220,150,.3)" stroke-width="1.3"/>
+          <rect x="33" y="120" width="14" height="60" fill="#dcebe3" opacity="0"/>
+          <rect id="dropFluid" x="33" y="92" width="14" height="88" fill="rgba(223,238,231,.9)"/>
+          <rect x="33.5" y="56" width="3" height="120" rx="1.5" fill="#fff" opacity=".5"/>
+          <polygon points="30,183 50,183 44.5,208 35.5,208" fill="url(#glassg)" stroke="rgba(255,220,150,.3)" stroke-width="1.2"/>
+          <rect x="27" y="50" width="26" height="7" rx="3.5" fill="#4a3a22" stroke="rgba(255,220,150,.3)" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="demo-caption" id="demoCap"><span class="dc-badge">DEMO</span><span id="demoCapTxt"></span></div>
+
+    <!-- ===== intro ===== -->
+    <div class="intro" id="intro">
+      <div class="intro-card">
+        <div class="intro-eyebrow">Virtual Experiment &middot; Read before you begin</div>
+        <h2>How this <span>Neutralisation Lab</span> works</h2>
+        <p class="intro-aim">Lemon juice is an <b>acid</b>. With <b>blue litmus</b> in it, the solution is <b style="color:var(--red-2)">red</b>. Add <b>lime water</b> (a base) drop by drop &mdash; a stage comes when the colour changes from <b style="color:var(--red-2)">red</b> to <b style="color:var(--blue-2)">blue</b>. The acid has been <b>neutralised</b> (Activity 2.7).</p>
+        <div class="steps3">
+          <div class="s3 red"><div class="d">&#128308;</div><p><b>Red = acid.</b> Tap <b>Add lime water</b> on the left to drop the base in.</p></div>
+          <div class="s3 blue"><div class="d">&#128309;</div><p><b>Red &rarr; Blue = neutralised.</b> The acid is used up: <b>acid + base &rarr; salt + water + heat</b>.</p></div>
+          <div class="s3 back"><div class="d">&#127819;</div><p>Add <b>lemon juice</b> to make it acidic again and turn it back to red.</p></div>
+        </div>
+        <div class="intro-actions">
+          <button class="bigbtn" id="demoBtn">&#9654;&nbsp; Watch it once</button>
+          <button class="bigbtn primary" id="startBtn">Let me try &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const stage=document.getElementById('stage'), world=document.getElementById('world');
+let OFFX=0, OFFY=0;
+function railW(){ const r=document.getElementById('rail'); return r?r.getBoundingClientRect().width+14:0; }
+function rescale(){ const PAD_L=railW(); const availW=stage.clientWidth-PAD_L;
+  const s=Math.min(availW/1280, stage.clientHeight/720);
+  OFFX=PAD_L+(availW-1280*s)/2; OFFY=(stage.clientHeight-720*s)/2;
+  world.style.transform='translate('+OFFX+'px,'+OFFY+'px) scale('+s+')'; return s; }
+let SCALE=rescale();
+addEventListener('resize',()=>SCALE=rescale());
+
+/* ===== blue-litmus model (Activity 2.7): lemon juice turns blue litmus RED;
+   adding lime water turns it RED -> BLUE at neutralisation. ===== */
+const COLORS=['#cc3a50','#d24a5e','#cf5d84','#7a73c8','#5e6fd0','#5066d6','#465fd0']; // level -3..+3 red->blue
+const TOPS  =['#e0697a','#e07a8a','#df85a6','#9a93d8','#8190e0','#7686e0','#7080d8'];
+let level=-3, drops=0, busy=false, demoMode=false, celebrated=false;
+function statusKey(){ return level<0?'acidic' : level===0?'neutral' : 'basic'; }
+
+const tubeLiquid=document.getElementById('tubeLiquid'), tubeTop=document.getElementById('tubeTop');
+const statusCard=document.getElementById('statusCard'), stWord=document.getElementById('stWord'), stMean=document.getElementById('stMean');
+const uMark=document.getElementById('uMark'), dropsV=document.getElementById('dropsV'), heatglow=document.getElementById('heatglow');
+
+function render(){
+  const key=statusKey(), col=COLORS[level+3];
+  tubeLiquid.setAttribute('fill', col);
+  tubeTop.setAttribute('fill', TOPS[level+3]);
+  statusCard.className='status-card '+key;
+  stWord.textContent = key==='acidic'?'Acidic' : key==='neutral'?'Neutralised' : 'Basic';
+  stMean.textContent = key==='acidic' ? 'Lemon juice turned the blue litmus red. Add lime water.'
+                     : key==='neutral' ? 'Red turned blue! The acid is used up — salt + water + heat.'
+                     : 'Extra lime water — now it is basic. Add lemon juice to go back.';
+  uMark.style.left=((level+3)/6*100)+'%';
+  uMark.style.borderColor=col;
+  dropsV.textContent=drops;
+}
+
+const TIP={x:592,y:306}, SURFACE={x:592,y:418};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const dropper=document.getElementById('dropper');
+
+function fallDrop(){
+  const d=document.createElement('div'); d.className='ndrop';
+  d.style.left=(TIP.x-7)+'px'; d.style.top=TIP.y+'px';
+  world.appendChild(d);
+  requestAnimationFrame(()=>{ d.style.transition='top .32s cubic-bezier(.45,0,.7,1),opacity .1s'; d.style.opacity='1'; d.style.top=(SURFACE.y-6)+'px'; });
+  setTimeout(()=>{ d.style.transition='opacity .12s,transform .12s'; d.style.transform='scale(1.6)'; d.style.opacity='0'; setTimeout(()=>d.remove(),130); }, 320);
+}
+function squeeze(){ dropper.classList.add('squeeze'); setTimeout(()=>dropper.classList.remove('squeeze'),220); }
+function splash(col){
+  const ring=document.createElement('div'); ring.className='ripple-ring';
+  ring.style.left=(SURFACE.x-15)+'px'; ring.style.top=(SURFACE.y-15)+'px'; ring.style.width='30px'; ring.style.height='30px';
+  ring.style.animation='ringgo .6s ease-out forwards'; world.appendChild(ring); setTimeout(()=>ring.remove(),600);
+  const sw=document.createElement('div'); sw.className='swirl';
+  sw.style.background='radial-gradient(circle,'+col+',transparent 70%)';
+  sw.style.left=SURFACE.x+'px'; sw.style.top=(SURFACE.y+22)+'px'; sw.style.width=sw.style.height='120px';
+  world.appendChild(sw);
+  requestAnimationFrame(()=>{ sw.style.transition='transform .55s cubic-bezier(.3,.7,.3,1),opacity .85s ease'; sw.style.transform='translate(-50%,-50%) scale(1)'; sw.style.opacity='0'; });
+  setTimeout(()=>sw.remove(),880);
+}
+function heatFlash(){
+  heatglow.style.transition='none'; heatglow.style.opacity='.9';
+  requestAnimationFrame(()=>{ heatglow.style.transition='opacity 1.3s ease'; heatglow.style.opacity='0'; });
+}
+function celebrate(){
+  const cx=592, cy=372;
+  const badge=document.createElement('div'); badge.className='endbadge';
+  badge.style.left=cx+'px'; badge.style.top=cy+'px'; badge.innerHTML='✓ Neutralised!';
+  world.appendChild(badge); requestAnimationFrame(()=>badge.classList.add('go'));
+  for(let k=0;k<8;k++){
+    const ang=(k/8)*Math.PI*2, sp=document.createElement('div'); sp.className='spark';
+    sp.style.left=cx+'px'; sp.style.top=cy+'px'; sp.style.background='#c3b9f5'; sp.style.borderRadius='2px';
+    world.appendChild(sp);
+    sp.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate('+Math.cos(ang)*30+'px,'+Math.sin(ang)*30+'px) scale(.2)',opacity:0}],{duration:680,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>sp.remove();
+  }
+  heatFlash(); ping('ding'); setTimeout(()=>badge.remove(),2200);
+}
+
+async function addBase(){
+  if(busy||demoMode){ return; }
+  if(level>=3){ toast('It is already blue (basic). Add lemon juice to go back.'); return; }
+  busy=true; document.body.classList.add('busy');
+  const wasAcidic=level<0;
+  ping('drop'); squeeze(); fallDrop(); await sleep(330);
+  level=Math.min(3, level+1); drops++;
+  render(); splash(COLORS[level+3]);
+  if(wasAcidic && level>=0) heatFlash();
+  if(level===0){ if(!celebrated){ celebrated=true; celebrate(); } toast('Red → blue! The acid is neutralised.'); }
+  else if(level===1){ toast('A bit more lime water — now it is basic (blue).'); }
+  busy=false; document.body.classList.remove('busy');
+}
+async function addAcid(){
+  if(busy||demoMode){ return; }
+  if(level<=-3){ toast('It is already fully red (acidic).'); return; }
+  busy=true; document.body.classList.add('busy');
+  ping('drop'); await sleep(150);
+  level=Math.max(-3, level-1);
+  render(); splash(COLORS[level+3]);
+  if(level===0 && !celebrated){ celebrated=true; celebrate(); toast('Back to neutral.'); }
+  busy=false; document.body.classList.remove('busy');
+}
+
+document.getElementById('addBase').addEventListener('click', addBase);
+document.getElementById('addAcid').addEventListener('click', addAcid);
+dropper.addEventListener('click', function(){ if(!demoMode) addBase(); });
+document.getElementById('resetBtn').addEventListener('click', function(){ if(busy) return; level=-3; drops=0; celebrated=false; render(); toast('Reset — fresh red acid.'); });
+
+/* ===== sound ===== */
+let soundOn=true, actx=null;
+document.getElementById('soundBtn').addEventListener('click', function(e){ soundOn=!soundOn; e.target.innerHTML=soundOn?'🔊 Sound':'🔇 Muted'; });
+function ping(kind){
+  if(!soundOn) return;
+  try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(), g=actx.createGain(); o.connect(g); g.connect(actx.destination);
+    if(kind==='drop'){ o.type='sine'; o.frequency.setValueAtTime(520,actx.currentTime); o.frequency.exponentialRampToValueAtTime(180,actx.currentTime+.12); g.gain.setValueAtTime(.16,actx.currentTime); }
+    else if(kind==='ding'){ o.type='triangle'; o.frequency.setValueAtTime(660,actx.currentTime); o.frequency.exponentialRampToValueAtTime(990,actx.currentTime+.18); g.gain.setValueAtTime(.14,actx.currentTime); }
+    else { o.type='triangle'; o.frequency.setValueAtTime(150,actx.currentTime); g.gain.setValueAtTime(.12,actx.currentTime); }
+    g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.28); o.start(); o.stop(actx.currentTime+.3);
+  }catch(_){}
+}
+
+/* finger ripple */
+stage.addEventListener('pointerdown', function(e){
+  if(e.target.closest('.rail')) return;
+  const rc=stage.getBoundingClientRect();
+  const w=document.createElement('div'); w.className='touchwave';
+  w.style.left=(e.clientX-rc.left)+'px'; w.style.top=(e.clientY-rc.top)+'px';
+  stage.appendChild(w); setTimeout(()=>w.remove(),500);
+},{passive:true});
+
+let tt; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2400); }
+
+/* ===== intro + demo ===== */
+const intro=document.getElementById('intro');
+function openIntro(){ intro.style.display=''; intro.classList.remove('hide'); }
+function closeIntro(){ intro.classList.add('hide'); setTimeout(()=>{ if(intro.classList.contains('hide')) intro.style.display='none'; },420); }
+document.getElementById('guideBtn').addEventListener('click', openIntro);
+document.getElementById('startBtn').addEventListener('click', function(){ closeIntro(); toast('Tap “Add lime water” on the left to begin.'); });
+document.getElementById('demoBtn').addEventListener('click', runDemo);
+
+const demoCap=document.getElementById('demoCap'), demoCapTxt=document.getElementById('demoCapTxt');
+function say(t){ demoCapTxt.textContent=t; demoCap.classList.add('show'); }
+function hideCap(){ demoCap.classList.remove('show'); }
+
+async function runDemo(){
+  if(busy||demoMode) return;
+  closeIntro(); demoMode=true;
+  level=-3; drops=0; celebrated=false; render(); await sleep(500);
+  say('The lemon juice has blue litmus in it — so it is red (acidic).'); await sleep(1900);
+  for(let i=0;i<3;i++){
+    ping('drop'); squeeze(); fallDrop(); await sleep(350);
+    level=Math.min(3,level+1); drops++; render(); splash(COLORS[level+3]);
+    if(level===0){ say('Red turned blue! The acid is neutralised — salt + water + heat.'); celebrated=true; celebrate(); await sleep(2300); break; }
+    say('Swirl it… still red, keep adding lime water.'); await sleep(1100);
+  }
+  say('A little more lime water and it stays blue — now it is basic.');
+  ping('drop'); squeeze(); fallDrop(); await sleep(350); level=Math.min(3,level+1); drops++; render(); splash(COLORS[level+3]); await sleep(1800);
+  hideCap(); demoMode=false;
+  toast('Your turn 🎉 Tap Reset, then add lime water yourself.');
+}
+
+render();
+openIntro();
+</script>
+</body>
+</html>

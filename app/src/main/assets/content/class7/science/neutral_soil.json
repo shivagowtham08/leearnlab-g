@@ -1,0 +1,20 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Exploring Substances: Acidic, Basic, and Neutral",
+  "topic": "Neutralising Soil",
+  "topicId": "neutral_soil",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "Neutralisation in Daily Life — Situation 2",
+      "body": "On the Farmer's Portal (an online platform from the Department of Agriculture, Cooperation and Farmers Welfare), a query from a farmer states, “My plants are not growing well lately”. After a detailed discussion, it was found that the excessive use of chemical fertilisers (substances added to soil to help plants grow better) made the soil acidic. What remedy might be provided to him?\n\nWhen the soil is too acidic, the plants do not grow well. It can be treated with lime, which is a base. (Fig. 2.12).",
+      "imageCaption": "Fig. 2.12: Neutralising the acidic nature of soil"
+    },
+    {
+      "template": "introduce",
+      "heading": "Basic and Neutral Soil",
+      "body": "If the soil is basic, organic matter like manure and composted leaves are added to it. Organic matter releases acids that neutralise the basic nature of the soil.\n\nSometimes, the soil may be neutral, but the plants growing in it may still show poor health, which can be due to the deficiency of nutrients in the soil."
+    }
+  ]
+}

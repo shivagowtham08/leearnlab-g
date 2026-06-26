@@ -1,0 +1,204 @@
+<!-- Learn Lab G — lesson progress bar (rebuilt from scratch) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#15100a; --ink:#f6efe3; --dim:#a99a82; --faint:#5d513e;
+  --amber:#F5A524; --amber-hi:#FFC15E;
+  --line:rgba(245,165,36,.16);
+}
+html{font-size:clamp(17px,.55vw + 10px,24px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{
+  margin:0;min-height:100vh;font-family:'Sora',sans-serif;color:var(--ink);user-select:none;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1100px 600px at 78% 8%, rgba(245,165,36,.10), transparent 60%),
+             linear-gradient(180deg,#1b140b,var(--bg));
+}
+
+/* lesson area above the bar, just for context */
+.stage{flex:1;display:flex;align-items:center;padding:0 1.6rem;color:var(--dim);font-size:.92rem}
+.stage b{color:var(--ink);font-weight:600}
+
+/* the bar: Previous | progress track | Next */
+.bar{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem 1.6rem}
+.track{flex:1;display:flex;align-items:center;min-width:0}
+
+/* buttons — min 56px touch target, pressed (not hover) feedback */
+.btn{
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  min-height:max(2.9rem,56px);padding:0 1.4rem;border-radius:.9rem;
+  font-weight:600;font-size:.98rem;cursor:pointer;
+  transition:transform .12s ease, box-shadow .2s, border-color .2s, color .2s, opacity .2s;
+}
+.btn:active{transform:scale(.96)}
+.btn.prev{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--dim)}
+.btn.prev:active{border-color:rgba(245,165,36,.5);color:var(--ink)}
+.btn.next{border:0;background:linear-gradient(150deg,var(--amber-hi),var(--amber));color:#241804;
+  box-shadow:0 .5rem 1.3rem rgba(245,165,36,.32)}
+.btn.next:active{box-shadow:0 .25rem .8rem rgba(245,165,36,.5),inset 0 0 0 2px rgba(255,255,255,.3)}
+.btn.off{opacity:.3;pointer-events:none}
+
+/* topic groups along the track, clustered left */
+.group{display:flex;align-items:center;gap:.5rem}
+.group + .group{margin-left:1.1rem}
+.gnum{font-family:'Bricolage Grotesque';font-weight:800;font-size:.95rem;letter-spacing:.5px;
+  color:var(--gc);transition:color .25s;cursor:pointer}
+.group.upcoming .gnum{color:var(--faint)}
+.cells{display:flex;align-items:center;gap:.22rem}
+
+/* EVERY marker is the same square cell that centers its child both axes.
+   This is what guarantees dashes and the star share one line. */
+.cell{
+  width:40px;height:44px;flex:0 0 40px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:transform .12s ease;
+}
+.cell:active{transform:scale(.85)}
+
+/* dash shape */
+.cell .dash{width:1.15rem;height:.42rem;border-radius:1rem;
+  transition:width .3s, background .3s, box-shadow .3s, border-color .2s}
+.cell.done   .dash{background:var(--gc)}
+.cell.upcoming .dash{background:transparent;border:1.6px solid color-mix(in srgb,var(--gc) 38%,transparent)}
+.cell.current .dash{width:1.9rem;background:var(--gc);
+  box-shadow:0 0 .45rem color-mix(in srgb,var(--gc) 70%,transparent),
+             0 0 1.1rem color-mix(in srgb,var(--gc) 40%,transparent);
+  animation:breathe 2.4s ease-in-out infinite}
+
+/* star — bigger, strong glow, no animation */
+.cell.star svg{display:block;width:2.2rem;height:2.2rem;color:var(--gc);
+  filter:drop-shadow(0 0 4px var(--gc)) drop-shadow(0 0 10px var(--gc)) drop-shadow(0 0 20px var(--gc));
+}
+.cell.star{width:56px;flex:0 0 56px}
+
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* tap ripple */
+.btn{position:relative;overflow:hidden}
+.cell{position:relative}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,236,200,.4);
+  transform:scale(0);opacity:.6;pointer-events:none;animation:rip .55s ease-out forwards}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+
+
+</style>
+
+<div class="stage"><span>Grade 7 Science · <b>Exploring Substances: Acidic, Basic, and Neutral</b></span></div>
+
+<div class="bar">
+  <div class="btn prev" id="prev">‹ Previous</div>
+  <div class="track" id="track"></div>
+  <div class="btn next" id="next">Next ›</div>
+</div>
+
+<script>
+/* lesson structure — edit titles / activity flags here */
+const topics = [
+  {num:'01', color:'#F5A524', slides:[
+    {label:'Litmus'},{label:'Red Rose'},{label:'Turmeric'},{label:'Olfactory'}]},
+  {num:'02', color:'#5FD08A', slides:[
+    {label:'Mixing acid + base'},{label:'Neutralisation'},{label:'Salt + Water + Heat'},{label:'Try it yourself', activity:true}]},
+  {num:'03', color:'#FF7A59', slides:[
+    {label:'Ant bite'},{label:'Soil treatment'},{label:'Factory waste'},{label:'Secret message', activity:true}]},
+];
+
+/* symmetric 4-point star, centred in a 0..24 box (centre at 12,12) */
+const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5.5c.5 4.6 1.9 6 6.5 6.5 0 0-1 0 0 0-4.6.5-6 1.9-6.5 6.5-.5-4.6-1.9-6-6.5-6.5 4.6-.5 6-1.9 6.5-6.5z"/></svg>';
+
+/* flatten into an ordered slide list */
+const slides = [];
+topics.forEach((t,ti)=>t.slides.forEach((s,si)=>slides.push({...s, ti, si})));
+const TOTAL = slides.length;
+let current = 6;
+
+const track = document.getElementById('track');
+
+function build(){
+  track.innerHTML = '';
+  topics.forEach((t,ti)=>{
+    const g = document.createElement('div');
+    g.className = 'group';
+    g.style.setProperty('--gc', t.color);
+
+    const num = document.createElement('span');
+    num.className = 'gnum';
+    num.textContent = t.num;
+    num.addEventListener('click', ()=> goTo(slides.findIndex(s=>s.ti===ti)));
+    g.appendChild(num);
+
+    const cells = document.createElement('div');
+    cells.className = 'cells';
+
+    // regular slides first
+    t.slides.forEach((s,si)=>{
+      if(s.activity) return;
+      const gi = slides.findIndex(x=>x.ti===ti && x.si===si);
+      cells.appendChild(makeCell(gi, false));
+    });
+    // activity star(s) always last
+    t.slides.forEach((s,si)=>{
+      if(!s.activity) return;
+      const gi = slides.findIndex(x=>x.ti===ti && x.si===si);
+      cells.appendChild(makeCell(gi, true));
+    });
+
+    g.appendChild(cells);
+    track.appendChild(g);
+  });
+  render();
+}
+
+function makeCell(index, isStar){
+  const c = document.createElement('div');
+  c.className = 'cell' + (isStar ? ' star' : '');
+  c.dataset.index = index;
+  c.innerHTML = isStar ? STAR : '<span class="dash"></span>';
+  c.addEventListener('click', ()=> goTo(index));
+  return c;
+}
+
+function topicDone(ti){
+  return slides.filter(s=>s.ti===ti).every(s=> slides.indexOf(s) < current);
+}
+
+function render(){
+  // group dimming
+  document.querySelectorAll('.group').forEach((g,ti)=>{
+    g.classList.toggle('upcoming', slides[current].ti!==ti && !topicDone(ti));
+  });
+  // markers: stars stay constant; dashes track progress
+  document.querySelectorAll('.cell').forEach(c=>{
+    if(c.classList.contains('star')){ c.className = 'cell star'; return; }
+    const i = +c.dataset.index;
+    c.className = 'cell ' + (i < current ? 'done' : i === current ? 'current' : 'upcoming');
+  });
+  document.getElementById('prev').classList.toggle('off', current === 0);
+  document.getElementById('next').classList.toggle('off', current === TOTAL - 1);
+}
+
+function goTo(i){ current = Math.max(0, Math.min(TOTAL-1, i)); render(); }
+document.getElementById('prev').addEventListener('click', ()=> goTo(current-1));
+document.getElementById('next').addEventListener('click', ()=> goTo(current+1));
+
+/* ripple: pointerdown covers finger + pen + mouse */
+document.addEventListener('pointerdown', e=>{
+  const el = e.target.closest('.btn, .cell');
+  if(!el) return;
+  const r = el.getBoundingClientRect(), size = Math.max(r.width, r.height);
+  const s = document.createElement('span');
+  s.className = 'ripple';
+  s.style.width = s.style.height = size + 'px';
+  s.style.left = (e.clientX - r.left - size/2) + 'px';
+  s.style.top  = (e.clientY - r.top  - size/2) + 'px';
+  el.appendChild(s);
+  setTimeout(()=> s.remove(), 560);
+}, {passive:true});
+
+build();
+</script>
+

@@ -1,0 +1,26 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "The World of Metals and Non-metals",
+  "topic": "Conduction of Electricity",
+  "topicId": "ch4_electricity_conduction",
+  "experiment": "conductor",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "4.1.5 Conduction of Electricity — Activity 4.4",
+      "body": "Have you ever seen an electrician using a screwdriver? What type of material is used for making its handle? You may have noticed the electrician wearing rubber gloves and shoes while working. What can be the reason for this?\n\nActivity 4.4: Let us design and create — Design an electric circuit, like the 'tester' circuit in the chapter 'Electricity: Circuits and their Components'. Repeat the same activity using the materials listed below and record your observations in Table 4.2. You may collect a few objects, such as a piece of aluminium foil, an iron nail, a lump of sulfur (pea-sized), a copper wire, a piece of coal, a piece of dry wood, a stone, an eraser made of rubber and a piece of nylon rope. Predict which of these could make the bulb of the tester glow and which could not.",
+      "imageCaption": "Table 4.2: Conduction of electricity by different objects or materials"
+    },
+    {
+      "template": "fill_table",
+      "heading": "Table 4.2: Conduction of electricity by different objects or materials",
+      "rows": []
+    },
+    {
+      "template": "introduce",
+      "heading": "Conductors and Poor Conductors of Electricity",
+      "body": "You might have observed that objects made of aluminium, iron, and copper make the bulb glow, whereas sulfur, coal, wood, stone, eraser, and nylon rope could not make it glow. Do you see any pattern in the glowing of bulbs when using different materials in Activity 4.4? It is observed that all the materials that make the bulb glow are metals.\n\nMaterials that allow electricity to flow through them easily are called good conductors of electricity. In contrast, materials that prevent the bulb from glowing by not allowing electricity to pass through them are called poor conductors of electricity. So, now we can understand that the plastic covering on screwdrivers and rubber gloves protect the electrician from electric shock because these materials are poor conductors of electricity.\n\nWe learnt that metals are generally hard, lustrous, malleable, ductile, and good conductors of heat and electricity. Now, let us learn how metals behave in the presence of air and water."
+    }
+  ]
+}

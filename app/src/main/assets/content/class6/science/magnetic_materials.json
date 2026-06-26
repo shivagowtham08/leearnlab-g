@@ -1,0 +1,54 @@
+{
+  "classId": "6",
+  "subject": "physics",
+  "chapter": "Fun with Magnets",
+  "topic": "Magnetic & Non-magnetic Materials",
+  "topicId": "magnetic_materials",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "What is a Magnet?",
+      "body": "A magnet is an object that attracts certain materials — mainly iron and steel. Every magnet has two poles: a North (N) pole and a South (S) pole."
+    },
+    {
+      "template": "observe",
+      "heading": "Look at These Objects",
+      "body": "Iron nail · Wooden block · Copper coin · Steel paperclip · Glass marble\n\nWhich ones do you think the magnet will attract?"
+    },
+    {
+      "template": "predict",
+      "heading": "Make Your Prediction",
+      "question": "Will a magnet attract a copper coin?",
+      "answer": "No — copper is a non-magnetic material. The magnet has absolutely no effect on it."
+    },
+    {
+      "template": "fill_table",
+      "heading": "Magnetic vs Non-magnetic Materials",
+      "rows": [
+        { "label": "Iron Nail",       "cells": ["Attracted", "Magnetic"] },
+        { "label": "Steel Paperclip", "cells": ["Attracted", "Magnetic"] },
+        { "label": "Wood",            "cells": ["Not attracted", "Non-magnetic"] },
+        { "label": "Glass",           "cells": ["Not attracted", "Non-magnetic"] },
+        { "label": "Copper Coin",     "cells": ["Not attracted", "Non-magnetic"] }
+      ]
+    },
+    {
+      "template": "conclude",
+      "heading": "What We Discovered",
+      "points": [
+        "Iron and steel are magnetic materials — they are attracted to magnets.",
+        "Wood, glass, copper, and plastic are non-magnetic materials.",
+        "Magnetic materials are mostly iron-based metals, but not all metals are magnetic.",
+        "Tap the Lab button below to test this on the virtual board!"
+      ]
+    }
+  ],
+  "labId": "magnetism_lab_v1",
+  "summary": [
+    "Magnets attract iron and steel — these are magnetic materials.",
+    "Wood, glass, copper, and plastic are non-magnetic materials.",
+    "A compass needle deflects when a magnet is brought near it.",
+    "Like poles repel each other; unlike poles attract.",
+    "Magnetic effect can pass through non-magnetic materials."
+  ]
+}

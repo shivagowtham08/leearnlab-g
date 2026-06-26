@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!-- ============================================================================
+     Fig. 2.1 — interactive science-fair scene for Learn Lab G
+     The real photograph (sciencefair.jpg) with an animated overlay:
+       tap → the volunteer's spray mist drifts onto the paper → the blank white
+       sheet wipes away top-to-bottom so the printed message appears line by line
+       → a wet sheen sweeps, a soft glow settles, sparkles pop.
+     #fig is locked to the photo's exact aspect ratio, so every overlay placed in
+     % maps precisely onto the picture. Fully offline.
+============================================================================ -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; width: 100%;
+    background: #140A06; overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none;
+  }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+
+  /* #fig keeps the photo's aspect ratio and fits inside the plate; overlays are
+     % of this box, so they line up with the photo exactly. */
+  #fig {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1600 / 893;
+    max-height: 100%;
+    margin: auto;
+  }
+  #photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block; }
+  .abs { position: absolute; }
+
+  /* ---- blank white sheet covering the printed message ---- */
+  #sheet {
+    left: 47.4%; top: 52.8%; width: 10.4%; height: 21.6%;
+    transform: rotate(2deg);
+    background:
+      repeating-linear-gradient(180deg, rgba(120,130,160,0.10) 0 1px, transparent 1px 11%),
+      linear-gradient(180deg, #EAEDF4, #DFE2EC);
+    border-radius: 2px;
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.06);
+    clip-path: inset(0 0 0 0);   /* wiped from the top down on play */
+  }
+  #fig.play #sheet { animation: wipe 1700ms cubic-bezier(.45,0,.2,1) 1500ms forwards; }
+  @keyframes wipe {
+    from { clip-path: inset(0 0 0 0); }
+    to   { clip-path: inset(100% 0 0 0); }
+  }
+
+  /* ---- soft glow behind the paper ---- */
+  #glow {
+    left: 44%; top: 50%; width: 17%; height: 30%;
+    background: radial-gradient(closest-side, rgba(255,150,90,0.55), rgba(255,150,90,0));
+    opacity: 0; mix-blend-mode: screen;
+  }
+  #fig.play #glow { animation: glow 1100ms ease-out 2050ms forwards; }
+  @keyframes glow { from { opacity: 0; } to { opacity: 0.5; } }
+
+  /* ---- wet sheen sweeping across the paper ---- */
+  #sheen {
+    left: 47%; top: 52%; width: 11%; height: 23%;
+    transform: rotate(2deg);
+    background: linear-gradient(115deg, transparent 38%, rgba(190,225,245,0.65) 50%, transparent 62%);
+    background-size: 260% 100%; background-position: 100% 0;
+    opacity: 0; border-radius: 2px;
+  }
+  #fig.play #sheen { animation: sheen 1400ms ease-in-out 1500ms forwards; }
+  @keyframes sheen {
+    0%   { opacity: 0;   background-position: 100% 0; }
+    25%  { opacity: 0.9; }
+    100% { opacity: 0;   background-position: -40% 0; }
+  }
+
+  /* ---- mist particles: animate left/top from the nozzle onto the paper ---- */
+  .mist {
+    left: 74.2%; top: 55.2%; width: 1.1%; aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(225,242,252,0.95), rgba(190,225,245,0));
+    opacity: 0; transform: scale(0.5);
+  }
+  #fig.play .mist { animation: mist 700ms ease-out forwards; }
+  @keyframes mist {
+    0%   { opacity: 0;   left: 74.2%; top: 55.2%; transform: scale(0.5); }
+    12%  { opacity: 0.9; }
+    80%  { opacity: 0.4; }
+    100% { opacity: 0;   left: var(--tx); top: var(--ty); transform: scale(1.7); }
+  }
+
+  /* ---- sparkles popping after the reveal ---- */
+  .spark { width: 4.2%; aspect-ratio: 1; opacity: 0; transform: scale(0) rotate(0deg); }
+  .spark svg { width: 100%; height: 100%; display: block; }
+  #fig.play .spark { animation: spark 520ms cubic-bezier(.2,1.6,.5,1) forwards; }
+  @keyframes spark {
+    0%   { opacity: 0;   transform: scale(0)   rotate(-30deg); }
+    60%  { opacity: 1;   transform: scale(1.15) rotate(8deg); }
+    100% { opacity: 0.95; transform: scale(1)  rotate(0deg); }
+  }
+
+  /* hint / replay chip */
+  #chip {
+    position: fixed; right: 12px; top: 12px;
+    min-height: 36px; min-width: 56px; padding: 0 16px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    font: 600 12px/1 -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 1.6px;
+    background: rgba(16,11,7,0.6); border: 1px solid rgba(245,233,220,0.18);
+    color: rgba(245,233,220,0.7);
+    transition: transform .12s ease, background .12s ease;
+  }
+  #chip.active { background: rgba(245,166,35,0.18); border-color: rgba(245,166,35,0.5); color: #F5A623; }
+  #chip.hidden { display: none; }
+  #chip:active { transform: scale(0.96); }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="fig">
+    <img id="photo" src="sciencefair.jpg" alt="Science fair scene" />
+
+    <div id="glow"  class="abs"></div>
+    <div id="sheet" class="abs"></div>
+    <div id="sheen" class="abs"></div>
+    <div id="mist"></div>
+
+    <!-- sparkles near the paper -->
+    <div class="spark abs" style="left:43.5%; top:50.5%; animation-delay:3250ms;">
+      <svg viewBox="0 0 24 24"><path d="M12,1 l2.2,7 7,2.2 -7,2.2 -2.2,7 -2.2,-7 -7,-2.2 7,-2.2 Z" fill="#FFD36A"/></svg>
+    </div>
+    <div class="spark abs" style="left:56%; top:52%; animation-delay:3500ms;">
+      <svg viewBox="0 0 24 24"><path d="M12,2 l1.8,6 6,1.8 -6,1.8 -1.8,6 -1.8,-6 -6,-1.8 6,-1.8 Z" fill="#FFD36A"/></svg>
+    </div>
+  </div>
+</div>
+
+<div id="chip">TAP THE SCENE</div>
+
+<script>
+(function () {
+  var fig  = document.getElementById('fig');
+  var chip = document.getElementById('chip');
+  var mistBox = document.getElementById('mist');
+
+  // mist landing points (% of the figure box) — fan from the nozzle onto the paper
+  var TARGETS = [
+    {x:58,y:62}, {x:56,y:66}, {x:60,y:64}, {x:54,y:61}, {x:57,y:70},
+    {x:59,y:61}, {x:61,y:65}, {x:55,y:64}, {x:62,y:63}, {x:56,y:71},
+  ];
+  TARGETS.forEach(function (t, i) {
+    var d = document.createElement('div');
+    d.className = 'mist abs';
+    var delay = (i < 5 ? 380 : 1230) + (i % 5) * 45;
+    d.style.animationDelay = delay + 'ms';
+    d.style.setProperty('--tx', t.x + '%');
+    d.style.setProperty('--ty', t.y + '%');
+    mistBox.appendChild(d);
+  });
+
+  var TOTAL = 4600, timer = null;
+
+  function play() {
+    fig.classList.remove('play');
+    void fig.offsetWidth;            // force reflow so animations restart
+    chip.className = 'hidden';
+    fig.classList.add('play');
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () {
+      chip.textContent = 'TAP TO REPLAY';
+      chip.className = 'active';
+    }, TOTAL);
+  }
+
+  document.getElementById('wrap').addEventListener('pointerdown', play);
+})();
+</script>
+</body>
+</html>

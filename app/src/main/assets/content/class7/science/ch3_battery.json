@@ -1,0 +1,25 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Electricity — Circuits and their Components",
+  "topic": "Battery",
+  "topicId": "ch3_battery",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "3.2.2 Battery",
+      "body": "In a torch, we generally use more than one cell. Are those placed in any particular order?\n\nActivity 3.3: Let us experiment — Take a torch which uses two cells. Open its cell compartment and take out the cells. Put the cells back in a different order. Also, try reversing the direction of one cell. Then, slide the switch and check whether the lamp glows in each case. Check the order in which the cells were placed in the torch when the lamp glows.\n\nThe lamp glows when the cells are placed in the order as shown in Fig. 3.3. Notice how the terminals of the two cells are connected. The positive terminal of one cell is connected to the negative terminal of the next cell. Such a combination of two or more cells is called a battery.",
+      "imageCaption": "Fig. 3.3: A battery made up of (a) two cells (b) four cells"
+    },
+    {
+      "template": "introduce",
+      "heading": "Why We Connect More Than One Cell",
+      "body": "For many devices, we may need more than one cell. So, we connect two or more cells together as shown in Fig. 3.3. Connecting more than one cell provides energy to the circuit for a longer time and/or more energy.\n\nFascinating facts: The term battery is also used for a single cell. We use the term battery even for the single cell that powers our mobile phones."
+    },
+    {
+      "template": "experiment",
+      "heading": "Battery Lab",
+      "experiment": "battery"
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Conductor or Insulator? · Virtual Experiment</title>
+<link rel="stylesheet" href="fonts.css"><!-- bundled offline fonts (no internet needed) -->
+<style>
+  :root{
+    --bg-0:#0c0805; --bg-1:#181009;
+    --card:rgba(34,25,13,.7); --card-2:rgba(38,28,15,.62);
+    --ink:#f4ede1; --dim:#a2937c; --faint:#6a5c44;
+    --line:rgba(230,162,60,.11); --line-2:rgba(230,162,60,.2);
+    --amber:#E6A23C; --amber-2:#ffc24d; --amber-deep:#b9781a; --amber-ink:#2a1c06;
+    --glow:#F2C14E; --wire:#9a8a70; --ins:#8FA0B8; --green:#9DBB7A;
+  }
+  html{font-size:clamp(8px, min(1.05vw, 1.86vh), 17px)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  body{margin:0;height:100vh;overflow:hidden;font-family:'Hanken Grotesk',sans-serif;color:var(--ink);user-select:none;
+    -webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(1000px 560px at 50% -10%,rgba(230,162,60,.06),transparent 60%),#070503}
+
+  .screen{position:relative;width:min(97vw,calc(95vh*16/9));aspect-ratio:16/9;overflow:hidden;
+    background:linear-gradient(168deg,var(--bg-1),var(--bg-0));
+    border:1px solid var(--line);border-radius:1.5rem;box-shadow:0 2rem 5rem rgba(0,0,0,.6);
+    display:flex;flex-direction:column;padding:1.3rem 1.7rem 1.2rem}
+
+  .toprow{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem;flex-shrink:0}
+  .back{flex:none;font-weight:700;font-size:1.05rem;line-height:1;cursor:pointer;border:1px solid var(--line-2);
+    background:var(--card);color:var(--ink);padding:.55rem .85rem;border-radius:.8rem;transition:transform .14s}
+  .back:active{transform:scale(.94)}
+  .tt{flex:1;min-width:0}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:1.4rem;margin:.1rem 0 0;line-height:1.05;letter-spacing:-.012em}
+  h1 em{font-style:italic;color:var(--amber-2)}
+  .hbtns{display:flex;gap:.6rem;align-items:center}
+  .prog{display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);border-radius:2rem;padding:.4rem .9rem;background:var(--card-2)}
+  .prog .lbl{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .prog .lbl b{color:var(--amber-2)}
+  .ghost{display:flex;align-items:center;gap:.4rem;min-height:2.4rem;padding:0 1rem;border-radius:.8rem;cursor:pointer;
+    background:transparent;border:1px solid var(--line);color:var(--dim);font-family:inherit;font-weight:600;font-size:.78rem;transition:.18s}
+  .ghost:active{transform:scale(.96)}
+  .ghost svg{width:.9rem;height:.9rem}
+
+  .body{flex:1;display:grid;grid-template-columns:1.15fr 1.25fr;gap:1.1rem;min-height:0}
+
+  /* left: tester + result */
+  .left{display:flex;flex-direction:column;gap:.7rem;min-height:0}
+  .stage{position:relative;flex:1;border:1px solid var(--line);border-radius:1.2rem;background:rgba(0,0,0,.22);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
+  .stage svg{width:100%;height:100%}
+  .result{border:1px solid var(--line);border-radius:.9rem;padding:.7rem .9rem;background:var(--card-2);transition:.2s;flex-shrink:0}
+  .result .t{font-size:.95rem;font-weight:800;line-height:1.2}
+  .result .d{font-size:.8rem;color:var(--dim);line-height:1.4;margin-top:.25rem}
+
+  /* right: palette + table */
+  .right{display:flex;flex-direction:column;gap:.7rem;min-height:0}
+  .palette{flex-shrink:0}
+  .palette .plbl{font-family:'Space Mono',monospace;font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:.4rem}
+  .objs{display:flex;flex-wrap:wrap;gap:.45rem}
+  .obj{cursor:pointer;border:1px solid var(--line-2);background:var(--card);color:var(--dim);border-radius:.7rem;
+    padding:.42rem .8rem;font-family:inherit;font-size:.82rem;font-weight:600;transition:.15s}
+  .obj:active{transform:scale(.96)}
+  .obj.cur{border-color:transparent;color:var(--amber-ink);background:linear-gradient(135deg,var(--amber-2),var(--amber-deep))}
+  .obj.tested{opacity:.5}
+  .obj.tested::after{content:" ✓";color:var(--green)}
+
+  .tablewrap{flex:1;display:flex;flex-direction:column;min-height:0;border:1px solid var(--line);border-radius:1rem;background:rgba(0,0,0,.18);overflow:hidden}
+  .tcap{font-family:'Hanken Grotesk';font-weight:800;font-size:.82rem;padding:.6rem .9rem .4rem;color:var(--ink)}
+  .tcap b{color:var(--amber)}
+  .thead{display:grid;grid-template-columns:2.2rem 1fr 1fr 5rem 6rem;gap:.6rem;padding:.2rem .9rem .4rem;border-bottom:1px solid var(--line)}
+  .thead .h{font-size:.58rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--amber);text-align:left}
+  .thead .h.c{text-align:center}
+  .tbody{flex:1;min-height:0;overflow-y:auto;padding:.35rem .5rem;display:flex;flex-direction:column;gap:.3rem;
+    scrollbar-width:thin;scrollbar-color:rgba(230,162,60,.25) transparent}
+  .tbody::-webkit-scrollbar{width:.4rem}.tbody::-webkit-scrollbar-thumb{background:rgba(230,162,60,.25);border-radius:2rem}
+  .empty{margin:auto;color:var(--faint);font-size:.84rem;text-align:center;padding:1rem;line-height:1.5}
+  .trow{display:grid;grid-template-columns:2.2rem 1fr 1fr 5rem 6rem;gap:.6rem;align-items:center;
+    padding:.4rem .4rem;border-radius:.6rem;background:rgba(255,255,255,.02);animation:pop .3s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .trow.last{background:rgba(230,162,60,.08)}
+  .trow .sno{font-family:'Space Mono';font-weight:700;font-size:.72rem;color:var(--faint);text-align:center}
+  .trow .on{font-size:.86rem;font-weight:600}
+  .trow .om{font-size:.82rem;color:var(--dim)}
+  .cellc{display:flex;justify-content:center}
+  .chip{display:inline-flex;align-items:center;gap:.35rem;padding:.22rem .6rem;border-radius:2rem;font-size:.72rem;font-weight:700;white-space:nowrap}
+  .chip .cd{width:.45rem;height:.45rem;border-radius:50%}
+  .chip.glow{background:rgba(242,193,78,.14);color:var(--glow)} .chip.glow .cd{background:var(--glow);box-shadow:0 0 .4rem var(--glow)}
+  .chip.no{background:rgba(143,160,184,.12);color:var(--ins)} .chip.no .cd{background:var(--ins)}
+  .chip.cond{background:rgba(242,193,78,.14);color:var(--glow)}
+  .chip.insu{background:rgba(143,160,184,.12);color:var(--ins)}
+
+  /* intro */
+  .intro{position:absolute;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;
+    background:rgba(7,5,3,.94);transition:opacity .4s}
+  .intro.hide{opacity:0;pointer-events:none}
+  .intro-card{position:relative;width:min(54rem,94%);max-height:94%;overflow:hidden;display:flex;flex-direction:column;
+    border-radius:1.4rem;padding:1.5rem 1.8rem 1.4rem;background:linear-gradient(168deg,#1d1309,#100a05);border:1px solid var(--line-2);box-shadow:0 2rem 5rem rgba(0,0,0,.75)}
+  .intro-card::before{content:"";position:absolute;left:1.9rem;top:-.55rem;width:6rem;height:1.2rem;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--amber-deep));opacity:.85}
+  .intro-eyebrow{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+  .intro-card h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.7rem;margin:.25rem 0 .4rem;letter-spacing:-.012em}
+  .intro-card h2 span{font-style:italic;color:var(--amber-2)}
+  .intro-aim{color:var(--dim);font-size:.88rem;line-height:1.5;margin:0 0 .9rem}
+  .intro-aim b{color:var(--ink)}
+  .steps{border:1px solid var(--line);border-radius:1rem;background:rgba(230,162,60,.05);padding:.9rem 1.1rem;overflow-y:auto;min-height:0}
+  .steps .xlbl{font-family:'Space Mono',monospace;font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem}
+  .steps ol{margin:0;padding-left:1.1rem;color:var(--dim);font-size:.84rem;line-height:1.7}
+  .steps ol b{color:var(--amber-2);font-weight:600}
+  .intro-actions{display:flex;gap:.8rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);flex-shrink:0}
+  .pbtn{cursor:pointer;border-radius:.9rem;font-family:inherit;font-weight:700;font-size:.88rem;padding:.7rem 1.5rem;transition:transform .14s;border:1px solid var(--line-2);background:transparent;color:var(--dim)}
+  .pbtn:active{transform:scale(.96)}
+  .pbtn.primary{border:none;color:var(--amber-ink);background:linear-gradient(135deg,var(--amber-2),var(--amber-deep));box-shadow:0 .7rem 1.6rem -.6rem rgba(240,169,43,.65)}
+
+  /* celebration */
+  .fin{position:absolute;left:50%;bottom:1.1rem;transform:translate(-50%,140%);z-index:90;display:flex;align-items:center;gap:.9rem;
+    background:linear-gradient(135deg,rgba(157,187,122,.16),rgba(110,138,80,.12));border:1px solid rgba(157,187,122,.4);
+    border-radius:1.1rem;padding:.8rem 1.3rem;box-shadow:0 1.2rem 3rem rgba(0,0,0,.55);transition:transform .5s cubic-bezier(.2,.9,.3,1.2);max-width:80%}
+  .fin.show{transform:translate(-50%,0)}
+  .fin .star{font-size:1.4rem}
+  .fin .ft b{display:block;color:#c4dba4;font-size:.95rem;margin-bottom:.1rem}
+  .fin .ft span{color:var(--dim);font-size:.78rem;line-height:1.3}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="toprow">
+    <button class="back" onclick="window.LearnLab&&LearnLab.exit()" title="Back to lesson">&#8592;</button>
+    <div class="tt">
+      <div class="eyebrow">Virtual Experiment · Activity 3.11</div>
+      <h1>Conductor or <em>Insulator?</em></h1>
+    </div>
+    <div class="hbtns">
+      <div class="prog"><span class="lbl"><b id="pcount">0</b>/<span id="ptot">9</span> tested</span></div>
+      <button class="ghost" id="howbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>How to play</button>
+      <button class="ghost" id="resetbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg>Reset</button>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <div class="stage">
+        <svg viewBox="0 0 420 300" id="svg">
+          <defs>
+            <radialGradient id="bglow"><stop offset="0%" stop-color="#F2C14E" stop-opacity=".55"/><stop offset="100%" stop-color="#F2C14E" stop-opacity="0"/></radialGradient>
+            <path id="tflow" d="M110 238 L110 70 L320 70 L320 238 Z"/>
+          </defs>
+          <!-- wires -->
+          <g stroke="#9a8a70" stroke-width="4.5" fill="none" stroke-linecap="round">
+            <path d="M188 70 L110 70 L110 238 L150 238"/>
+            <path d="M232 70 L268 70"/>                <!-- gap for cell -->
+            <path d="M300 70 L320 70 L320 238 L270 238"/>
+          </g>
+          <!-- cell on the top-right wire -->
+          <g stroke="#9a8a70" stroke-linecap="round">
+            <line x1="268" y1="58" x2="268" y2="82" stroke-width="3.5"/>
+            <line x1="284" y1="64" x2="284" y2="76" stroke-width="9"/>
+            <line x1="284" y1="70" x2="300" y2="70" stroke-width="4.5"/>
+            <text x="258" y="52" fill="#9a8a70" font-size="12" font-family="monospace" font-weight="700" stroke="none">+</text>
+          </g>
+          <!-- current dots -->
+          <g id="current" style="display:none">
+            <circle r="4.5" fill="#F2C14E"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#tflow"/></animateMotion></circle>
+            <circle r="4.5" fill="#F2C14E"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite"><mpath href="#tflow"/></animateMotion></circle>
+            <circle r="4.5" fill="#F2C14E"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#tflow"/></animateMotion></circle>
+            <circle r="4.5" fill="#F2C14E"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#tflow"/></animateMotion></circle>
+            <circle r="4.5" fill="#F2C14E"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#tflow"/></animateMotion></circle>
+            <circle r="4.5" fill="#F2C14E"><animateMotion dur="2.4s" begin="2.0s" repeatCount="indefinite"><mpath href="#tflow"/></animateMotion></circle>
+          </g>
+          <!-- bulb -->
+          <circle cx="210" cy="52" r="26" fill="url(#bglow)" id="bglowc" opacity="0"/>
+          <circle id="bulb" cx="210" cy="52" r="22" fill="#2a2519" stroke="#9a8a70" stroke-width="2.5"/>
+          <path id="fil" d="M200 60 Q206 44 210 54 Q214 64 220 48" fill="none" stroke="#6a5c44" stroke-width="2.4"/>
+          <!-- probes -->
+          <circle cx="150" cy="238" r="6" fill="#9a8a70"/>
+          <circle cx="270" cy="238" r="6" fill="#9a8a70"/>
+          <!-- object bridging the gap -->
+          <rect id="objbar" x="156" y="230" width="108" height="16" rx="8" fill="none" opacity="0"/>
+          <text id="objlabel" x="210" y="272" text-anchor="middle" fill="#a2937c" font-size="13" font-family="'Hanken Grotesk',sans-serif" font-weight="600">Tap an object to test it</text>
+        </svg>
+      </div>
+      <div class="result" id="result"></div>
+    </div>
+
+    <div class="right">
+      <div class="palette">
+        <div class="plbl">Collected objects — tap to place in the tester</div>
+        <div class="objs" id="objs"></div>
+      </div>
+      <div class="tablewrap">
+        <div class="tcap">Table 3.3: Identifying <b>Conductors and Insulators</b></div>
+        <div class="thead">
+          <div class="h c">S.No.</div><div class="h">Object</div><div class="h">Material</div><div class="h c">Lamp glows</div><div class="h c">Conclusion</div>
+        </div>
+        <div class="tbody" id="tbody"><div class="empty" id="empty">Test objects with the tester and your results will fill in here, one row at a time.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- intro -->
+  <div class="intro" id="intro">
+    <div class="intro-card">
+      <div class="intro-eyebrow">Virtual Experiment · Read before you begin</div>
+      <h2>Conductor or <span>Insulator?</span></h2>
+      <p class="intro-aim"><b>Aim:</b> use a conduction tester (a cell and a lamp with two free ends) to find out which materials let electric current pass through — exactly like Activity 3.11 and Table 3.3 in your textbook.</p>
+      <div class="steps">
+        <div class="xlbl">What to do</div>
+        <ol>
+          <li><b>Tap an object</b> on the right to place it across the two free ends of the tester.</li>
+          <li>Watch the lamp: if it <b>glows</b>, current passes through — the object is a <b>conductor</b>. If it stays dark, it is an <b>insulator</b>.</li>
+          <li>Each result fills a row of <b>Table 3.3</b>. Test all the objects to complete the table.</li>
+        </ol>
+      </div>
+      <div class="intro-actions">
+        <button class="pbtn primary" id="startbtn">Start testing &rarr;</button>
+        <button class="pbtn" id="introBack">Back to lesson</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- celebration -->
+  <div class="fin" id="fin">
+    <div class="star">&#9889;</div>
+    <div class="ft">
+      <b>Table 3.3 complete — well done!</b>
+      <span>Metals (and graphite) are conductors; plastic, rubber, glass, wood, paper and wax are insulators.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+var OBJECTS=[
+  {obj:'Stick',       mat:'Wood',     c:false},
+  {obj:'Scale',       mat:'Plastic',  c:false},
+  {obj:'Bangle',      mat:'Glass',    c:false},
+  {obj:'Paper strip', mat:'Paper',    c:false},
+  {obj:'Candle',      mat:'Wax',      c:false},
+  {obj:'Key',         mat:'Metal',    c:true},
+  {obj:'Eraser',      mat:'Rubber',   c:false},
+  {obj:'Coin',        mat:'Metal',    c:true},
+  {obj:'Pencil lead', mat:'Graphite', c:true},
+];
+var tested={}, order=[], cur=-1;
+var $=function(id){return document.getElementById(id);};
+var objsEl=$('objs'), tbody=$('tbody'), result=$('result'),
+    bulb=$('bulb'), fil=$('fil'), bglowc=$('bglowc'), current=$('current'),
+    objbar=$('objbar'), objlabel=$('objlabel');
+
+OBJECTS.forEach(function(o,i){
+  var b=document.createElement('button'); b.className='obj'; b.textContent=o.obj; b.dataset.i=i;
+  b.onclick=function(){ test(i,b); };
+  objsEl.appendChild(b);
+});
+$('ptot').textContent=OBJECTS.length;
+
+function test(i,el){
+  var o=OBJECTS[i];
+  cur=i;
+  [].forEach.call(objsEl.querySelectorAll('.obj'),function(x){x.classList.remove('cur')});
+  el.classList.add('cur');
+  // tester visuals
+  objbar.setAttribute('opacity','1');
+  objbar.setAttribute('fill', o.c?'#F2C14E':'#5a5142');
+  objbar.setAttribute('stroke', o.c?'#F2C14E':'#6a5c44');
+  objbar.setAttribute('stroke-width','1.5');
+  current.style.display = o.c?'':'none';
+  bulb.setAttribute('fill', o.c?'#F2C14E':'#2a2519');
+  bulb.setAttribute('stroke', o.c?'#F2C14E':'#9a8a70');
+  fil.setAttribute('stroke', o.c?'#8a5a00':'#6a5c44');
+  bglowc.setAttribute('opacity', o.c?'1':'0');
+  objlabel.textContent=o.obj+' ('+o.mat+')';
+  objlabel.setAttribute('fill', o.c?'#F2C14E':'#a2937c');
+  // result
+  var col=o.c?'#F2C14E':'#8FA0B8';
+  result.style.borderColor=col+'55';
+  result.innerHTML='<div class="t" style="color:'+col+'">'+o.obj+' — the lamp '+(o.c?'glows':'stays dark')+'</div>'+
+    '<div class="d">'+(o.c
+      ? 'Current passes easily through '+o.mat.toLowerCase()+', so it is a <b>good conductor</b> of electricity. Metals (and graphite) are conductors.'
+      : 'Current cannot pass through '+o.mat.toLowerCase()+', so it is an <b>insulator</b> (poor conductor). Plastic, rubber, glass, wood, paper and wax are insulators.')+'</div>';
+  // record once
+  if(!tested[i]){ tested[i]=true; order.push(i); el.classList.add('tested'); }
+  renderTable();
+}
+
+function renderTable(){
+  if(order.length===0){ return; }
+  var emp=$('empty'); if(emp) emp.remove();
+  tbody.innerHTML='';
+  order.forEach(function(idx,n){
+    var o=OBJECTS[idx];
+    var row=document.createElement('div');
+    row.className='trow'+(idx===cur?' last':'');
+    row.innerHTML='<div class="sno">'+String(n+1).padStart(2,'0')+'</div>'+
+      '<div class="on">'+o.obj+'</div><div class="om">'+o.mat+'</div>'+
+      '<div class="cellc">'+(o.c?'<span class="chip glow"><span class="cd"></span>Yes</span>':'<span class="chip no"><span class="cd"></span>No</span>')+'</div>'+
+      '<div class="cellc">'+(o.c?'<span class="chip cond">Conductor</span>':'<span class="chip insu">Insulator</span>')+'</div>';
+    tbody.appendChild(row);
+  });
+  tbody.scrollTop=tbody.scrollHeight;
+  $('pcount').textContent=order.length;
+  $('fin').classList.toggle('show', order.length===OBJECTS.length);
+}
+
+$('resetbtn').onclick=function(){
+  tested={}; order=[]; cur=-1;
+  [].forEach.call(objsEl.querySelectorAll('.obj'),function(x){x.classList.remove('cur','tested')});
+  objbar.setAttribute('opacity','0'); current.style.display='none';
+  bulb.setAttribute('fill','#2a2519'); bulb.setAttribute('stroke','#9a8a70'); fil.setAttribute('stroke','#6a5c44'); bglowc.setAttribute('opacity','0');
+  objlabel.textContent='Tap an object to test it'; objlabel.setAttribute('fill','#a2937c');
+  tbody.innerHTML='<div class="empty" id="empty">Test objects with the tester and your results will fill in here, one row at a time.</div>';
+  result.style.borderColor='rgba(230,162,60,.11)';
+  result.innerHTML='<div class="t" style="color:#a2937c">Pick an object to test</div><div class="d">Tap an object on the right to place it across the tester’s two free ends.</div>';
+  $('pcount').textContent='0'; $('fin').classList.remove('show');
+};
+var helpMode=false;
+function hideIntro(){ var i=$('intro'); i.classList.add('hide'); setTimeout(function(){ if(i.classList.contains('hide')) i.style.display='none'; },450); }
+$('howbtn').onclick=function(){ helpMode=true; $('startbtn').textContent='Got it!'; $('introBack').textContent='Close'; var i=$('intro'); i.style.display=''; i.classList.remove('hide'); };
+$('startbtn').onclick=function(){ hideIntro(); };
+$('introBack').onclick=function(){ if(helpMode){ helpMode=false; hideIntro(); } else { window.LearnLab&&LearnLab.exit(); } };
+
+// initial result text
+result.style.borderColor='rgba(230,162,60,.11)';
+result.innerHTML='<div class="t" style="color:#a2937c">Pick an object to test</div><div class="d">Tap an object on the right to place it across the tester’s two free ends.</div>';
+</script>
+</body>
+</html>

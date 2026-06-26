@@ -1,0 +1,58 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Electricity — Circuits and their Components",
+  "topic": "Electrical Conductors and Insulators",
+  "topicId": "ch3_conductors_insulators",
+  "experiment": "conductor",
+  "activityAfterSlide": 1,
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "3.4 Electrical Conductors and Insulators",
+      "body": "Why did we use metal wires for making electric circuits? Can we not use some other materials for wires? Also, why are electric wires covered with plastic or rubber?\n\nSuppose, we make wires of materials other than metal and use them for making the electrical circuit. Do you think the electric current will pass through those materials in such a circuit?\n\nActivity 3.11: Let us identify — Connect an electric cell and a lamp while leaving the two ends of wires free as shown in Fig. 3.15a. Touch the two free ends of the wires momentarily. Does the lamp glow? If yes, our tester is ready. We can use this tester to identify the materials through which electric current passes. Collect objects of different materials, such as metal spoons, coins, cork, rubber, glass, keys, pins, plastic scale, wooden block, aluminium foil, candle, sewing needle, cardboard, paper, and pencil lead. One by one, touch the free ends of the tester's wires to both ends of each object you have collected (Fig. 3.15b). Make sure the wires don't touch each other. Does the lamp glow every time? Record your observations in Table 3.3.",
+      "imageCaption": "Fig. 3.15: (a) Conduction tester (b) Using the conduction tester for testing a material"
+    },
+    {
+      "template": "introduce",
+      "heading": "Conductors and Insulators",
+      "body": "Analyse your observations. Did the lamp glow for all materials? The lamp glows for some materials only. This means that electric current can pass easily through some materials but not through others. The materials through which electric current can flow easily are called good conductors, or conductors of electricity. The materials through which current cannot pass through are called insulators, or poor conductors of electricity. Based on the observations you have recorded in Table 3.3, conclude which materials are conductors of electricity and which are insulators. Note it in Table 3.3.\n\nFrom your conclusions in Table 3.3, you would have realised that metals are conductors of electricity, and thus, are used for making wires.\n\nDive Deeper: Silver, copper, and gold are the best electrical conductors. However, for making electrical wires, mainly copper is used due to its comparatively lower cost and abundant supply. Different types of electrical wires are used for different uses.",
+      "imageCaption": "Table 3.3: Identifying Conductors and Insulators"
+    },
+    {
+      "template": "web",
+      "heading": "Table 3.3: Identifying Conductors and Insulators",
+      "figure": "ch3_conductors_table"
+    },
+    {
+      "template": "introduce",
+      "heading": "Why Both Are Important",
+      "body": "From Table 3.3, you would have also realised that plastic, rubber, and ceramics are electrical insulators. Have you now understood why wires are covered with those materials?\n\nConductors and insulators are both important. Electrical wires, switches, connectors of plugs, and sockets are made of conductors. Insulators like rubber, plastics, and ceramics are used to cover wires, plug tops, and switches to protect people from electric shocks.\n\nCaution — Our body is a conductor of electricity. Electric current passing through our body may cause severe injury or even death. Always handle electrical appliances with care. Never touch switches or plugs with wet hands, or use electrical devices in wet areas, or handle equipment with damaged insulation or broken plugs.\n\nDive Deeper: Have you ever wondered how the electricity from a cell or battery is different from the electricity coming from a wall socket? Electricity from batteries usually powers small devices and is of a type called Direct Current (DC). In contrast, the electricity from power plants that come to the wall socket is known as Alternating Current (AC) and can run larger appliances."
+    },
+    {
+      "template": "introduce",
+      "heading": "In a Nutshell",
+      "body": "• An electric cell is a portable source of electrical energy.\n• An electric cell has two terminals; one is called positive (+ve) while the other is negative (–ve).\n• In an incandescent electric lamp, there is a thin wire called the filament, which gets hot and glows to produce light when electric current passes through it.\n• An LED has two terminals, one is positive (attached to a longer wire) and the other is negative (the shorter wire).\n• Electric current can pass through LED in one direction only.\n• An LED lights up only when its positive terminal (longer wire) connects to the positive terminal of the battery and its negative terminal (shorter wire) connects to the negative terminal of the battery.\n• A switch is a simple device that either completes or breaks a circuit.\n• The direction of electric current in a closed electrical circuit is taken to be from the positive to the negative terminal of the electric cell.\n• A representation of an electrical circuit using symbols is called its circuit diagram.\n• Materials through which electric current can flow easily are called good conductors or conductors of electricity.\n• Materials through which current cannot pass through are called insulators or poor conductors of electricity."
+    },
+    {
+      "template": "introduce",
+      "heading": "Science and Society",
+      "body": "Electric cells or batteries are compact portable sources of electrical energy that make the use of some electrical devices more convenient. These cells and batteries come in various shapes and sizes for different purposes, such as cylindrical batteries for torchlights, clocks, remotes, toys; button cells for watches, hearing aids; and rechargeable batteries for mobile phones, laptops, and electric vehicles."
+    },
+    {
+      "template": "introduce",
+      "heading": "Let Us Enhance Our Learning (Q1–6)",
+      "body": "1. Choose the incorrect statement.\n(i) A switch is the source of electric current in a circuit.\n(ii) A switch helps to complete or break the circuit.\n(iii) A switch helps us to use electricity as per our requirement.\n(iv) When the switch is in 'OFF' position, there is an air gap between its terminals.\n\n2. Observe Fig. 3.16. With which material connected between the ends A and B, the lamp will not glow?\n\n3. In Fig. 3.17, if the filament of one of the lamps is broken, will the other glow? Justify your answer.\n\n4. A student forgot to remove the insulator covering from the connecting wires while making a circuit. If the lamp and the cell are working properly, will the lamp glow?\n\n5. Draw a circuit diagram for a simple torch using symbols for electric components.\n\n6. In Fig. 3.18: (i) If S2 is in 'ON' position, S1 is in 'OFF' position, which lamp(s) will glow? (ii) If S2 is in 'OFF' position, S1 is in 'ON' position, which lamp(s) will glow? (iii) If S1 and S2 both are in 'ON' position, which lamp(s) will glow? (iv) If both S1 and S2 are in 'OFF' position, which lamp(s) will glow?"
+    },
+    {
+      "template": "introduce",
+      "heading": "Let Us Enhance Our Learning (Q7–11)",
+      "body": "7. Vidyut has made the circuit as shown in Fig. 3.19. Even after closing the circuit, the lamp does not glow. What can be the possible reasons? List as many possible reasons as you can for this faulty operation. What will you do to find out why the lamp did not glow?\n\n8. In Fig. 3.20, in which case(s) the lamp/LED will not glow when the switch is closed?\n\n9. Suppose the '+' and '–' symbols cannot be read on a battery. Suggest a method to identify the two terminals of this battery.\n\n10. You are given six cells marked A, B, C, D, E, and F. Some of these are working and some are not. Design an activity to identify which of them are working. (i) List the items that you require. (ii) Write the procedure that you will follow. (iii) With the items, carry out the activity to identify the cells that are working.\n\n11. Using an LED that requires two cells in series to glow, Tanya made the circuit as shown in Fig. 3.21. Will the lamp glow? If not, draw the wires for correct connections."
+    },
+    {
+      "template": "introduce",
+      "heading": "Exploratory Projects",
+      "body": "• Suppose that due to some problem, the power supply is disrupted in your area for two days. List out which actions from your daily life you would not be able to do.\n\n• Using a solar panel (Fig. 3.22a) as a source of electrical energy, make a circuit to run a toy fan (Fig. 3.22b) as shown in Fig. 3.22c.\n\n• Visit an electrical items shop. With the help of the shopkeeper, identify the various types of cells available. For each cell, also find out which device(s) it is used for. Prepare a report.\n\n• Prepare a list of objects in your home under three categories: (i) Objects which are electrical insulators only (ii) Objects which are electrical conductors only (iii) Objects which are made of both, whose some parts are insulators and some electrical conductors."
+    }
+  ]
+}

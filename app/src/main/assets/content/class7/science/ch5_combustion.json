@@ -1,0 +1,32 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Changes Around Us — Physical and Chemical",
+  "topic": "Combustion",
+  "topicId": "ch5_combustion",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "5.3.2 Combustion",
+      "body": "Let us recall the burning of a magnesium ribbon (Fig. 5.5) learnt in the chapter 'The World of Metals and Non-metals'. Can you predict if this is a physical or a chemical change?\n\nWhen the magnesium ribbon is burnt, a new substance, magnesium oxide, is formed. So, the burning of magnesium ribbon also involves a chemical change. We observed that heat and light are also produced along with the formation of a new substance in this reaction. The burning of magnesium ribbon can be represented as —\nMagnesium (Ribbon) + Oxygen (Air) → Magnesium oxide (White powder) + Heat + Light\n\nA chemical reaction in which a substance reacts with oxygen and produces heat and/or light is called combustion. Substances that undergo combustion reactions are called combustible substances. For example, wood, paper, cotton, kerosene, etc., are combustible substances.",
+      "imageCaption": "Fig. 5.5: Burning magnesium ribbon"
+    },
+    {
+      "template": "introduce",
+      "heading": "Activity 5.5: Is Oxygen Needed for Burning?",
+      "body": "Let us find out whether the presence of oxygen is essential for combustion.\n\nActivity 5.5: Let us investigate — Place two identical candles on two separate petri dishes and light them. Cover one of these with a glass tumbler, as shown in Fig. 5.6. What happens to the candle flames in the two cases?\n\nWe observe that the candle that was not covered (Fig. 5.6a) continues to burn, whereas the candle that was covered with a glass tumbler (Fig. 5.6b) stops burning after some time. Why does this happen? Since the candle covered by the glass tumbler does not have a continuous supply of air, the flame gets extinguished soon. The component of air that supports combustion is oxygen. This can be confirmed by the presence of carbon dioxide in the glass tumbler inverted on the candle. How can you test the presence of carbon dioxide gas? You can test the carbon dioxide gas by adding a small amount of lime water in the petri dish. You will notice that it turns milky. This carbon dioxide was formed by the carbon from the wax and the oxygen from the air. In other words, oxygen is required for combustion.",
+      "imageCaption": "Fig. 5.6: Candle (a) burning (b) covered with a glass tumbler"
+    },
+    {
+      "template": "introduce",
+      "heading": "Science and Society · Nature's Wonders",
+      "body": "Science and Society — If a person's clothes catch fire, what is the best way to extinguish the fire? Wrap a blanket or cloth around the person. This cuts off the supply of air, and the fire gets extinguished. (Caution: synthetic blanket or cloth should never be used to put out a fire, as these can melt and stick to the skin.)\n\nFascinating Facts — Nature's wonders: You might have seen some insects emitting light in a garden or a field in late evenings. These insects are called fireflies, and their light is produced by a chemical change. This type of light production (without heat) in living organisms is called bioluminescence."
+    },
+    {
+      "template": "introduce",
+      "heading": "Ignition Temperature and the Fire Triangle",
+      "body": "Is the presence of air enough for combustion? We learnt above that combustible substances and oxygen are necessary for combustion. We also know that paper is a combustible substance, but we can keep it in the air for any length of time without it catching fire. What else is needed to start combustion?\n\nActivity 5.6: Let us investigate — (Caution: perform this activity under the supervision of your teacher or an adult.) Hold a piece of paper with a pair of tongs and bring a lighted matchstick to it. It quickly catches fire. Do we say that we need a fire to start the burning process? Take another piece of paper. Using a magnifying glass, focus the sunrays to make the smallest and brightest spot on the paper, as shown in Fig. 5.7a. Hold it there for some time. What do you observe? We observe that the paper starts to emit smoke, and then catches fire (Fig. 5.7b). Thus, we find that a substance can burn even without fire. How do we explain this change? Focusing sunrays on the paper heats it. The temperature of the paper increases with time. After some time, the paper becomes so hot that it starts burning. This minimum temperature at which a substance catches fire is called its ignition temperature. Since the temperature of the lighted matchstick was already higher than the ignition temperature of the paper, it caught fire almost immediately.\n\nSo, we can conclude that for the combustion process to occur, there are three requirements (Fig. 5.8) — (i) A combustible substance, also called 'fuel'; (ii) Oxygen; (iii) Heat that allows the fuel to reach its ignition temperature.",
+      "imageCaption": "Fig. 5.8: Fire triangle (fuel, oxygen, heat)"
+    }
+  ]
+}

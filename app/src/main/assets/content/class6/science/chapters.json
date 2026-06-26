@@ -1,0 +1,51 @@
+[
+  {
+    "id": "ch02",
+    "number": 2,
+    "name": "Diversity in the Living World",
+    "contentId": "g6-sci-ch02",
+    "topics": [
+      { "id": "diversity_intro",   "name": "Diversity in plants and animals",         "estimatedMinutes": 20 },
+      { "id": "grouping_plants",   "name": "How to group plants?",                    "estimatedMinutes": 25 },
+      { "id": "grouping_animals",  "name": "How to group animals?",                   "estimatedMinutes": 15 },
+      { "id": "habitats",          "name": "Plants and animals in different surroundings", "estimatedMinutes": 20 }
+    ]
+  },
+  {
+    "id": "ch10",
+    "number": 10,
+    "name": "Motion & Measurement of Distances",
+    "topics": [
+      { "id": "motion_intro",       "name": "Types of Motion",           "estimatedMinutes": 15 },
+      { "id": "measurement_units",  "name": "Standard Units of Length",  "estimatedMinutes": 12 }
+    ]
+  },
+  {
+    "id": "ch11",
+    "number": 11,
+    "name": "Light, Shadows & Reflections",
+    "topics": [
+      { "id": "light_sources", "name": "Sources of Light",       "estimatedMinutes": 12 },
+      { "id": "shadows",       "name": "Formation of Shadows",   "estimatedMinutes": 15, "labId": "light_shadows_lab" }
+    ]
+  },
+  {
+    "id": "ch12",
+    "number": 12,
+    "name": "Electricity & Circuits",
+    "topics": [
+      { "id": "electric_circuit",      "name": "Electric Circuit",        "estimatedMinutes": 15, "labId": "electricity_lab" },
+      { "id": "conductors_insulators", "name": "Conductors & Insulators", "estimatedMinutes": 12 }
+    ]
+  },
+  {
+    "id": "ch13",
+    "number": 13,
+    "name": "Fun with Magnets",
+    "topics": [
+      { "id": "magnetic_materials", "name": "Magnetic & Non-magnetic Materials", "estimatedMinutes": 15, "labId": "magnetism_lab_v1" },
+      { "id": "poles_magnet",       "name": "Poles of a Magnet",                 "estimatedMinutes": 12, "labId": "magnetism_lab_v1" },
+      { "id": "compass_direction",  "name": "Compass & Finding Direction",       "estimatedMinutes": 10 }
+    ]
+  }
+]

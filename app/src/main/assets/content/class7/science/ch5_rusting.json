@@ -1,0 +1,15 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Changes Around Us — Physical and Chemical",
+  "topic": "Rusting",
+  "topicId": "ch5_rusting",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "5.3.1 Rusting",
+      "body": "5.3 Some Other Processes Involving Chemical Changes.\n\nIn the rusting of iron, which you studied in the chapter 'The World of Metals and Non-metals', a new brown-coloured substance called rust is formed. Thus, rusting is also a chemical change because it involves the formation of a new substance, iron oxide (Fig. 5.4).",
+      "imageCaption": "Fig. 5.4: Rusted iron nails"
+    }
+  ]
+}

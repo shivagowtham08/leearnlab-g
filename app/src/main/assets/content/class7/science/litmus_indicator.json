@@ -1,0 +1,76 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Exploring Substances: Acidic, Basic, and Neutral",
+  "topic": "Litmus as an Indicator",
+  "topicId": "litmus_indicator",
+  "experiment": "litmus",
+  "activityAfterSlide": 2,
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "A Visit to the Science Fair",
+      "body": "On 28 February, the school hosted a science fair to celebrate National Science Day. At the entry gate, siblings Ashwin and Keerthi were greeted with a white sheet of paper. They were curious to know why a white sheet of paper was given to them!\n\nA few steps ahead, there was a volunteer spraying a liquid on these sheets of paper. The siblings also got their white sheets sprayed. To their surprise, the words 'Welcome to the Wonderful World of Science' appeared on the papers the moment the liquid was sprayed (Fig. 2.1). They were excited and eager to know how this happened and the reason behind it.\n\nTheir curiosity was partly satisfied at the 'Colourful World of Substances' stall. They saw many activities showing colour changes on mixing different substances. They decided to explore these changes further. Let us join them on this learning adventure.",
+      "imageCaption": "Fig. 2.1: Scene of a science fair",
+      "figure": "sciencefair_fig"
+    },
+    {
+      "template": "introduce",
+      "heading": "Activity 2.1: Let us explore",
+      "body": "Collect samples of lemon juice, soap solution, amla juice, tamarind water, vinegar, baking soda solution, lime water, tap water, washing powder solution, sugar solution, and salt solution.\n\nTake a strip of blue litmus paper and cut it into small pieces.\n\nSpread these pieces on a clean and dry white tile.\n\nUsing a dropper, put one drop of each of the samples, one-by-one, on these litmus paper pieces, as shown in Fig. 2.2a.\n\nDo you observe any change in the colour of the blue litmus pieces?\n\nRecord your observations in Table 2.1.\n\nRepeat the same activity with pieces of red litmus paper as shown in Fig. 2.2b and record your observations in Table 2.1.",
+      "imageCaption": "Fig. 2.2: Colour change in blue and red litmus paper"
+    },
+    {
+      "template": "introduce",
+      "heading": "Preparing Lime Water",
+      "body": "How to prepare lime water? Do not confuse lime water with the word lime, which is a fruit similar to lemon.\n\nLime water (solution of calcium hydroxide in water) can be easily prepared by mixing lime (chuna, i.e. calcium oxide) in water and leaving it undisturbed for some time, say an hour. Filter the liquid into another container and use it as lime water."
+    },
+    {
+      "template": "web",
+      "heading": "Table 2.1: Testing the nature of samples with blue and red litmus papers",
+      "figure": "litmus_table"
+    },
+    {
+      "template": "introduce",
+      "heading": "Sorting into Three Groups",
+      "body": "Now, let us analyse Table 2.1 and sort the samples into three groups as follows —\n\nGroup A with samples that turn the blue litmus paper to red.\n\nGroup B with samples that turn the red litmus paper to blue.\n\nGroup C with samples that do not affect either of the two litmus papers.\n\nRecord the data in Table 2.2."
+    },
+    {
+      "template": "fill_table",
+      "heading": "Table 2.2: Grouping of samples tested in Table 2.1",
+      "rows": []
+    },
+    {
+      "template": "introduce",
+      "heading": "Litmus — Our First Indicator",
+      "body": "“I am curious to know — what are these red and blue litmus paper strips made of? Why do they change colour when drops of some samples are put on them?”\n\nLet us find out! Litmus is a natural substance obtained from lichens. It is available both as a solution and in the form of paper strips, known as litmus paper. The litmus paper is available in two colours — blue and red, as shown in Fig. 2.3.",
+      "imageCaption": "Fig. 2.3: Blue and red litmus paper strips"
+    },
+    {
+      "template": "introduce",
+      "heading": "Acidic, Basic and Neutral",
+      "body": "Substances that turn blue litmus paper to red are acidic in nature, while those that turn red litmus paper to blue are basic in nature. Since litmus shows different colours in acidic and basic solutions, it is called an acid-base indicator.\n\nSome other substances, both natural and synthetic, can also be used as indicators. Synthetic indicators are made in laboratories, and you will learn more about them in higher grades."
+    },
+    {
+      "template": "introduce",
+      "heading": "Holistic Lens: Lichens",
+      "body": "Lichens are formed by the association of two living organisms, a fungus and an alga. They grow on rocks and trees in regions that have abundant rainfall and clean air.\n\nDo you find lichens on trees in your neighbourhood?"
+    },
+    {
+      "template": "introduce",
+      "heading": "Naming the Groups' Nature",
+      "body": "Now, let us classify the substances sorted in Group A, Group B, and Group C in Table 2.2.\n\nThe substances in Group A, such as lemon juice, amla juice, tamarind water, and vinegar turned the blue litmus paper to red, implying that these substances are acidic in nature.\n\nThe substances in Group B, such as soap solution, baking soda solution, lime water, and washing powder solution turned the red litmus paper to blue. Hence, these substances are basic in nature.\n\nThe substances in Group C, such as tap water, sugar solution, and salt solution, did not change the colour of either litmus paper. Can you predict their nature? These substances are said to be neutral because they are neither acidic nor basic."
+    },
+    {
+      "template": "introduce",
+      "heading": "Activity 2.2: Let us relate and explore",
+      "body": "Are all the substances in Group A of Table 2.2 edible? Have you ever tasted these edible substances? Can you recall their taste? You will find that all these substances taste sour. Thus, we can say that substances that taste sour tend to contain acids and are acidic in nature.\n\nCaution — Do not taste anything until asked to do so. Do not taste any unknown substance.\n\nSome common edible substances and the names of the most common acids present in them are given in Fig. 2.4.\n\nFind out and write the names of the most common acids present in the following substances —\nLemon ______, Curd ______, Tamarind ______, Vinegar ______.",
+      "imageCaption": "Fig. 2.4: The most common acids present in some edible substances"
+    },
+    {
+      "template": "introduce",
+      "heading": "Bases Feel Soapy and Taste Bitter",
+      "body": "Now, let us take one of the substances — baking soda solution — from Group B. Rub the baking soda solution between your fingers. What do you observe? It feels soapy or slippery. Basic substances are generally slippery to touch.\n\nAlso, bases generally taste bitter, but everything that tastes bitter may not contain a base. For example, bitter gourd (karela) possesses a bitter taste but is not basic in nature.\n\n“Now, I can check the nature of floor cleaning liquid using an indicator!”\n\n“If litmus is not available, are there some other natural substances that can serve as acid-base indicators?”"
+    }
+  ]
+}

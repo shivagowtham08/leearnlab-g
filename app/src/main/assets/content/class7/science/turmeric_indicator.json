@@ -1,0 +1,62 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Exploring Substances: Acidic, Basic, and Neutral",
+  "topic": "Turmeric as an Indicator",
+  "topicId": "turmeric_indicator",
+  "experiment": "turmeric",
+  "activityAfterSlide": 2,
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "Turmeric as an Indicator",
+      "body": "We have used blue and red litmus paper strips in Activity 2.1. Can you also make paper strips with some other natural indicators? Find out by performing the following activity."
+    },
+    {
+      "template": "introduce",
+      "heading": "Activity 2.5: Let us prepare",
+      "body": "Take a spoonful of turmeric (haldi) in a petri dish or container and add a little water to make a paste (Fig. 2.9a). You may also grind a piece of fresh turmeric.\n\nCarefully dip a piece of filter paper in the turmeric paste until it gets yellow colour.\n\nTake it out and allow it to dry.\n\nCut this yellow paper into thin strips, which are used as 'turmeric paper' (Fig. 2.9b).\n\nCaution — Perform this step under the supervision of an adult.",
+      "imageCaption": "Fig. 2.9: Preparing turmeric paper"
+    },
+    {
+      "template": "introduce",
+      "heading": "Testing with Turmeric Paper",
+      "body": "Using a dropper, put a drop of each of the samples used in Activity 2.1, one by one, on separate pieces of turmeric paper.\n\nRecord your observations in Table 2.4."
+    },
+    {
+      "template": "fill_table",
+      "heading": "Table 2.4: Testing the nature of samples with turmeric paper",
+      "rows": []
+    },
+    {
+      "template": "introduce",
+      "heading": "What Did You Observe?",
+      "body": "What did you observe?\n\nDo all samples change the colour of the turmeric paper? Group the samples which do not change the colour of the turmeric paper.\n\nCompare them with the samples in Group A, Group B, and Group C in Table 2.2.\n\n“I got a curry stain on my white shirt and on applying soap it changed its colour! Wow! Now I know the reason.”\n\nCan turmeric paper be used as an indicator for acidic substances? Discuss your observations with your classmates.\n\nBased on the observations, we can conclude that turmeric paper can be used to test basic substances. However, it cannot differentiate between acidic and neutral substances."
+    },
+    {
+      "template": "introduce",
+      "heading": "Fascinating Facts: Turmeric, the Golden Spice",
+      "body": "Why is turmeric known as a 'Golden' spice?\n\nTurmeric is a member of the ginger family, which is grown in India and other countries. A common spice in daily households, it is being researched for benefits beyond the taste and colour it provides to the food! In the Ayurvedic system of medicine, turmeric is considered to have numerous health benefits, and is commonly used in several traditional home remedies."
+    },
+    {
+      "template": "introduce",
+      "heading": "A Greeting Card in Turmeric",
+      "body": "Ashwin created a greeting card to pay gratitude to his teacher on the day of Guru Purnima. He applied turmeric paste on white paper and dried it. He wrote his wishes in the teacher's mother tongue (Odia language) on the dried paper using one of the solutions tested in Table 2.4. Which solution can be used to write the message? His teacher applauded his creative use of this concept.\n\n(The card reads: “I respect my teacher as she nurtured curiosity within me and bestowed upon me the gift of learning. I bow my head in gratitude to her!”)"
+    },
+    {
+      "template": "introduce",
+      "heading": "Olfactory Indicators",
+      "body": "“Are there any substances whose odours change on adding acidic or basic substances?”\n\nThere are some substances whose odours change in an acidic or basic medium. These are called olfactory indicators.\n\nLet us explore more!"
+    },
+    {
+      "template": "introduce",
+      "heading": "Activity 2.6: Let us investigate",
+      "body": "Take some finely chopped onions in a container, along with some strips of clean cotton cloth or filter paper.\n\nTightly close the container and leave it overnight.\n\nTake two of the cotton cloth or filter paper strips from the container and check their odour.\n\nKeep them on a clean surface and put a few drops of tamarind water on one strip and a few drops of baking soda solution on the other. Allow the drops to spread on the strips.\n\nCheck the odour again.\n\nDo you notice any change in the odour of the onion strips before and after putting tamarind water and baking soda solution on them?\n\nNote your observations.\n\nSimilarly, test the change in the odour with other acidic and basic substances and record your observations."
+    },
+    {
+      "template": "introduce",
+      "heading": "Know A Scientist: Acharya P. C. Ray",
+      "body": "Acharya Prafulla Chandra Ray (P.C. Ray) is known as the 'Father of Modern Indian Chemistry'. He earned a doctorate in chemistry from the United Kingdom and returned to India. He contributed towards advancing scientific research in India. He also established India's first pharmaceutical company (a company in the field of medicines) in 1901. He was a person rooted in Indian culture and knowledge traditions. Through his writings on the history of chemistry in India, he highlighted the achievements and expertise of ancient Indian scientists to the modern world. Ray, a social reformer, also advocated the use of the mother tongue as a medium of instruction in educational institutions."
+    }
+  ]
+}

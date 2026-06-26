@@ -1,0 +1,43 @@
+{
+  "classId": "6",
+  "subject": "physics",
+  "chapter": "Fun with Magnets",
+  "topic": "Poles of a Magnet",
+  "topicId": "poles_magnet",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "Poles of a Magnet",
+      "body": "Every magnet has two ends called poles — the North (N) pole and the South (S) pole. The strongest magnetic force is at the poles."
+    },
+    {
+      "template": "predict",
+      "heading": "Like Poles",
+      "question": "What happens when you bring two North poles close together?",
+      "answer": "They REPEL each other — they push away. Like poles always repel!"
+    },
+    {
+      "template": "predict",
+      "heading": "Unlike Poles",
+      "question": "What happens when North and South poles face each other?",
+      "answer": "They ATTRACT each other — they pull together. Unlike poles always attract!"
+    },
+    {
+      "template": "conclude",
+      "heading": "The Law of Magnetic Poles",
+      "points": [
+        "Like poles (N–N or S–S) repel each other.",
+        "Unlike poles (N–S) attract each other.",
+        "The attraction and repulsion are strongest at the poles.",
+        "A freely suspended magnet always aligns North–South."
+      ]
+    }
+  ],
+  "labId": "magnetism_lab_v1",
+  "summary": [
+    "Like poles repel; unlike poles attract.",
+    "Every magnet has exactly two poles — North and South.",
+    "Poles cannot be separated; breaking a magnet creates two smaller magnets each with both poles.",
+    "A freely suspended magnet points toward geographic North."
+  ]
+}

@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Turmeric Paper · Interactive</title>
+<link rel="stylesheet" href="fonts.css"><!-- bundled offline fonts (no internet needed) -->
+<style>
+  :root{
+    --bg0:#0c0907; --bg1:#16100a; --bg2:#1d150c;
+    --surface:rgba(38,28,15,.62); --surface-2:rgba(26,19,11,.78); --card:rgba(34,25,13,.7);
+    --txt:#f5ead7; --txt-2:#c0ad88;
+    --txt-3c:#8a7a5d; --line:rgba(255,232,190,.10); --line-2:rgba(255,232,190,.16);
+    --amber:#f0a92b; --amber-2:#ffc24d; --amber-deep:#b9781a; --amber-ink:#2a1c06;
+    --acid:#ff5d73; --acid-2:#ff8a9b; --acid-soft:rgba(255,93,115,.16);
+    --base:#5b8cff; --base-2:#90b1ff; --base-soft:rgba(91,140,255,.16);
+    --neutral:#a99a7e; --neutral-soft:rgba(169,154,126,.14);
+    --glow:rgba(240,169,43,.6);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Hanken Grotesk',sans-serif;color:var(--txt);
+    background:
+      radial-gradient(1100px 540px at 50% -10%, rgba(240,169,43,.18) 0%, transparent 58%),
+      radial-gradient(800px 600px at 100% 110%, rgba(185,120,26,.14) 0%, transparent 55%),
+      linear-gradient(180deg,var(--bg1),var(--bg0));
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(8px,1.6vh,22px) clamp(10px,2.2vw,30px);overflow-x:hidden;
+  }
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");}
+  .wrap{position:relative;z-index:1;width:100%;max-width:min(96vw,150vh);margin:0 auto}
+
+  /* ===== header ===== */
+  .topline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:23px;
+    background:radial-gradient(circle at 35% 28%, #3a2a12, #1c1408);
+    border:1.5px solid var(--amber);color:var(--amber-2);
+    box-shadow:0 8px 20px -6px rgba(240,169,43,.5), inset 0 1px 0 rgba(255,210,120,.25)}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.5rem,3.4vw,2.25rem);
+    margin:2px 0 0;line-height:1;letter-spacing:-.012em;color:var(--txt)}
+  h1 em{font-style:italic;font-weight:500;color:var(--amber-2)}
+  .controls{display:flex;gap:9px;flex-wrap:wrap}
+  .btn{font-family:'Hanken Grotesk';font-weight:700;font-size:.82rem;cursor:pointer;border:1px solid var(--line-2);
+    background:var(--surface);color:var(--txt);padding:10px 15px;border-radius:12px;transition:.16s;user-select:none;
+    }
+  .btn:hover{border-color:var(--amber);color:var(--amber-2);transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px)}
+
+  /* ===== 16:9 stage (the lab) ===== */
+  .stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;
+    border:1px solid var(--line-2);touch-action:none;isolation:isolate;
+    background:linear-gradient(180deg,#1a130b 0%, #140e08 60%, #0e0a06 100%);
+    box-shadow:0 40px 90px -34px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,210,120,.06);}
+  /* warm spotlight cone over the tile */
+  .stage::before{content:"";position:absolute;left:50%;top:-12%;width:760px;height:620px;transform:translateX(-50%);pointer-events:none;
+    background:radial-gradient(closest-side, rgba(255,205,120,.30), rgba(255,190,90,.10) 45%, transparent 72%);
+    filter:blur(4px)}
+  /* dramatic vignette */
+  .stage::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:22px;
+    box-shadow:inset 0 0 160px 30px rgba(0,0,0,.45), inset 0 0 60px 0 rgba(0,0,0,.25)}
+  .world{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:top left;will-change:transform}
+
+  /* bench surface — dark warm wood/metal with amber edge light + reflection */
+  .counter{position:absolute;left:0;top:560px;width:1280px;height:160px;
+    background:linear-gradient(180deg, #271a0d 0%, #160f08 100%);}
+  .counter::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;
+    background:linear-gradient(90deg,transparent,rgba(255,190,90,.55),transparent);box-shadow:0 0 14px rgba(240,169,43,.4)}
+  .counter::after{content:"";position:absolute;left:0;top:3px;width:100%;height:60px;
+    background:linear-gradient(180deg,rgba(255,190,90,.06),transparent)}
+
+  /* ===== reagent bottles ===== */
+  .bottle{position:absolute;width:88px;height:170px;opacity:1}
+  .world.revealed .bottle{opacity:0;transform:translateY(20px);animation:riseIn .55s cubic-bezier(.2,.9,.3,1) forwards}
+  .world.revealed .bottle:nth-child(1){animation-delay:.22s}.world.revealed .bottle:nth-child(2){animation-delay:.27s}
+  .world.revealed .bottle:nth-child(3){animation-delay:.32s}.world.revealed .bottle:nth-child(4){animation-delay:.37s}
+  .world.revealed .bottle:nth-child(5){animation-delay:.42s}.world.revealed .bottle:nth-child(6){animation-delay:.47s}
+  .world.revealed .bottle:nth-child(7){animation-delay:.52s}.world.revealed .bottle:nth-child(8){animation-delay:.57s}
+  .world.revealed .bottle:nth-child(9){animation-delay:.62s}.world.revealed .bottle:nth-child(10){animation-delay:.67s}
+  .world.revealed .bottle:nth-child(11){animation-delay:.72s}
+  @keyframes riseIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+  .bottle .bsvg{width:88px;height:170px;display:block;filter:drop-shadow(0 14px 12px rgba(0,0,0,.55))}
+  .bottle .blabel{position:absolute;top:166px;left:50%;transform:translateX(-50%);width:100px;text-align:center;
+    font-family:'Hanken Grotesk';font-size:12.5px;font-weight:700;line-height:1.12;color:#ecdcb6}
+  .bottle .bnat{font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:transparent;margin-top:2px}
+  .bottle .glow{position:absolute;inset:-8px;border-radius:26px;opacity:0;transition:.2s;
+    box-shadow:0 0 0 2px var(--amber),0 0 30px 6px var(--glow)}
+  .bottle.hot{transform:translateY(-10px);transition:transform .18s}
+  .bottle.hot .glow{opacity:1}
+
+  /* ===== white tile + litmus strips ===== */
+  .tile{position:absolute;left:330px;top:196px;width:620px;height:212px;border-radius:20px;
+    background:linear-gradient(155deg,#f4efe6 0%, #d9d2c4 60%, #c3bba9 100%);
+    box-shadow:0 34px 54px -22px rgba(0,0,0,.8), inset 0 2px 0 rgba(255,255,255,.85),
+               0 0 0 1px rgba(255,210,120,.12), 0 0 60px -10px rgba(255,200,110,.25);}
+  .tile::before{content:"";position:absolute;inset:9px;border-radius:13px;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(120,100,60,.10)}
+  .tile::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
+    background:linear-gradient(125deg,rgba(255,255,255,.7),transparent 36%)}
+  .tile-cap{position:absolute;left:330px;top:170px;width:620px;text-align:center;
+    font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,228,176,.92)}
+
+  .strip{position:absolute;width:184px;height:72px;border-radius:5px;cursor:pointer;overflow:hidden;
+    transition:background-color .14s ease,transform .18s,box-shadow .18s;
+    box-shadow:0 14px 20px -7px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(0,0,0,.06);
+    background-image:
+      repeating-linear-gradient(96deg,rgba(255,255,255,.16) 0 2px,transparent 2px 6px),
+      repeating-linear-gradient(2deg,rgba(0,0,0,.05) 0 1px,transparent 1px 8px);}
+  .strip.wet{box-shadow:0 14px 20px -7px rgba(0,0,0,.6), inset 0 0 22px rgba(255,255,255,.5)}
+  .strip-turm{left:540px;top:258px;width:200px;background-color:#e3b220}
+  .strip.armed{transform:scale(1.06) rotate(-.5deg);box-shadow:0 20px 28px -8px rgba(0,0,0,.65),0 0 0 3px var(--amber),0 0 32px var(--glow)}
+  .strip-lab{position:absolute;width:184px;text-align:center;font-family:'Hanken Grotesk';font-size:15px;font-weight:800;color:#3f3115;letter-spacing:.01em}
+  .lab-turm{left:540px;top:340px;width:200px}
+  /* dye bloom that spreads from the impact point */
+  .bloom{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(0);pointer-events:none;
+    transition:transform .12s cubic-bezier(.3,.7,.3,1);will-change:transform}
+  .ripple-ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.95);pointer-events:none;opacity:0;z-index:24}
+  @keyframes ringgo{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(2.6)}}
+  .droplet{position:absolute;border-radius:50%;pointer-events:none;z-index:31;
+    box-shadow:0 0 6px rgba(255,255,255,.4)}
+
+  /* classified badge pop */
+  .classify{position:absolute;z-index:60;display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+    font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+    transform:translate(-50%,0) scale(.6);opacity:0;white-space:nowrap;pointer-events:none;
+    box-shadow:0 10px 26px -8px rgba(0,0,0,.7)}
+  .classify.go{animation:classpop 1.7s cubic-bezier(.2,1.2,.4,1) forwards}
+  @keyframes classpop{0%{opacity:0;transform:translate(-50%,0) scale(.6)}
+    16%{opacity:1;transform:translate(-50%,-14px) scale(1.06)}26%{transform:translate(-50%,-16px) scale(1)}
+    78%{opacity:1;transform:translate(-50%,-18px) scale(1)}100%{opacity:0;transform:translate(-50%,-30px) scale(.96)}}
+  .spark{position:absolute;width:7px;height:7px;pointer-events:none;z-index:59}
+
+  /* ===== beaker ===== */
+  .beaker{position:absolute;left:978px;top:248px;width:124px;height:186px}
+  .beaker svg{filter:drop-shadow(0 12px 12px rgba(0,0,0,.5))}
+  .beaker .blabel2{position:absolute;top:188px;left:0;width:124px;text-align:center;font-family:'Hanken Grotesk';font-size:13px;font-weight:700;color:#e7d6b0}
+  .beaker.armed svg{transform:scale(1.05)}
+  .bubble{animation:rise 2.6s linear infinite}
+  @keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.85}100%{transform:translateY(-46px);opacity:0}}
+
+  /* ===== dropper ===== */
+  .dropper{position:absolute;left:1140px;top:200px;width:80px;height:200px;cursor:grab;z-index:40;touch-action:none;transition:transform .15s ease;will-change:left,top}
+  .dropper.grab{cursor:grabbing}
+  .dropper.armed{transform:scale(1.06)}
+  .dropper svg{display:block;filter:drop-shadow(0 16px 12px rgba(0,0,0,.6))}
+  .bulb{transform-origin:40px 12px;transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
+  .dropper.squeeze .bulb{transform:scaleY(.72)}
+  .fluidcol{transition:height .35s ease,y .35s ease}
+  .hint{position:absolute;left:50%;top:-32px;transform:translateX(-50%);pointer-events:none}
+  .hint span{display:inline-flex;align-items:center;gap:5px;background:rgba(12,9,6,.92);color:var(--amber-2);
+    font-family:'Space Mono',monospace;font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:8px;white-space:nowrap;
+    border:1px solid var(--line-2);box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+  .hint span::after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);
+    border:5px solid transparent;border-top-color:rgba(12,9,6,.92);border-bottom:0}
+
+  .drop{position:absolute;width:15px;height:19px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;z-index:30;opacity:0;
+    box-shadow:inset -2px -2px 4px rgba(0,0,0,.25), 0 0 12px rgba(255,255,255,.5)}
+
+  /* ===== readout panel (left) ===== */
+  .readout{position:absolute;left:34px;top:298px;width:256px;border-radius:16px;padding:15px 16px;
+    background:var(--card);border:1px solid var(--line-2);
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,210,120,.06)}
+  .readout::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:3px;
+    background:linear-gradient(180deg,var(--amber),var(--amber-deep))}
+  .readout .lr-h{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-2);padding-left:8px}
+  .readout .lr-row{display:flex;align-items:center;gap:10px;margin-top:9px;padding-left:8px}
+  .lr-swatch{width:30px;height:30px;border-radius:8px;border:1px solid var(--line-2);background:#2a2012;flex:none;
+    box-shadow:inset 0 0 8px rgba(0,0,0,.4)}
+  .lr-name{font-family:'Fraunces',serif;font-weight:600;font-size:16px;color:var(--txt)}
+  .lr-step{margin-top:12px;padding:11px 0 0 8px;font-size:13px;color:#d8c7a0;line-height:1.5;border-top:1px solid var(--line)}
+  .lr-step b{color:var(--txt);font-weight:700}
+
+  /* ===== SQUEEZE button ===== */
+  .fab{position:absolute;left:1118px;top:566px;width:128px;height:128px;border-radius:50%;border:none;cursor:pointer;
+    z-index:45;display:grid;place-items:center;color:var(--amber-ink);font-weight:800;font-family:'Space Mono',monospace;
+    font-size:14px;letter-spacing:.06em;text-align:center;line-height:1.05;
+    background:radial-gradient(circle at 36% 30%, #ffd98a, var(--amber-2) 48%, var(--amber-deep));
+    box-shadow:0 18px 36px -8px rgba(240,169,43,.6), 0 0 40px -6px var(--glow), inset 0 2px 5px rgba(255,235,180,.7), inset 0 -7px 14px rgba(120,72,8,.5);
+    transition:transform .12s, box-shadow .2s;animation:fabpulse 2.4s ease-in-out infinite}
+  .fab::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px dashed rgba(60,38,6,.4)}
+  .fab:active{transform:scale(.9)}
+  .fab.fire{animation:fabfire .45s ease-out}
+  @keyframes fabfire{0%{box-shadow:0 0 0 0 var(--glow),0 18px 36px -8px rgba(240,169,43,.6), inset 0 2px 5px rgba(255,235,180,.7), inset 0 -7px 14px rgba(120,72,8,.5)}
+    100%{box-shadow:0 0 0 26px rgba(240,169,43,0),0 18px 36px -8px rgba(240,169,43,.6), inset 0 2px 5px rgba(255,235,180,.7), inset 0 -7px 14px rgba(120,72,8,.5)}}
+  .fab .fi{font-size:30px;line-height:1;filter:drop-shadow(0 1px 0 rgba(255,235,180,.5))}
+  @keyframes fabpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+  /* ===== on-bench progress strip (top-left) ===== */
+  .stage-progress{position:absolute;left:18px;top:16px;z-index:50;width:min(430px,44%);
+    background:var(--surface-2);border:1px solid var(--line-2);border-radius:13px;padding:10px 14px 11px;
+    box-shadow:0 16px 36px -16px rgba(0,0,0,.7)}
+  .stage-progress.hide{opacity:0;pointer-events:none}
+  .sp-bar{height:8px;border-radius:999px;background:rgba(255,232,190,.10);overflow:hidden;border:1px solid var(--line)}
+  .sp-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--amber-deep),var(--amber-2));
+    box-shadow:0 0 12px rgba(240,169,43,.5);transition:width .55s cubic-bezier(.3,1,.4,1)}
+  .sp-stats{display:flex;align-items:center;gap:13px;margin-top:8px;font-family:'Space Mono',monospace;font-size:.78rem;font-weight:700}
+  .sp-count{color:#dccaa2;margin-right:auto;letter-spacing:.02em}
+  .sp-dot{display:inline-flex;align-items:center;gap:5px;color:var(--txt)}
+  .sp-dot i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .sp-dot.acid i{background:var(--acid);box-shadow:0 0 8px var(--acid)} .sp-dot.base i{background:var(--base);box-shadow:0 0 8px var(--base)} .sp-dot.neut i{background:var(--neutral)}
+  @media(max-width:620px){ .stage-progress{width:54%;padding:8px 11px 9px} .sp-stats{gap:9px;font-size:.62rem} }
+
+  /* ===== notebook tab + drawer ===== */
+  .nb-tab{position:absolute;right:18px;top:16px;z-index:55;display:flex;align-items:center;gap:8px;cursor:pointer;
+    font-family:'Hanken Grotesk';font-weight:700;font-size:.82rem;color:var(--txt);padding:10px 14px;border-radius:12px;
+    border:1px solid var(--line-2);background:var(--surface-2);box-shadow:0 16px 36px -16px rgba(0,0,0,.7);transition:.16s}
+  .nb-tab:hover{border-color:var(--amber);color:var(--amber-2);transform:translateY(-1px)}
+  .nb-mini{font-family:'Space Mono',monospace;font-weight:700;font-size:.7rem;color:var(--amber-ink);
+    background:var(--amber);padding:2px 8px;border-radius:999px}
+  .nb-scrim{position:absolute;inset:0;z-index:95;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s}
+  .nb-scrim.show{opacity:1;pointer-events:auto}
+  .drawer{position:absolute;top:0;right:0;height:100%;width:min(450px,84%);z-index:100;
+    transform:translateX(102%);transition:transform .36s cubic-bezier(.4,0,.2,1);
+    background:linear-gradient(180deg,#1d150c,#120d07);border-left:1px solid var(--line-2);
+    box-shadow:-30px 0 70px -30px rgba(0,0,0,.8);display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line-2);flex:none}
+  .drawer-title{font-family:'Fraunces',serif;font-weight:600;font-size:1.2rem;display:flex;align-items:center;gap:8px}
+  .drawer-close{width:34px;height:34px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);
+    color:var(--txt-2);font-size:20px;line-height:1;cursor:pointer;transition:.16s}
+  .drawer-close:hover{border-color:var(--acid);color:var(--acid-2)}
+  .drawer-body{padding:16px 18px 22px;overflow-y:auto;flex:1}
+  .card-title{font-family:'Space Mono',monospace;font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--amber);margin:0 0 11px;display:flex;align-items:center;gap:8px}
+  .pbar{height:12px;border-radius:999px;background:rgba(255,232,190,.10);overflow:hidden;border:1px solid var(--line)}
+  .pfill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--amber-deep),var(--amber-2));box-shadow:0 0 12px rgba(240,169,43,.5);transition:width .55s cubic-bezier(.3,1,.4,1)}
+  .pmeta{font-family:'Space Mono',monospace;font-size:.76rem;color:var(--txt-2);margin-top:9px;font-weight:700}
+  .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .scard{border:1px solid var(--line-2);border-radius:14px;padding:13px 8px;text-align:center;background:var(--surface)}
+  .scard .n{font-family:'Fraunces',serif;font-weight:700;font-size:1.8rem;line-height:1}
+  .scard .l{font-family:'Space Mono',monospace;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-2);margin-top:5px}
+  .scard.acid{box-shadow:inset 0 0 0 1.5px var(--acid-soft)} .scard.acid .n{color:var(--acid)}
+  .scard.base{box-shadow:inset 0 0 0 1.5px var(--base-soft)} .scard.base .n{color:var(--base)}
+  .scard.neut{box-shadow:inset 0 0 0 1.5px var(--neutral-soft)} .scard.neut .n{color:var(--neutral)}
+  .note{margin-top:16px;background:linear-gradient(180deg,rgba(240,169,43,.10),rgba(240,169,43,.03));border:1px solid rgba(240,169,43,.28);border-left:3px solid var(--amber);
+    border-radius:12px;padding:12px 14px;font-size:.82rem;color:#e9cd97;line-height:1.5}
+  .note h4{margin:0 0 5px;font-family:'Fraunces',serif;font-size:.96rem;color:var(--amber-2)}
+
+  .tbl-scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:380px;background:var(--surface)}
+  thead th{font-family:'Space Mono',monospace;font-weight:700;text-align:left;padding:10px 10px;color:var(--amber-2);
+    background:rgba(255,190,90,.06);border-bottom:1px solid var(--line-2);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase}
+  tbody td{padding:9px 10px;border-bottom:1px solid var(--line)}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr{transition:background .3s} tbody tr.hot{background:rgba(240,169,43,.10)}
+  .samp{font-weight:800;color:var(--txt)}
+  .obs{font-family:'Hanken Grotesk',sans-serif;font-size:.84rem;font-weight:700;color:var(--txt-3c)}
+  .obs.changed{color:var(--txt);font-weight:800}
+  .pill{display:inline-block;font-family:'Space Mono',monospace;font-size:.58rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:7px}
+  .pill.acid{background:var(--acid-soft);color:var(--acid-2);border:1px solid rgba(255,93,115,.4)}
+  .pill.base{background:var(--base-soft);color:var(--base-2);border:1px solid rgba(91,140,255,.4)}
+  .pill.neut{background:var(--neutral-soft);color:var(--neutral);border:1px solid rgba(169,154,126,.35)}
+  .pill.empty{background:transparent;color:var(--txt-3c);border:1px dashed var(--line-2)}
+
+  /* ===== demo caption ===== */
+  .demo-caption{position:absolute;left:50%;top:74px;z-index:90;display:none;align-items:center;gap:11px;max-width:74%;
+    background:rgba(12,9,6,.94);border:1px solid var(--line-2);padding:12px 18px;border-radius:14px;
+    box-shadow:0 18px 40px -12px rgba(0,0,0,.7);transform:translateX(-50%)}
+  .demo-caption.show{display:flex}
+  .dc-badge{font-family:'Space Mono',monospace;font-weight:700;font-size:.58rem;letter-spacing:.14em;color:var(--amber-ink);
+    background:linear-gradient(135deg,var(--amber-2),var(--amber));padding:5px 9px;border-radius:7px;flex:none}
+  #demoCapTxt{font-family:'Fraunces',serif;font-size:1rem;font-weight:500;color:var(--txt);line-height:1.35}
+  @media(max-width:560px){ #demoCapTxt{font-size:.82rem} .demo-caption{padding:9px 13px;top:64px;gap:8px} }
+
+  /* touch ripple */
+  .touchwave{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;z-index:70;
+    background:radial-gradient(circle,rgba(255,210,140,.5),transparent 70%);animation:tw .5s ease-out forwards}
+  @keyframes tw{from{opacity:.8;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+
+  /* ===== intro / procedure overlay ===== */
+  .intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;
+    background:radial-gradient(800px 460px at 50% 0%,rgba(240,169,43,.16),transparent 60%),rgba(0,0,0,.66);
+    transition:opacity .4s}
+  .intro.hide{opacity:0;pointer-events:none}
+  .intro-card{position:relative;width:min(760px,96vw);max-height:92vh;overflow:auto;border-radius:24px;padding:28px clamp(18px,3vw,36px);
+    background:linear-gradient(180deg,#1f160c,#140e08);border:1px solid var(--line-2);
+    box-shadow:0 50px 100px -34px rgba(0,0,0,.85), 0 0 80px -20px rgba(240,169,43,.2);animation:pop .45s cubic-bezier(.2,1.2,.4,1)}
+  .intro-card::before{content:"";position:absolute;left:30px;top:-9px;width:96px;height:20px;border-radius:3px;
+    background:repeating-linear-gradient(45deg,rgba(240,169,43,.4) 0 6px,rgba(240,169,43,.2) 6px 12px);transform:rotate(-3deg);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  @keyframes pop{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  .intro-eyebrow{font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+  .intro-card h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.55rem,4vw,2.3rem);margin:6px 0 9px;letter-spacing:-.012em;color:var(--txt)}
+  .intro-card h2 span{font-style:italic;color:var(--amber-2)}
+  .intro-aim{color:var(--txt-2);font-size:.96rem;line-height:1.6;margin-bottom:22px}
+  .intro-aim b{color:var(--txt)}
+  .intro-grid{display:grid;grid-template-columns:1fr;gap:22px}
+  @media(min-width:640px){.intro-grid{grid-template-columns:1.1fr .9fr}}
+  .proc-h{font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-3c);margin-bottom:12px}
+  .proc{display:flex;flex-direction:column;gap:14px}
+  .proc-step{display:flex;gap:13px;align-items:flex-start}
+  .proc-num{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:700;
+    color:var(--amber-ink);background:linear-gradient(145deg,var(--amber-2),var(--amber-deep));font-size:15px;box-shadow:0 6px 14px -5px rgba(240,169,43,.55)}
+  .proc-step p{margin:0;font-size:.9rem;color:var(--txt-2);line-height:1.45}
+  .proc-step p b{color:var(--txt);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-family:'Hanken Grotesk';font-size:.72rem;font-weight:700;color:var(--txt-2);background:var(--surface);
+    border:1px solid var(--line-2);padding:6px 11px;border-radius:999px}
+  .demo-box{border-radius:18px;border:1px solid var(--line-2);background:linear-gradient(180deg,rgba(255,190,90,.06),rgba(0,0,0,.2));
+    padding:18px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .demo-box .dh{font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-2);margin-bottom:10px}
+  .mini{position:relative;height:150px;width:200px;margin:6px auto 0}
+  .mini .mpipette{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:34px;animation:msqueeze 3s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+  .mini .mdrop{position:absolute;left:50%;top:40px;width:13px;height:16px;margin-left:-6px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    background:#ffd35a;box-shadow:0 0 10px rgba(255,211,90,.7);animation:mdrop 3s ease-in infinite;opacity:0}
+  .mini .mstrip{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:104px;height:36px;border-radius:6px;
+    background:#e3b220;box-shadow:0 10px 18px -6px rgba(0,0,0,.6);animation:mcolor 3s infinite}
+  .mini .mcap{position:absolute;left:0;bottom:0;width:100%;text-align:center;font-family:'Hanken Grotesk';font-size:.74rem;color:var(--txt-2);font-weight:600}
+  @keyframes mdrop{0%,52%{top:40px;opacity:0}55%{top:40px;opacity:1}78%{top:96px;opacity:1}82%,100%{top:96px;opacity:0}}
+  @keyframes mcolor{0%,80%{background:#e3b220}90%,100%{background:#c1342d}}
+  @keyframes msqueeze{0%,46%,100%{transform:translateX(-50%) scaleY(1)}54%{transform:translateX(-50%) scaleY(.82)}}
+  .intro-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .bigbtn{flex:1;min-width:190px;font-family:'Fraunces',serif;font-weight:600;font-size:1.02rem;cursor:pointer;
+    border-radius:15px;padding:16px 18px;border:1px solid var(--line-2);background:var(--surface);color:var(--txt);transition:.16s}
+  .bigbtn:hover{transform:translateY(-2px);border-color:var(--amber);color:var(--amber-2)}
+  .bigbtn.primary{border:none;color:var(--amber-ink);background:linear-gradient(135deg,var(--amber-2),var(--amber-deep));box-shadow:0 14px 30px -8px rgba(240,169,43,.55)}
+  .bigbtn.primary:hover{box-shadow:0 16px 40px -8px rgba(240,169,43,.75)}
+
+  /* ===== toast ===== */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:rgba(12,9,6,.95);
+    color:var(--txt);padding:12px 20px;border-radius:13px;font-family:'Hanken Grotesk';font-size:.86rem;font-weight:600;
+    opacity:0;pointer-events:none;transition:.3s;z-index:120;border:1px solid var(--line-2);box-shadow:0 16px 34px -10px rgba(0,0,0,.7)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ===== left sample rail — the brought-out table; tap a row to auto-test ===== */
+  .samples-rail{position:absolute;left:0;top:0;bottom:0;z-index:48;width:clamp(248px,25%,332px);
+    display:flex;flex-direction:column;background:linear-gradient(180deg,#1b130b,#110b06);
+    border-right:1px solid var(--line-2);box-shadow:18px 0 50px -28px rgba(0,0,0,.85)}
+  .rail-head{padding:14px 16px 12px;border-bottom:1px solid var(--line);flex:none}
+  .rail-title{font-family:'Fraunces',serif;font-weight:600;font-size:1.12rem;color:var(--txt);display:flex;align-items:center;gap:8px;line-height:1}
+  .rail-sub{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-top:6px}
+  .rail-prog{padding:11px 16px 12px;border-bottom:1px solid var(--line);flex:none}
+  .rail-list{flex:1 1 auto;min-height:0;overflow-y:auto;padding:10px 11px 16px;display:flex;flex-direction:column;gap:8px}
+  .srow{position:relative;display:flex;align-items:center;gap:11px;width:100%;text-align:left;cursor:pointer;
+    border:1px solid var(--line-2);background:var(--surface);border-radius:13px;padding:10px 11px;transition:transform .14s,border-color .14s,box-shadow .14s;font-family:inherit;color:inherit}
+  .srow:hover{border-color:var(--amber);transform:translateX(2px)}
+  .srow:active{transform:scale(.985)}
+  .srow.running{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber),0 0 26px -4px var(--glow)}
+  .srow.hot{background:rgba(240,169,43,.12)}
+  .srow-sw{width:26px;height:26px;border-radius:8px;flex:none;border:1px solid var(--line-2);box-shadow:inset 0 0 8px rgba(0,0,0,.4)}
+  .srow-main{flex:1 1 auto;min-width:0}
+  .srow-name{display:block;font-family:'Hanken Grotesk';font-weight:800;font-size:.92rem;color:var(--txt);line-height:1.15}
+  .srow-obs{display:block;font-family:'Space Mono',monospace;font-size:.58rem;font-weight:700;color:var(--txt-3c);margin-top:3px;line-height:1.3}
+  .srow-obs .obs{font-size:.58rem;font-weight:700}
+  .srow .pill{flex:none}
+  /* prep step row — pinned above the sample list */
+  .rail-prep{position:relative;display:flex;align-items:center;gap:11px;width:auto;margin:11px 13px 3px;text-align:left;cursor:pointer;
+    border:1px solid rgba(240,169,43,.5);background:linear-gradient(180deg,rgba(240,169,43,.16),rgba(240,169,43,.05));
+    border-radius:13px;padding:11px 12px;font-family:inherit;color:inherit;transition:transform .14s,border-color .14s,box-shadow .14s}
+  .rail-prep:hover{transform:translateX(2px);border-color:var(--amber-2);box-shadow:0 0 22px -6px var(--glow)}
+  .rail-prep:active{transform:scale(.985)}
+  .rail-prep.running{box-shadow:0 0 0 2px var(--amber),0 0 26px -4px var(--glow)}
+  .rail-prep.done{border-color:rgba(110,200,140,.45);background:linear-gradient(180deg,rgba(110,200,140,.12),rgba(110,200,140,.04));cursor:default}
+  .rail-prep.done:hover{transform:none;box-shadow:none;border-color:rgba(110,200,140,.45)}
+  .rp-ico{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font-size:16px;
+    background:radial-gradient(circle at 35% 28%,#3a2a12,#1c1408);border:1px solid var(--amber)}
+  .rail-prep.done .rp-ico{border-color:rgba(110,200,140,.7)}
+  .rp-pill{flex:none;background:var(--amber);color:var(--amber-ink);border:none;font-weight:800}
+  .rail-prep.done .rp-pill{background:rgba(110,200,140,.9);color:#06210f}
+  /* both modes: tap a sample to auto-test, OR prep + drag the dropper yourself.
+     while an auto-run plays, the manual controls + other rows lock so they can't collide. */
+  .autorun .dropper{pointer-events:none}
+  .autorun #fab{pointer-events:none;opacity:.5;filter:grayscale(.4)}
+  /* prep apparatus is driven only by the PREPARE row / auto-prep — never clicked loose */
+  #dish{pointer-events:none}
+  .autorun .srow:not(.running){pointer-events:none;opacity:.5}
+  .autorun .rail-prep:not(.running){pointer-events:none;opacity:.5}
+
+  /* ===== embedded-in-app fit — full 16:9 stage, centered, nothing cut off ===== */
+  html,body{height:100%}
+  body{overflow:hidden;padding:8px clamp(8px,1.4vw,16px)}
+  .wrap{height:100%;max-width:none;display:flex;flex-direction:column;min-height:0}
+  .topline{flex:0 0 auto;margin-bottom:8px}
+  .stage-fit{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+  .stage{flex:1 1 auto;height:100%;width:100%;max-width:100%;max-height:100%;min-height:0}
+  /* intro confined to the 16:9 stage, compacted so the whole card (incl. Start) fits with no scroll */
+  .intro{position:absolute;inset:0;padding:14px}
+  /* card = fixed header + scrollable middle + pinned action buttons (Start always visible) */
+  .intro-card{max-height:94%;width:min(880px,94%);padding:18px clamp(16px,2.4vw,26px);display:flex;flex-direction:column;overflow:hidden}
+  .intro-eyebrow,.intro-card h2,.intro-aim,.intro-actions{flex:0 0 auto}
+  .intro-card h2{font-size:clamp(1.25rem,2.5vw,1.6rem);margin:3px 0 6px}
+  .intro-aim{font-size:.84rem;line-height:1.4;margin-bottom:12px}
+  .intro-grid{gap:14px;flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:4px}
+  .proc{gap:8px}
+  .proc-step{gap:10px}
+  .proc-num{width:26px;height:26px;font-size:13px}
+  .proc-step p{font-size:.8rem;line-height:1.32}
+  .proc-h{margin-bottom:7px}
+  .chips{gap:6px}
+  .chip{font-size:.68rem;padding:5px 9px}
+  .demo-box{padding:13px}
+  .mini{height:118px}
+  .intro-actions{margin-top:12px;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+  .bigbtn{padding:11px 14px;font-size:.92rem;min-width:150px}
+  /* ===== prep props (Activity 2.5) ===== */
+  .prep-cap{position:absolute;text-align:center;font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,210,150,.7);transition:opacity .5s}
+  .dish{position:absolute;left:80px;top:118px;width:150px;height:150px;opacity:0;transition:opacity .6s ease}
+  .dish .pestle{transform-origin:74px 18px;transition:transform .25s ease}
+  .dish.grind .pestle{animation:grind 1.6s ease-in-out}
+  @keyframes grind{0%,100%{transform:rotate(-8deg) translateY(0)}25%{transform:rotate(6deg) translateY(6px)}50%{transform:rotate(-6deg) translateY(2px)}75%{transform:rotate(8deg) translateY(6px)}}
+
+  /* ===== prep pour + soak choreography ===== */
+  .stream{position:absolute;width:8px;pointer-events:none;z-index:6;opacity:0;transform-origin:top center;border-radius:0 0 4px 4px;
+    background:linear-gradient(180deg,rgba(208,234,242,0),rgba(204,231,240,.92) 20%,rgba(166,212,226,.95));
+    box-shadow:0 0 9px rgba(190,225,235,.55)}
+  .stream.go{animation:streamGo var(--sd,1000ms) ease-in forwards}
+  @keyframes streamGo{0%{opacity:0;transform:scaleY(0)}14%{opacity:.96;transform:scaleY(1)}82%{opacity:.96;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
+  .splash{position:absolute;border-radius:50%;border:2.5px solid rgba(204,231,240,.85);opacity:0;pointer-events:none;z-index:6}
+  .splash.go{animation:splashGo .55s ease-out forwards}
+  @keyframes splashGo{0%{opacity:.85;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
+  /* turmeric dye soaking across the filter paper */
+  .soak{position:absolute;left:0;top:0;height:100%;width:0;pointer-events:none;background:#e3b220;
+    box-shadow:inset 0 0 16px rgba(180,135,10,.55);transition:width .95s cubic-bezier(.4,.5,.3,1)}
+  .strip-turm.dip{animation:dipBob 1.1s ease}
+  @keyframes dipBob{0%,100%{transform:none}28%{transform:translateY(11px) scale(.99)}62%{transform:translateY(6px)}}
+  .tappable{cursor:pointer}
+  .pulse{animation:tapPulse 1.35s ease-in-out infinite}
+  @keyframes tapPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(255,200,120,0))}50%{filter:drop-shadow(0 0 16px rgba(255,200,120,.85))}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gbody" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="rgba(0,0,0,.30)"/><stop offset="15%" stop-color="rgba(255,255,255,.15)"/>
+    <stop offset="42%" stop-color="rgba(255,255,255,0)"/><stop offset="74%" stop-color="rgba(0,0,0,.05)"/>
+    <stop offset="100%" stop-color="rgba(255,205,130,.13)"/>
+  </linearGradient>
+  <linearGradient id="lqd" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="rgba(255,255,255,.24)"/><stop offset="16%" stop-color="rgba(255,255,255,0)"/>
+    <stop offset="66%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="rgba(0,0,0,.34)"/>
+  </linearGradient>
+  <linearGradient id="streak" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset="55%" stop-color="rgba(255,255,255,.16)"/>
+    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+  </linearGradient>
+  <linearGradient id="tubeGlass" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="rgba(255,255,255,.06)"/><stop offset="22%" stop-color="rgba(255,255,255,.16)"/>
+    <stop offset="40%" stop-color="rgba(255,255,255,0)"/><stop offset="78%" stop-color="rgba(0,0,0,.10)"/>
+    <stop offset="100%" stop-color="rgba(255,210,140,.10)"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7a5326"/><stop offset="20%" stop-color="#6a451f"/>
+    <stop offset="100%" stop-color="#3f2913"/>
+  </linearGradient>
+  <linearGradient id="woodTop" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9a6f38"/><stop offset="100%" stop-color="#6a451f"/>
+  </linearGradient>
+</defs></svg>
+<div class="wrap">
+  <div class="topline">
+    <div class="brand">
+      <button class="btn" style="font-size:1.15rem;padding:9px 14px;line-height:1" onclick="window.LearnLab&&LearnLab.exit()" aria-label="Back" title="Back to lesson">&#8592;</button>
+      <div class="logo">&#129515;</div>
+      <div>
+        <div class="eyebrow">Grade 7 Science · Activity 2.5</div>
+        <h1>Turmeric <em>Paper</em> Lab</h1>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="guideBtn">&#128218; Guide</button>
+      <button class="btn" id="soundBtn">&#128266; Sound</button>
+      <button class="btn" id="resetBtn">&#8634; Reset</button>
+    </div>
+  </div>
+
+  <div class="stage-fit">
+  <div class="stage" id="stage">
+    <aside class="samples-rail" id="samplesRail">
+      <div class="rail-head">
+        <div class="rail-title">&#129515; Samples</div>
+        <div class="rail-sub">Tap a sample &middot; it tests itself</div>
+      </div>
+      <div class="rail-prog">
+        <div class="sp-bar"><div class="sp-fill" id="spFill"></div></div>
+        <div class="sp-stats">
+          <span class="sp-count" id="spCount">0 / 11 tested</span>
+          <span class="sp-dot"><i style="background:#c1342d;box-shadow:0 0 8px #c1342d"></i><b id="spBase">0</b> basic</span>
+          <span class="sp-dot"><i style="background:#e3b220"></i><b id="spNo">0</b> no change</span>
+        </div>
+      </div>
+      <button class="rail-prep" id="railPrep" type="button">
+        <span class="rp-ico">&#129515;</span>
+        <span class="srow-main"><span class="srow-name">Make turmeric paper</span>
+        <span class="srow-obs">Activity 2.5 &middot; grind &middot; dip &middot; dry</span></span>
+        <span class="pill rp-pill" id="railPrepStatus">PREPARE</span>
+      </button>
+      <div class="rail-list" id="railList"></div>
+    </aside>
+    <div class="world" id="world">
+
+      <div class="readout">
+        <div class="lr-h">Dropper holds</div>
+        <div class="lr-row"><span class="lr-swatch" id="lrSwatch"></span><span class="lr-name" id="lrName">empty</span></div>
+        <div class="lr-step" id="lrStep"><b>Tap a sample</b> on the left to auto-test it &mdash; or <b>drag the dropper</b> onto the turmeric paper yourself.</div>
+      </div>
+
+      <div class="tile-cap">White tile</div>
+      <div class="tile"></div>
+      <div class="strip strip-turm" id="stripTurm"></div>
+      <div class="strip-lab lab-turm" id="paperLabel">Filter paper</div>
+
+      <!-- ===== prep: grind turmeric (Activity 2.5) ===== -->
+      <div class="prep-cap" id="dishCap" style="left:70px;top:266px;width:170px">Grind turmeric + water</div>
+      <div class="dish" id="dish">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <ellipse cx="75" cy="138" rx="52" ry="8" fill="rgba(0,0,0,.45)"/>
+          <g class="pestle">
+            <rect x="68" y="6" width="12" height="74" rx="6" fill="#8a6a3a" stroke="rgba(255,225,170,.3)" stroke-width="1"/>
+            <ellipse cx="74" cy="82" rx="13" ry="11" fill="#9a7642" stroke="rgba(255,225,170,.3)" stroke-width="1"/>
+            <rect x="70" y="8" width="3.4" height="66" rx="1.7" fill="rgba(255,240,210,.45)"/>
+          </g>
+          <path d="M30 86 q45 26 90 0 l-8 30 a40 18 0 0 1 -74 0 z" fill="#d8d1c4" stroke="rgba(0,0,0,.18)" stroke-width="1.4"/>
+          <ellipse cx="75" cy="86" rx="46" ry="15" fill="#b7ad9b"/>
+          <ellipse cx="75" cy="86" rx="46" ry="15" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>
+          <g id="dishPaste">
+            <ellipse cx="75" cy="88" rx="32" ry="9" fill="#d9a520"/>
+            <ellipse cx="67" cy="86" rx="9" ry="3" fill="#e8bb35"/>
+            <ellipse cx="84" cy="89" rx="7" ry="2.5" fill="#c79018"/>
+          </g>
+          <ellipse cx="64" cy="83" rx="9" ry="3" fill="rgba(255,255,255,.18)"/>
+        </svg>
+      </div>
+
+      <div class="beaker" id="beaker">
+        <svg width="124" height="186" viewBox="0 0 124 186">
+          <defs>
+            <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8fd0e8"/><stop offset="1" stop-color="#3f7fc4"/>
+            </linearGradient>
+            <linearGradient id="bgls" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="rgba(255,240,210,.4)"/><stop offset="30%" stop-color="rgba(40,32,20,.10)"/>
+              <stop offset="100%" stop-color="rgba(255,220,150,.18)"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="60" cy="178" rx="40" ry="6" fill="rgba(0,0,0,.45)"/>
+          <path d="M24 6 h76 v16 l-7 7 v118 a16 16 0 0 1 -16 16 h-30 a16 16 0 0 1 -16 -16 v-118 l-7 -7 z"
+                fill="url(#bgls)" stroke="rgba(255,220,150,.32)" stroke-width="1.8"/>
+          <path d="M33 80 h58 v66 a14 14 0 0 1 -14 14 h-30 a14 14 0 0 1 -14 -14 z" fill="url(#wg)" opacity=".9"/>
+          <ellipse cx="62" cy="80" rx="29" ry="4.5" fill="#bfeaf4" opacity=".95"/>
+          <g stroke="rgba(255,240,210,.5)" stroke-width="1.4" stroke-linecap="round">
+            <line x1="84" y1="64" x2="92" y2="64"/><line x1="86" y1="80" x2="92" y2="80"/>
+            <line x1="84" y1="96" x2="92" y2="96"/><line x1="86" y1="112" x2="92" y2="112"/>
+          </g>
+          <rect x="34" y="40" width="4" height="110" rx="2" fill="#fff" opacity=".55"/>
+        </svg>
+        <div class="blabel2">Water &middot; rinse here</div>
+      </div>
+
+      <div class="counter"></div>
+      <svg class="rack" viewBox="0 0 1280 720" width="1280" height="720" style="position:absolute;left:0;top:0;pointer-events:none">
+        <!-- end posts -->
+        <rect x="4" y="516" width="18" height="120" rx="5" fill="url(#wood)"/>
+        <rect x="1088" y="516" width="18" height="120" rx="5" fill="url(#wood)"/>
+        <!-- base board -->
+        <rect x="4" y="612" width="1102" height="24" rx="5" fill="#3a2613"/>
+        <rect x="4" y="612" width="1102" height="5" rx="2.5" fill="#5e3d1d"/>
+        <ellipse cx="555" cy="640" rx="540" ry="6" fill="rgba(0,0,0,.5)"/>
+        <!-- top holding board -->
+        <rect x="4" y="516" width="1102" height="30" rx="6" fill="url(#wood)"/>
+        <rect x="4" y="516" width="1102" height="6" rx="3" fill="url(#woodTop)"/>
+        <rect x="4" y="544" width="1102" height="3" fill="rgba(0,0,0,.35)"/>
+        <g stroke="rgba(0,0,0,.10)" stroke-width="1">
+          <line x1="40" y1="526" x2="1080" y2="526"/><line x1="40" y1="535" x2="1080" y2="535"/>
+        </g>
+      </svg>
+      <div id="bottles"></div>
+
+      <div class="dropper" id="dropper">
+        <div class="hint"><span id="hintTxt">&#128072; drag me</span></div>
+        <svg width="80" height="200" viewBox="0 0 80 200">
+          <defs>
+            <radialGradient id="bulbg" cx="36%" cy="26%" r="80%">
+              <stop offset="0" stop-color="#ff9d7d"/><stop offset="40%" stop-color="#e1543f"/>
+              <stop offset="100%" stop-color="#902d22"/>
+            </radialGradient>
+            <linearGradient id="glassg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="rgba(255,240,210,.55)"/><stop offset="22%" stop-color="rgba(120,110,90,.10)"/>
+              <stop offset="55%" stop-color="rgba(40,32,20,.18)"/><stop offset="82%" stop-color="rgba(80,68,46,.14)"/>
+              <stop offset="100%" stop-color="rgba(255,220,150,.22)"/>
+            </linearGradient>
+          </defs>
+          <g class="bulb">
+            <ellipse cx="40" cy="30" rx="25" ry="29" fill="url(#bulbg)"/>
+            <ellipse cx="40" cy="47" rx="20" ry="9" fill="#6e2118" opacity=".35"/>
+            <ellipse cx="31" cy="18" rx="7.5" ry="11" fill="#fff" opacity=".55"/>
+            <ellipse cx="49" cy="24" rx="3" ry="6" fill="#fff" opacity=".22"/>
+          </g>
+          <rect x="30" y="53" width="20" height="122" rx="6" fill="url(#glassg)" stroke="rgba(255,220,150,.3)" stroke-width="1.3"/>
+          <rect class="fluidcol" id="fluidcol" x="33" y="120" width="14" height="0" fill="#ccc" opacity="0"/>
+          <rect x="33.5" y="56" width="3" height="116" rx="1.5" fill="#fff" opacity=".6"/>
+          <rect x="45" y="58" width="1.6" height="110" rx="1" fill="#fff" opacity=".18"/>
+          <polygon points="30,175 50,175 44.5,200 35.5,200" fill="url(#glassg)" stroke="rgba(255,220,150,.3)" stroke-width="1.2"/>
+          <rect x="27" y="50" width="26" height="7" rx="3.5" fill="#4a3a22" stroke="rgba(255,220,150,.3)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <button class="fab" id="fab"><span class="fi">&#128167;</span>SQUEEZE</button>
+    </div>
+
+    <div class="demo-caption" id="demoCap"><span class="dc-badge">DEMO</span><span id="demoCapTxt"></span></div>
+    <div class="demo-caption" id="prepCap"><span class="dc-badge" style="background:linear-gradient(135deg,#ffd35a,#d9a520)">ACTIVITY 2.5</span><span id="prepCapTxt"></span></div>
+
+
+    <div class="intro" id="intro">
+      <div class="intro-card">
+        <div class="intro-eyebrow">Virtual Experiment &middot; Read before you begin</div>
+        <h2>How this <span>Turmeric Paper</span> works</h2>
+        <p class="intro-aim"><b>Aim:</b> First <b>make turmeric paper</b> (Activity 2.5): grind turmeric with a little water into a paste and dip a filter paper in it. Then test 11 everyday samples &mdash; turmeric paper turns <b>red</b> for <b>bases</b> and stays <b>yellow</b> for acids and neutrals.</p>
+
+        <div class="intro-grid">
+          <div>
+            <div class="proc-h">The procedure</div>
+            <div class="proc">
+              <div class="proc-step"><div class="proc-num">1</div><p><b>Tap a sample.</b> Pick any sample from the list on the <b>left of the board</b>. On the first tap the turmeric paper is made for you &mdash; ground, dipped and dried. <i>Or tap <b>PREPARE</b> at the top of the list first, then drag the dropper onto the paper yourself.</i></p></div>
+              <div class="proc-step"><div class="proc-num">2</div><p><b>Watch the test.</b> The dropper draws up the sample and places a drop on the <b>turmeric paper</b> &mdash; no dragging needed.</p></div>
+              <div class="proc-step"><div class="proc-num">3</div><p><b>Read the result.</b> Red = <b>basic</b>; stays yellow = <b>no change</b> (acidic or neutral). The result is marked right in the list.</p></div>
+              <div class="proc-step"><div class="proc-num">4</div><p><b>Sort them all.</b> Tap each sample in turn to find which ones are basic.</p></div>
+            </div>
+            <div class="proc-h" style="margin-top:16px">What the colour means</div>
+            <div class="chips">
+              <span class="chip" style="border-color:rgba(193,52,45,.5);color:#e58a82">Base &rarr; turmeric turns red</span>
+              <span class="chip">Acid or Neutral &rarr; stays yellow (no change)</span>
+            </div>
+          </div>
+
+          <div class="demo-box">
+            <div class="dh">&#9654; Watch what happens</div>
+            <div class="mini">
+              <div class="mpipette">&#128167;</div>
+              <div class="mdrop"></div>
+              <div class="mstrip"></div>
+              <div class="mcap">Turmeric &rarr; <b style="color:#e58a82">red</b> = basic</div>
+            </div>
+            <p style="font-size:.78rem;color:var(--txt-2);margin:14px 0 0;line-height:1.4">Turmeric paper finds bases &mdash; it can&rsquo;t tell acidic from neutral.</p>
+          </div>
+        </div>
+
+        <div class="intro-actions">
+          <button class="bigbtn" id="demoBtn">&#9654;&nbsp; Watch demo on the bench</button>
+          <button class="bigbtn primary" id="startBtn">Start the experiment &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TURM='#e3b220', RED='#c1342d', NEU='#a99a7e';
+const SAMPLES=[
+ {id:'lemon',name:'Lemon juice',color:'#f6e35e',nature:'acid'},
+ {id:'soap',name:'Soap solution',color:'#cfe6ee',nature:'base'},
+ {id:'amla',name:'Amla juice',color:'#c9c878',nature:'acid'},
+ {id:'tamarind',name:'Tamarind water',color:'#9c6233',nature:'acid'},
+ {id:'vinegar',name:'Vinegar',color:'#ecdfb0',nature:'acid'},
+ {id:'baking',name:'Baking soda soln.',color:'#dff0ee',nature:'base'},
+ {id:'lime',name:'Lime water',color:'#eef5ee',nature:'base'},
+ {id:'tap',name:'Tap water',color:'#bfe0fb',nature:'neutral'},
+ {id:'washing',name:'Washing powder',color:'#cfe6ee',nature:'base'},
+ {id:'sugar',name:'Sugar solution',color:'#ece6d8',nature:'neutral'},
+ {id:'salt',name:'Salt solution',color:'#dde8ef',nature:'neutral'},
+];
+const reacted=nat=> nat==='base'?RED:TURM;
+const obsText=nat=> nat==='base'?'Turned red':'No change (yellow)';
+const conclLabel=nat=> nat==='base'?'Basic':'Not basic';
+
+const stage=document.getElementById('stage'), world=document.getElementById('world');
+let OFFX=0, OFFY=0;
+function railW(){ const r=document.getElementById('samplesRail'); return r?r.getBoundingClientRect().width+14:0; }
+function rescale(){ const PAD_L=railW(); const availW=stage.clientWidth-PAD_L;
+  const s=Math.min(availW/1280, stage.clientHeight/720);
+  OFFX=PAD_L+(availW-1280*s)/2; OFFY=(stage.clientHeight-720*s)/2;
+  world.style.transform='translate('+OFFX+'px,'+OFFY+'px) scale('+s+')'; return s; }
+let SCALE=rescale();
+addEventListener('resize',()=>SCALE=rescale());
+
+const bottlesEl=document.getElementById('bottles');
+const startX=14, step=100, BW=88, BH=170, bottomY=638;
+SAMPLES.forEach(function(s,i){
+  const x=startX+i*step, y=bottomY-BH;
+  const b=document.createElement('div');
+  b.className='bottle'; b.dataset.id=s.id; b.style.left=x+'px'; b.style.top=y+'px';
+  b.innerHTML='<div class="glow"></div><svg class="bsvg" viewBox="0 0 88 170">'
+    +'<defs><clipPath id="bc'+i+'"><path d="M27 16 V138 a17 17 0 0 0 34 0 V16 z"/></clipPath></defs>'
+    +'<path d="M27 16 V138 a17 17 0 0 0 34 0 V16 z" fill="rgba(10,8,5,.42)"/>'
+    +'<g clip-path="url(#bc'+i+')">'
+      +'<rect x="27" y="92" width="34" height="63" fill="'+s.color+'" opacity=".85"/>'
+      +'<path d="M27 138 a17 17 0 0 0 34 0 V120 H27 z" fill="'+s.color+'"/>'
+      +'<rect x="27" y="92" width="34" height="63" fill="url(#lqd)"/>'
+      +'<ellipse cx="44" cy="150" rx="13" ry="6" fill="rgba(255,255,255,.18)"/>'
+      +'<path d="M27 92 q17 9 34 0 v6 q-17 9 -34 0 z" fill="rgba(0,0,0,.18)"/>'
+      +'<path d="M27 90 q17 8 34 0" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>'
+      +'<rect x="27" y="16" width="34" height="139" fill="url(#tubeGlass)"/>'
+      +'<rect x="32" y="22" width="3.4" height="120" rx="1.7" fill="url(#streak)"/>'
+      +'<rect x="55" y="40" width="1.4" height="92" rx="1" fill="rgba(255,255,255,.22)"/>'
+    +'</g>'
+    +'<path d="M27 16 V138 a17 17 0 0 0 34 0 V16" fill="none" stroke="rgba(255,225,170,.32)" stroke-width="1.6"/>'
+    +'<ellipse cx="44" cy="16" rx="17.5" ry="4.6" fill="rgba(20,16,10,.6)" stroke="rgba(255,235,180,.55)" stroke-width="1.6"/>'
+    +'<ellipse cx="44" cy="15" rx="12.5" ry="2.6" fill="rgba(0,0,0,.5)"/>'
+    +'<ellipse cx="38" cy="14.5" rx="4" ry="1.4" fill="rgba(255,255,255,.4)"/>'
+    +'<rect x="18" y="48" width="52" height="30" rx="6" fill="url(#wood)"/>'
+    +'<rect x="18" y="48" width="52" height="6" rx="3" fill="url(#woodTop)"/>'
+    +'<ellipse cx="44" cy="50" rx="20" ry="4" fill="rgba(0,0,0,.35)"/>'
+    +'<rect x="18" y="73" width="52" height="5" rx="2.5" fill="rgba(0,0,0,.3)"/>'
+    +'</svg>'
+    +'<div class="blabel">'+s.name+'<div class="bnat" data-nat>\u2014</div></div>';
+  b._rect={x:x+14,y:y+8,w:BW-28,h:120};
+  bottlesEl.appendChild(b);
+});
+
+const railList=document.getElementById('railList');
+SAMPLES.forEach(function(s){
+  const b=document.createElement('button'); b.type='button'; b.className='srow'; b.id='row-'+s.id; b.dataset.id=s.id;
+  b.innerHTML='<span class="srow-sw" style="background:'+s.color+'"></span>'
+    +'<span class="srow-main"><span class="srow-name">'+s.name+'</span>'
+    +'<span class="srow-obs">Paper <span class="obs" data-turm>\u2014</span></span></span>'
+    +'<span class="pill empty" data-nat>not tested</span>';
+  b.addEventListener('click',function(){ runSample(s); });
+  railList.appendChild(b);
+});
+
+const dropper=document.getElementById('dropper'), fluid=document.getElementById('fluidcol');
+const stripTurm=document.getElementById('stripTurm');
+const beaker=document.getElementById('beaker');
+const hintTxt=document.getElementById('hintTxt');
+const lrSwatch=document.getElementById('lrSwatch'), lrName=document.getElementById('lrName'), lrStep=document.getElementById('lrStep');
+
+stripTurm._rect={x:540,y:258,w:200,h:72,kind:'strip',el:stripTurm};
+beaker._rect   ={x:980,y:256,w:120,h:160,kind:'water',el:beaker};
+
+let loaded=null, lastFilled=null, busy=false, demoMode=false;
+const tested={};
+
+let dpX=560, dpY=60;
+const DW=80, DH=200, TIP_DX=40, TIP_DY=200;
+function tip(){return {x:dpX+TIP_DX, y:dpY+TIP_DY};}
+function setDropper(x,y){
+  dpX=Math.max(0,Math.min(1280-DW,x)); dpY=Math.max(20,Math.min(720-DH,y));
+  dropper.style.left=dpX+'px'; dropper.style.top=dpY+'px';
+}
+
+function targets(){return [stripTurm._rect, beaker._rect].concat(
+  Array.prototype.map.call(bottlesEl.children,function(b){return {x:b._rect.x,y:b._rect.y,w:b._rect.w,h:b._rect.h,kind:'bottle',el:b};}));}
+function findTarget(){
+  const t=tip(), list=targets();
+  for(let i=0;i<list.length;i++){const r=list[i]; if(t.x>=r.x&&t.x<=r.x+r.w&&t.y>=r.y&&t.y<=r.y+r.h) return r;}
+  return null;
+}
+function highlight(){
+  Array.prototype.forEach.call(bottlesEl.children,function(b){b.classList.remove('hot');});
+  stripTurm.classList.remove('armed'); beaker.classList.remove('armed'); dropper.classList.remove('armed');
+  const r=findTarget(); if(!r) return;
+  dropper.classList.add('armed');
+  if(r.kind==='bottle') r.el.classList.add('hot');
+  else if(r.kind==='strip') r.el.classList.add('armed');
+  else if(r.kind==='water') beaker.classList.add('armed');
+}
+
+let dragging=false, moved=false, grabDX=0, grabDY=0, startCX=0, startCY=0, downOnBulb=false;
+function toWorld(e){const rc=stage.getBoundingClientRect();return {x:(e.clientX-rc.left-OFFX)/SCALE, y:(e.clientY-rc.top-OFFY)/SCALE};}
+dropper.addEventListener('pointerdown',function(e){
+  if(busy||demoMode||autoRunning) return;
+  dragging=true; moved=false; dropper.classList.add('grab');
+  const w=toWorld(e); grabDX=w.x-dpX; grabDY=w.y-dpY; startCX=e.clientX; startCY=e.clientY;
+  downOnBulb = !!e.target.closest('.bulb');
+  try{dropper.setPointerCapture(e.pointerId);}catch(_){}
+});
+dropper.addEventListener('pointermove',function(e){
+  if(!dragging) return;
+  if(Math.hypot(e.clientX-startCX,e.clientY-startCY)>6) moved=true;
+  const w=toWorld(e); setDropper(w.x-grabDX, w.y-grabDY); highlight(); updateHint();
+});
+dropper.addEventListener('pointerup',function(e){
+  if(!dragging) return; dragging=false; dropper.classList.remove('grab');
+  if(!moved && downOnBulb) squeeze();
+  updateHint();
+});
+
+document.getElementById('fab').addEventListener('click',function(){
+  var fb=document.getElementById('fab'); fb.classList.remove('fire'); void fb.offsetWidth; fb.classList.add('fire');
+  squeeze();
+});
+
+function updateHint(){
+  const r=findTarget();
+  if(!loaded){ hintTxt.innerHTML = (r&&r.kind==='bottle') ? 'tap Squeeze \u2935' : '\uD83D\uDC48 into a bottle'; }
+  else {
+    if(r&&r.kind==='strip') hintTxt.innerHTML='tap Squeeze \u2935';
+    else if(r&&r.kind==='water') hintTxt.innerHTML='rinse \u2935';
+    else hintTxt.innerHTML='\uD83D\uDC48 onto the paper';
+  }
+}
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* ===== tap-to-test: tap a sample row, the dropper runs the whole test itself ===== */
+let autoRunning=false;
+async function glideTip(tx,ty,ms){ await glide(tx-TIP_DX, ty-TIP_DY, ms); }
+// a falling pour stream that lands at (x, topY+len), with splash rings at its foot
+function pourAt(x, topY, len, dur){
+  const s=document.createElement('div'); s.className='stream';
+  s.style.left=(x-4)+'px'; s.style.top=topY+'px'; s.style.height=len+'px'; s.style.setProperty('--sd',dur+'ms');
+  world.appendChild(s); requestAnimationFrame(function(){ s.classList.add('go'); });
+  const footY=topY+len;
+  [0.20,0.45,0.70].forEach(function(f){
+    setTimeout(function(){
+      const sp=document.createElement('div'); sp.className='splash';
+      sp.style.left=x+'px'; sp.style.top=footY+'px'; sp.style.width=sp.style.height='22px';
+      world.appendChild(sp); requestAnimationFrame(function(){ sp.classList.add('go'); });
+      setTimeout(function(){ sp.remove(); },560);
+    }, dur*f);
+  });
+  setTimeout(function(){ s.remove(); }, dur+80);
+}
+
+// the yellow turmeric dye soaks across the (white) filter paper — overlay grows, then bakes in
+function soakPaper(){
+  const sk=document.createElement('div'); sk.className='soak';
+  stripTurm.appendChild(sk);
+  requestAnimationFrame(function(){ sk.style.width='100%'; });
+  setTimeout(function(){ stripTurm.style.backgroundColor=TURM; sk.remove(); }, 1000);
+}
+
+// move/dip the paper with a transform; resolves when done
+function moveEl(el, transform, dur, ease){
+  return new Promise(function(res){
+    el.style.transition='transform '+dur+'ms '+(ease||'cubic-bezier(.4,.15,.25,1)');
+    el.style.transform=transform;
+    setTimeout(res, dur+30);
+  });
+}
+
+async function autoPrep(){
+  setFilterPaper(); stripTurm.style.transform='none';
+  dishEl.style.opacity='1'; await sleep(200);
+  // grind the turmeric + water into a paste (already in the dish)
+  dishEl.classList.add('grind'); ping('plop'); await sleep(800); ping('plop'); await sleep(700); dishEl.classList.remove('grind');
+  await sleep(220);
+  // LIFT the filter paper, carry it to the dish and DIP it into the paste
+  stripTurm.style.transformOrigin='50% 50%'; stripTurm.style.zIndex='9';
+  await moveEl(stripTurm, 'translate(-432px,-74px) rotate(-9deg)', 660);   // over the dish
+  await moveEl(stripTurm, 'translate(-432px,-46px) rotate(-9deg)', 340, 'ease-in');  // dip into paste
+  soakPaper(); ping('fill'); await sleep(1000);                            // dye soaks in
+  if(paperLabel) paperLabel.textContent='Turmeric paper';
+  await moveEl(stripTurm, 'translate(-432px,-74px) rotate(-9deg)', 340, 'ease-out');  // lift out
+  await moveEl(stripTurm, 'translate(0px,0px) rotate(0deg)', 640);         // carry back home
+  stripTurm.style.zIndex=''; stripTurm.style.transition=''; stripTurm.style.transform='';  // clear inline so .armed works in testing
+  await sleep(200);
+  prepared=true; dishEl.style.opacity='0';
+}
+async function runSample(s){
+  if(busy||demoMode||autoRunning) return;
+  autoRunning=true; stage.classList.add('autorun');
+  const rr=document.getElementById('row-'+s.id); if(rr) rr.classList.add('running');
+  if(intro && !intro.classList.contains('hide')) closeIntro();
+  world.classList.add('revealed');
+  if(!prepared){ clearPulse(); hidePrep(); await autoPrep(); markPrepReady(); await sleep(250); }
+  if(loaded){ rinse(); freshPaper(); await sleep(200); }
+  const bottle=Array.prototype.find.call(bottlesEl.children,function(b){return b.dataset.id===s.id;});
+  const br=bottle._rect;
+  await glideTip(br.x+br.w/2, br.y+38, 720); await sleep(150);
+  await fill(s); await sleep(240);
+  const st=stripTurm._rect;
+  await glideTip(st.x+st.w/2, st.y+st.h/2, 640); await sleep(120);
+  await dispense(st); await sleep(380);
+  await glideTip(beaker._rect.x+beaker._rect.w/2, beaker._rect.y+40, 600);
+  rinse(); freshPaper(); await sleep(180);
+  await glide(1140,200,540);
+  if(rr) rr.classList.remove('running');
+  stage.classList.remove('autorun'); autoRunning=false;
+}
+
+/* ===== prep step row — explicit one-hand "make the turmeric paper" ===== */
+const railPrep=document.getElementById('railPrep'), railPrepStatus=document.getElementById('railPrepStatus');
+function markPrepReady(){ if(railPrep){ railPrep.classList.remove('running'); railPrep.classList.add('done'); } if(railPrepStatus) railPrepStatus.textContent='READY'; }
+async function runPrep(){
+  if(busy||demoMode||autoRunning||prepared) return;
+  autoRunning=true; stage.classList.add('autorun');
+  if(railPrep) railPrep.classList.add('running'); if(railPrepStatus) railPrepStatus.textContent='…';
+  if(intro && !intro.classList.contains('hide')) closeIntro();
+  world.classList.add('revealed');
+  clearPulse(); hidePrep();
+  await autoPrep();
+  markPrepReady();
+  stage.classList.remove('autorun'); autoRunning=false;
+  toast('Turmeric paper ready 🟡 — now tap a sample to test it.');
+}
+if(railPrep) railPrep.addEventListener('click', runPrep);
+
+async function squeeze(){
+  if(busy||demoMode||autoRunning) return;
+  const r=findTarget();
+  if(!loaded){
+    if(r&&r.kind==='bottle'){ await fill(SAMPLES.find(s=>s.id===r.el.dataset.id)); }
+    else toast('Drag the dropper tip into a bottle, then tap Squeeze.');
+    return;
+  }
+  if(r&&r.kind==='strip'){ if(!prepared){ toast('Prepare the turmeric paper first 🟡'); return; } await dispense(r); }
+  else if(r&&r.kind==='water'){ rinse(); }
+  else if(r&&r.kind==='bottle'){ toast('Rinse in the water beaker before a new sample \uD83D\uDEB0'); }
+  else toast('Move the tip over the turmeric paper, then tap Squeeze.');
+}
+
+async function fill(s){
+  busy=true; ping('fill'); dropper.classList.add('squeeze'); await sleep(210);
+  dropper.classList.remove('squeeze');
+  fluid.setAttribute('fill',s.color); fluid.style.opacity=1;
+  fluid.setAttribute('y','78'); fluid.setAttribute('height','96'); await sleep(380);
+  loaded=s;
+  if(lastFilled!==s.id){ freshPaper(); lastFilled=s.id; }
+  lrSwatch.style.background=s.color; lrName.textContent=s.name;
+  lrStep.innerHTML='<b>Testing&hellip;</b> placing a drop on the turmeric paper.';
+  busy=false; updateHint(); toast('Drew up '+s.name);
+}
+
+async function dispense(r){
+  const strip=r.el;
+  busy=true; dropper.classList.add('squeeze'); await sleep(30);
+  const t=tip();
+  const d=document.createElement('div'); d.className='drop';
+  d.style.background=loaded.color; d.style.left=(t.x-7)+'px'; d.style.top=(t.y-6)+'px';
+  world.appendChild(d); ping('plop');
+  const landY=r.y+r.h/2-8;
+  requestAnimationFrame(function(){ d.style.transition='top .1s linear,opacity .08s'; d.style.opacity='1'; d.style.top=landY+'px'; });
+  await sleep(60); dropper.classList.remove('squeeze');
+
+  const newColor=reacted(loaded.nature);
+  const impactX=t.x, impactY=landY+8;
+  const ring=document.createElement('div'); ring.className='ripple-ring';
+  ring.style.left=(impactX-16)+'px'; ring.style.top=(impactY-16)+'px'; ring.style.width='32px'; ring.style.height='32px';
+  ring.style.animation='ringgo .6s ease-out forwards'; world.appendChild(ring); setTimeout(()=>ring.remove(),600);
+  splash(impactX, impactY, newColor);
+  d.style.transition='opacity .2s,transform .2s'; d.style.transform='scale(1.7)'; d.style.opacity='0';
+  bloomReveal(strip, newColor, impactX, impactY);
+  fluid.setAttribute('height','78');
+  await sleep(90); d.remove();
+  record(loaded);
+  busy=false; updateHint();
+}
+
+function splash(x,y,color){
+  const n=7;
+  for(let k=0;k<n;k++){
+    const ang=(Math.PI* (0.15+0.7*Math.random())) * (k<n/2?1:-1) - Math.PI/2;
+    const dist=20+Math.random()*26, sz=3+Math.random()*4;
+    const p=document.createElement('div'); p.className='droplet';
+    p.style.width=p.style.height=sz+'px'; p.style.background=color;
+    p.style.left=(x-sz/2)+'px'; p.style.top=(y-sz/2)+'px';
+    world.appendChild(p);
+    const dx=Math.cos(ang)*dist, dy=Math.sin(ang)*dist;
+    p.animate([
+      {transform:'translate(0,0) scale(1)',opacity:1},
+      {transform:'translate('+dx+'px,'+(dy)+'px) scale(.9)',opacity:1,offset:.6},
+      {transform:'translate('+(dx*1.15)+'px,'+(dy+16)+'px) scale(.5)',opacity:0}
+    ],{duration:520+Math.random()*180,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>p.remove();
+  }
+}
+
+function bloomReveal(strip, color, worldX, worldY){
+  const ix=worldX - strip.offsetLeft, iy=worldY - strip.offsetTop;
+  const reach=Math.hypot(Math.max(ix,strip.offsetWidth-ix), Math.max(iy,strip.offsetHeight-iy))*2.2;
+  const bloom=document.createElement('div'); bloom.className='bloom';
+  bloom.style.background=color; bloom.style.left=ix+'px'; bloom.style.top=iy+'px';
+  bloom.style.width=bloom.style.height=reach+'px';
+  strip.appendChild(bloom); strip.classList.add('wet');
+  requestAnimationFrame(()=>{ bloom.style.transform='translate(-50%,-50%) scale(1)'; });
+  setTimeout(()=>{
+    const prev=strip.style.transition;
+    strip.style.transition='none';
+    strip.style.backgroundColor=color;
+    void strip.offsetWidth;
+    bloom.remove();
+    requestAnimationFrame(()=>{ strip.style.transition=prev; });
+  }, 60);
+}
+
+function rinse(){
+  loaded=null; lastFilled=null;
+  fluid.style.opacity=0; fluid.setAttribute('height','0');
+  lrSwatch.style.background='#2a2012'; lrName.textContent='empty';
+  lrStep.innerHTML='<b>Ready.</b> Tap a sample, or drag the dropper into a bottle.';
+  ping('fill'); updateHint(); toast('Dropper rinsed \uD83D\uDEB0 \u2014 pick the next sample');
+}
+
+function freshPaper(){
+  stripTurm.querySelectorAll('.bloom').forEach(b=>b.remove());
+  stripTurm.style.backgroundColor=TURM;
+  stripTurm.classList.remove('wet');
+}
+
+function record(s){
+  if(demoMode) return;
+  tested[s.id]=true;
+  const row=document.getElementById('row-'+s.id);
+  row.classList.add('hot'); setTimeout(function(){row.classList.remove('hot');},1100);
+  const cell=row.querySelector('[data-turm]');
+  cell.textContent=obsText(s.nature); cell.classList.add('changed');
+  const nc=row.querySelector('[data-nat]'); nc.textContent=conclLabel(s.nature);
+  nc.className='pill '+(s.nature==='base'?'base':'neut');
+  const bnat=document.querySelector('.bottle[data-id="'+s.id+'"] [data-nat]');
+  bnat.textContent=(s.nature==='base'?'Basic':'No change'); bnat.style.color=(s.nature==='base'?'#e58a82':NEU);
+  classified(s);
+  progress();
+}
+
+function classified(s){
+  const bottle=document.querySelector('.bottle[data-id="'+s.id+'"]');
+  const cx=bottle.offsetLeft + bottle.offsetWidth/2;
+  const cy=bottle.offsetTop - 6;
+  const base = s.nature==='base';
+  const pal = base ? ['#c1342d','#e58a82','rgba(193,52,45,.18)'] : ['#a99a7e','#c7bca3','rgba(169,154,126,.16)'];
+  const badge=document.createElement('div'); badge.className='classify';
+  badge.style.left=cx+'px'; badge.style.top=cy+'px';
+  badge.style.color=pal[1]; badge.style.background=pal[2]; badge.style.border='1px solid '+pal[0];
+  badge.innerHTML=(base?'\u2713 Basic':'\u2014 No change');
+  world.appendChild(badge);
+  requestAnimationFrame(()=>badge.classList.add('go'));
+  if(base){
+    for(let k=0;k<6;k++){
+      const ang=(k/6)*Math.PI*2, sp=document.createElement('div'); sp.className='spark';
+      sp.style.left=cx+'px'; sp.style.top=(cy-2)+'px';
+      sp.style.background=pal[0]; sp.style.borderRadius='2px';
+      world.appendChild(sp);
+      sp.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},
+        {transform:'translate('+Math.cos(ang)*26+'px,'+Math.sin(ang)*26+'px) scale(.2)',opacity:0}],
+        {duration:620,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>sp.remove();
+    }
+  }
+  ping('fill');
+  setTimeout(()=>badge.remove(),1750);
+}
+
+function progress(){
+  const full=Object.keys(tested).length;
+  let b=0,o=0;
+  Object.keys(tested).forEach(function(id){ (SAMPLES.find(s=>s.id===id).nature==='base')?b++:o++; });
+  document.getElementById('spFill').style.width=(full/SAMPLES.length*100)+'%';
+  document.getElementById('spCount').textContent=full+' / '+SAMPLES.length+' tested';
+  document.getElementById('spBase').textContent=b;
+  document.getElementById('spNo').textContent=o;
+  if(full===SAMPLES.length) toast('All 11 tested! \uD83C\uDF89 Turmeric paper found the bases.');
+}
+
+document.getElementById('resetBtn').addEventListener('click',function(){
+  if(busy) return;
+  for(const k in tested) delete tested[k];
+  rinse(); freshPaper(); setDropper(1140,200);
+  Array.prototype.forEach.call(bottlesEl.children,function(b){const n=b.querySelector('[data-nat]');n.textContent='\u2014';n.style.color='';});
+  document.querySelectorAll('.srow').forEach(function(tr){
+    tr.querySelector('[data-turm]').textContent='\u2014'; tr.querySelector('[data-turm]').className='obs';
+    const nc=tr.querySelector('[data-nat]'); nc.textContent='not tested'; nc.className='pill empty';
+  });
+  progress(); toast('Bench reset.');
+});
+
+let soundOn=true, actx=null;
+document.getElementById('soundBtn').addEventListener('click',function(e){
+  soundOn=!soundOn; e.target.innerHTML=soundOn?'\uD83D\uDD0A Sound':'\uD83D\uDD07 Muted';
+});
+function ping(kind){
+  if(!soundOn) return;
+  try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(), g=actx.createGain(); o.connect(g); g.connect(actx.destination);
+    if(kind==='plop'){ o.type='sine'; o.frequency.setValueAtTime(540,actx.currentTime); o.frequency.exponentialRampToValueAtTime(170,actx.currentTime+.12); g.gain.setValueAtTime(.2,actx.currentTime);}
+    else { o.type='triangle'; o.frequency.setValueAtTime(150,actx.currentTime); o.frequency.exponentialRampToValueAtTime(360,actx.currentTime+.2); g.gain.setValueAtTime(.13,actx.currentTime);}
+    g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.28); o.start(); o.stop(actx.currentTime+.3);
+  }catch(_){}
+}
+
+stripTurm.addEventListener('click',function(){
+  if(autoRunning) return;
+  if(!prepared){ toast('Tap PREPARE first to make the turmeric paper 🟡'); return; }
+  if(loaded && !busy && !demoMode){ dispense(stripTurm._rect); }
+});
+
+stage.addEventListener('pointerdown',function(e){
+  if(e.target.closest('.samples-rail')) return;
+  const rc=stage.getBoundingClientRect();
+  const w=document.createElement('div'); w.className='touchwave';
+  w.style.left=(e.clientX-rc.left)+'px'; w.style.top=(e.clientY-rc.top)+'px';
+  stage.appendChild(w); setTimeout(()=>w.remove(),500);
+},{passive:true});
+
+let tt;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show');},2100);}
+
+const intro=document.getElementById('intro');
+function openIntro(){ intro.style.display=''; intro.classList.remove('hide'); }
+function closeIntro(){ intro.classList.add('hide'); setTimeout(function(){ if(intro.classList.contains('hide')) intro.style.display='none'; },420); }
+document.getElementById('guideBtn').addEventListener('click',openIntro);
+document.getElementById('startBtn').addEventListener('click',function(){ closeIntro(); world.classList.add('revealed'); toast('Tap PREPARE on the left, then tap any sample to test it.'); });
+document.getElementById('demoBtn').addEventListener('click',runDemo);
+
+const demoCap=document.getElementById('demoCap'), demoCapTxt=document.getElementById('demoCapTxt');
+function say(t){ demoCapTxt.textContent=t; demoCap.classList.add('show'); }
+function hideCap(){ demoCap.classList.remove('show'); }
+
+function glide(x,y,ms){
+  return new Promise(function(res){
+    dropper.style.transition='left '+ms+'ms cubic-bezier(.4,0,.2,1), top '+ms+'ms cubic-bezier(.4,0,.2,1)';
+    setDropper(x,y); highlight(); updateHint();
+    setTimeout(function(){ dropper.style.transition=''; res(); }, ms+40);
+  });
+}
+
+async function runDemo(){
+  if(busy||demoMode) return;
+  closeIntro();
+  world.classList.add('revealed');
+  demoMode=true;
+  rinse(); setDropper(1140,200); await sleep(200);
+  const soap=SAMPLES[1];
+
+  // Activity 2.5 — make the turmeric paper
+  setFilterPaper(); dishEl.style.opacity='1';
+  say('First we prepare the turmeric paper — Activity 2.5.'); await sleep(1500);
+  say('Grind turmeric with a little water into a paste…');
+  dishEl.classList.add('grind'); ping('plop'); await sleep(900); ping('plop'); await sleep(800); dishEl.classList.remove('grind');
+  say('Dip a filter paper in the paste — it soaks up the yellow colour…');
+  stripTurm.style.transition='background-color .9s ease'; stripTurm.style.backgroundColor=TURM; if(paperLabel) paperLabel.textContent='Turmeric paper'; ping('fill'); await sleep(1300);
+  say('Dry it and cut into strips — the turmeric paper is ready!'); await sleep(1500);
+  prepared=true; dishEl.style.opacity='0';
+
+  say('Watch closely \u2014 we will test soap solution as an example.'); await sleep(1500);
+  say('Step 1: lower the dropper tip into the soap solution bottle.');
+  await glide(114,300,1050); await sleep(800);
+  say('Now squeeze the bulb to draw the liquid up the tube\u2026');
+  await fill(soap); await sleep(1000);
+  say('The dropper is loaded \u2014 see its colour in the glass tube.'); await sleep(1400);
+
+  say('Step 2: carry the dropper over to the turmeric paper.');
+  await glide(560,123,1050); await sleep(800);
+  say('Release one drop onto the turmeric paper\u2026');
+  await dispense(stripTurm._rect); await sleep(600);
+  say('Look! The turmeric paper has turned RED \u2014 soap solution is BASIC.'); await sleep(2000);
+
+  say('Step 3: rinse the dropper in water before the next sample.');
+  await glide(978,140,950); await sleep(700);
+  rinse(); freshPaper(); await sleep(800);
+  await glide(1140,200,900); await sleep(200);
+
+  hideCap();
+  demoMode=false;
+  toast('Demo done \uD83C\uDF89 Now you try \u2014 test any sample!');
+}
+
+/* ===== Activity 2.5 — interactive preparation (grind paste, dip the filter paper) ===== */
+let prepared=false, prepStep=0, prepTaps=0; const REQ_TAPS=3;
+const FILTER_WHITE='#efe7d6';
+const dishEl=document.getElementById('dish');
+const paperLabel=document.getElementById('paperLabel');
+const prepCap=document.getElementById('prepCap'), prepCapTxt=document.getElementById('prepCapTxt');
+function showPrep(t){ prepCapTxt.textContent=t; prepCap.classList.add('show'); }
+function hidePrep(){ prepCap.classList.remove('show'); }
+function clearPulse(){ [dishEl, stripTurm].forEach(function(e){ e.classList.remove('pulse','tappable'); }); }
+function promptGrind(){ clearPulse(); dishEl.classList.add('pulse','tappable'); showPrep('Tap the dish to grind turmeric + water into a paste  ('+prepTaps+'/'+REQ_TAPS+')'); }
+function promptDip(){ clearPulse(); stripTurm.classList.add('pulse','tappable'); showPrep('Now tap the filter paper to dip it in the turmeric paste'); }
+function setFilterPaper(){ stripTurm.style.transition='none'; stripTurm.style.backgroundColor=FILTER_WHITE; void stripTurm.offsetWidth; stripTurm.style.transition=''; if(paperLabel) paperLabel.textContent='Filter paper'; }
+function startInteractivePrep(){
+  prepared=false; prepStep=0; prepTaps=0;
+  setFilterPaper();
+  dishEl.style.opacity='1'; dishEl.style.pointerEvents='auto';
+  promptGrind();
+}
+function doDip(){
+  clearPulse(); showPrep('Dipping the paper… drying… cutting into strips…');
+  stripTurm.style.transition='background-color .9s ease';
+  stripTurm.style.backgroundColor=TURM;
+  if(paperLabel) paperLabel.textContent='Turmeric paper';
+  ping('fill');
+  setTimeout(function(){
+    prepared=true; prepStep=3; hidePrep(); markPrepReady();
+    dishEl.style.opacity='0'; dishEl.style.pointerEvents='none';
+    toast('Turmeric paper ready 🟡 — fill the dropper from a sample to begin.');
+  }, 1100);
+}
+dishEl.addEventListener('click',function(){
+  if(prepared||prepStep!==0||busy) return;
+  dishEl.classList.remove('grind'); void dishEl.offsetWidth; dishEl.classList.add('grind'); ping('plop');
+  prepTaps++;
+  if(prepTaps>=REQ_TAPS){ prepStep=1; clearPulse(); showPrep('Paste ready!'); setTimeout(promptDip,650); }
+  else showPrep('Tap the dish to grind turmeric + water into a paste  ('+prepTaps+'/'+REQ_TAPS+')');
+});
+
+setFilterPaper(); updateHint(); setDropper(1140,200);
+openIntro();
+</script>
+</body>
+</html>

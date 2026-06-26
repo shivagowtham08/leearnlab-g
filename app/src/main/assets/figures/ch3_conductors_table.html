@@ -1,0 +1,165 @@
+<!-- LearnLab — Table 3.3 : Identifying Conductors and Insulators (banded, litmus_table style) -->
+<!-- Offline-hardened: uses bundled experiments/fonts.css. Rendered full-bleed in a
+     teach slide via FigureWebView (template "web", figure: "ch3_conductors_table"). -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../experiments/fonts.css">
+<style>
+:root{
+  --bg-0:#0c0805; --ink:#f4ede1; --dim:#a2937c; --faint:#6a5c44;
+  --amber:#E6A23C; --amber-soft:#D99A4A;
+  --line:rgba(230,162,60,.11);
+  --glow:#F2C14E; --ins:#8FA0B8;
+}
+html{font-size:clamp(8px, min(1.05vw, 1.86vh), 17px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;height:100vh;overflow:hidden;font-family:'Hanken Grotesk',sans-serif;color:var(--ink);user-select:none;
+  -webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1000px 560px at 50% -10%,rgba(230,162,60,.05),transparent 60%),#070503}
+
+.screen{position:relative;width:min(97vw,calc(95vh*16/9));aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(168deg,#181009,var(--bg-0));
+  border:1px solid var(--line);border-radius:1.5rem;
+  box-shadow:0 2rem 5rem rgba(0,0,0,.6);
+  display:flex;flex-direction:column;padding:1.7rem 2.1rem 1.5rem}
+
+/* ── title ── */
+.toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.3rem}
+.tt h1{font-family:'Hanken Grotesk';font-weight:800;font-size:1.3rem;margin:0 0 .4rem;letter-spacing:-.2px;line-height:1.15;max-width:40ch}
+.tt h1 b{color:var(--amber)}
+.tt .cap{font-size:.76rem;color:var(--dim);letter-spacing:.2px}
+.reveal{display:flex;align-items:center;gap:.5rem;min-height:2.7rem;padding:0 1.3rem;border-radius:.85rem;cursor:pointer;
+  background:transparent;border:1px solid var(--line);color:var(--dim);font-family:'Hanken Grotesk';font-weight:600;font-size:.82rem;
+  transition:border-color .2s,color .2s,transform .14s,background .2s;flex-shrink:0}
+.reveal:active{transform:scale(.96)}
+.reveal.on{border-color:rgba(242,193,78,.5);color:var(--glow);background:rgba(242,193,78,.08)}
+.reveal svg{width:1rem;height:1rem}
+
+/* ── table card ── */
+.tbl-card{flex:1;display:flex;flex-direction:column;min-height:0}
+.cols{display:grid;grid-template-columns:3.4rem 1.1fr 1fr 9.5rem 11rem;gap:1rem;align-items:center}
+
+.thead{flex-shrink:0;padding:0 1.1rem .75rem;margin-bottom:.6rem;border-bottom:1px solid var(--line)}
+.thead .h{font-size:.66rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--amber);line-height:1.2}
+.thead .h.c{text-align:center}
+
+.tbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;
+  padding:.25rem .4rem .4rem;scrollbar-width:thin;scrollbar-color:rgba(230,162,60,.25) transparent}
+.tbody::-webkit-scrollbar{width:.4rem}.tbody::-webkit-scrollbar-thumb{background:rgba(230,162,60,.25);border-radius:2rem}
+
+/* ── band row ── */
+.band{border-radius:.9rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.045);
+  padding:.7rem .85rem;cursor:pointer;
+  transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .25s,border-color .25s,background .25s}
+.band:active{transform:scale(.992)}
+.band.sel{background:rgba(230,162,60,.07);border-color:rgba(230,162,60,.32);box-shadow:0 .5rem 1.5rem rgba(0,0,0,.35)}
+
+.sno{font-family:'Space Mono';font-weight:700;font-size:.78rem;color:var(--faint);text-align:center}
+.band.sel .sno{color:var(--amber)}
+.obj{font-size:.95rem;font-weight:600;letter-spacing:-.1px}
+.mat{font-size:.9rem;color:var(--dim)}
+.rescell{display:flex;justify-content:center}
+
+/* ── chips ── */
+.chip{display:inline-flex;align-items:center;gap:.45rem;padding:.32rem .9rem;border-radius:2rem;
+  font-size:.78rem;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.chip .cd{width:.5rem;height:.5rem;border-radius:50%}
+.chip.glow{background:rgba(242,193,78,.14);color:var(--glow)} .chip.glow .cd{background:var(--glow);box-shadow:0 0 .5rem var(--glow)}
+.chip.no{background:rgba(143,160,184,.12);color:var(--ins)} .chip.no .cd{background:var(--ins)}
+.chip.cond{background:rgba(242,193,78,.14);color:var(--glow)}
+.chip.insu{background:rgba(143,160,184,.12);color:var(--ins)}
+
+/* dashed placeholder (hidden answer) */
+.ph{display:inline-flex;align-items:center;justify-content:center;min-width:5rem;padding:.32rem .9rem;border-radius:2rem;
+  border:1.5px dashed rgba(230,162,60,.28);color:var(--faint);font-size:.78rem;font-weight:700;letter-spacing:.4px}
+
+/* footer legend */
+.hint{display:flex;align-items:center;gap:.9rem;margin-top:.9rem;font-size:.74rem;color:var(--faint);flex-wrap:wrap}
+.hint .k{display:inline-flex;align-items:center;gap:.4rem;padding:.22rem .7rem;border:1px solid var(--line);border-radius:2rem}
+.hint .k .sw{width:.55rem;height:.55rem;border-radius:50%}
+</style>
+
+<div class="screen">
+  <div class="toprow">
+    <div class="tt">
+      <h1>Table 3.3: Identifying <b>Conductors and Insulators</b></h1>
+      <div class="cap">Class 7 Science · Chapter 3 · Activity 3.11 — testing materials with a conduction tester</div>
+    </div>
+    <button class="reveal" id="reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span id="revlbl">Reveal answers</span>
+    </button>
+  </div>
+
+  <div class="tbl-card">
+    <div class="thead">
+      <div class="cols">
+        <div class="h c">S.No.</div>
+        <div class="h">Object</div>
+        <div class="h">Material it is made up of</div>
+        <div class="h c">Lamp glows (Yes/No)</div>
+        <div class="h c">Conclusion (Conductor / Insulator)</div>
+      </div>
+    </div>
+    <div class="tbody" id="tbody"></div>
+  </div>
+
+  <div class="hint">
+    <span>Tap <b style="color:var(--glow)">Reveal answers</b> to quiz the class first, then show the result. Tap a row to highlight it.</span>
+    <span class="k"><span class="sw" style="background:var(--glow)"></span>Conductor</span>
+    <span class="k"><span class="sw" style="background:var(--ins)"></span>Insulator</span>
+  </div>
+</div>
+
+<script>
+/* Rows 1-7 are the objects printed in NCERT Table 3.3; rows 8-9 are left blank
+   for objects the student tests themselves, exactly as in the textbook. */
+const rows=[
+  {obj:'Stick',       mat:'Wood',     glow:false},
+  {obj:'Scale',       mat:'Plastic',  glow:false},
+  {obj:'Bangle',      mat:'Glass',    glow:false},
+  {obj:'Paper strip', mat:'Paper',    glow:false},
+  {obj:'Candle',      mat:'Wax',      glow:false},
+  {obj:'Key',         mat:'Metal',    glow:true},
+  {obj:'Eraser',      mat:'Rubber',   glow:false},
+  {blank:true},
+  {blank:true},
+];
+let selected=-1, revealed=false;
+const tbody=document.getElementById('tbody');
+
+function glowChip(g){return g
+  ? '<span class="chip glow"><span class="cd"></span>Yes</span>'
+  : '<span class="chip no"><span class="cd"></span>No</span>';}
+function concChip(g){return g
+  ? '<span class="chip cond">Conductor</span>'
+  : '<span class="chip insu">Insulator</span>';}
+const ph='<span class="ph">— ?</span>';
+
+const blankCell='<span class="ph" style="opacity:.6">your object</span>';
+const blankRes='<span class="ph">—</span>';
+function build(){
+  tbody.innerHTML='';
+  rows.forEach((r,i)=>{
+    const band=document.createElement('div');
+    band.className='band'+(i===selected?' sel':'');
+    band.innerHTML=`<div class="cols">
+      <div class="sno">${String(i+1).padStart(2,'0')}</div>
+      <div class="obj">${r.blank?blankCell:r.obj}</div>
+      <div class="mat">${r.blank?'':r.mat}</div>
+      <div class="rescell">${r.blank?blankRes:(revealed?glowChip(r.glow):ph)}</div>
+      <div class="rescell">${r.blank?blankRes:(revealed?concChip(r.glow):ph)}</div>
+    </div>`;
+    band.addEventListener('click',()=>{selected=i;build();});
+    tbody.appendChild(band);
+  });
+}
+const revBtn=document.getElementById('reveal'), revLbl=document.getElementById('revlbl');
+revBtn.addEventListener('click',()=>{
+  revealed=!revealed;
+  revBtn.classList.toggle('on',revealed);
+  revLbl.textContent=revealed?'Hide answers':'Reveal answers';
+  build();
+});
+build();
+</script>

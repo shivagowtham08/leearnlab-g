@@ -1,0 +1,157 @@
+<!-- LearnLab — Table 3.2 : Electrical components and their symbols (banded, litmus_table style) -->
+<!-- Offline-hardened: uses bundled experiments/fonts.css. Rendered full-bleed in a
+     teach slide via FigureWebView (template "web", figure: "ch3_symbols_table"). -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../experiments/fonts.css">
+<style>
+:root{
+  --bg-0:#0c0805; --ink:#f4ede1; --dim:#a2937c; --faint:#6a5c44;
+  --amber:#E6A23C; --glow:#F2C14E; --sym:#d9c7a4;
+  --line:rgba(230,162,60,.11);
+}
+html{font-size:clamp(8px, min(1.05vw, 1.86vh), 17px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;height:100vh;overflow:hidden;font-family:'Hanken Grotesk',sans-serif;color:var(--ink);user-select:none;
+  -webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1000px 560px at 50% -10%,rgba(230,162,60,.05),transparent 60%),#070503}
+
+.screen{position:relative;width:min(97vw,calc(95vh*16/9));aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(168deg,#181009,var(--bg-0));
+  border:1px solid var(--line);border-radius:1.5rem;
+  box-shadow:0 2rem 5rem rgba(0,0,0,.6);
+  display:flex;flex-direction:column;padding:1.5rem 2rem 1.3rem}
+
+.toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.tt h1{font-family:'Hanken Grotesk';font-weight:800;font-size:1.25rem;margin:0 0 .35rem;letter-spacing:-.2px;line-height:1.15;max-width:40ch}
+.tt h1 b{color:var(--amber)}
+.tt .cap{font-size:.74rem;color:var(--dim);letter-spacing:.2px}
+
+.tbl-card{flex:1;display:flex;flex-direction:column;min-height:0}
+.cols{display:grid;grid-template-columns:3rem 1fr 1.05fr;gap:1rem;align-items:center}
+
+.thead{flex-shrink:0;padding:0 1rem .6rem;margin-bottom:.5rem;border-bottom:1px solid var(--line)}
+.thead .h{font-size:.66rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--amber)}
+.thead .h.c{text-align:center}
+
+.tbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.4rem;
+  padding:.25rem .4rem .4rem;scrollbar-width:thin;scrollbar-color:rgba(230,162,60,.25) transparent}
+.tbody::-webkit-scrollbar{width:.4rem}.tbody::-webkit-scrollbar-thumb{background:rgba(230,162,60,.25);border-radius:2rem}
+
+.band{border-radius:.9rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.045);
+  padding:.45rem .85rem;cursor:pointer;
+  transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .25s,border-color .25s,background .25s}
+.band:active{transform:scale(.992)}
+.band.sel{background:rgba(230,162,60,.07);border-color:rgba(230,162,60,.32);box-shadow:0 .5rem 1.5rem rgba(0,0,0,.35)}
+
+.sno{font-family:'Space Mono';font-weight:700;font-size:.78rem;color:var(--faint);text-align:center}
+.band.sel .sno{color:var(--amber)}
+.cname{font-size:.96rem;font-weight:600;letter-spacing:-.1px}
+.cname small{display:block;font-weight:500;color:var(--faint);font-size:.74rem;margin-top:.1rem}
+.symcell{display:flex;justify-content:center;align-items:center}
+.symcell svg{width:8.5rem;height:2.7rem}
+.band.sel .symcell svg .live{stroke:var(--glow)!important}
+.band.sel .symcell svg .livef{fill:var(--glow)!important}
+
+.hint{display:flex;align-items:center;gap:.6rem;margin-top:.7rem;font-size:.73rem;color:var(--faint)}
+</style>
+
+<div class="screen">
+  <div class="toprow">
+    <div class="tt">
+      <h1>Table 3.2: Electrical components and their <b>symbols</b></h1>
+      <div class="cap">Class 7 Science · Chapter 3 · the standard symbols used to draw circuit diagrams</div>
+    </div>
+  </div>
+
+  <div class="tbl-card">
+    <div class="thead">
+      <div class="cols">
+        <div class="h c">S.No.</div>
+        <div class="h">Electrical component</div>
+        <div class="h c">Symbol</div>
+      </div>
+    </div>
+    <div class="tbody" id="tbody"></div>
+  </div>
+
+  <div class="hint">
+    <span>In the cell symbol the <b style="color:var(--sym)">long line</b> is the positive (+) terminal and the <b style="color:var(--sym)">short thick line</b> is the negative (−). In the LED symbol the triangle points the way current can flow. Tap a row to highlight its symbol.</span>
+  </div>
+</div>
+
+<script>
+const S='#d9c7a4'; // symbol stroke
+const W=2.4;
+function wireLeads(){return '<line class="live" x1="6" y1="22" x2="40" y2="22"/><line class="live" x1="80" y1="22" x2="114" y2="22"/>';}
+
+const rows=[
+  {name:'Electric cell', sub:'a single cell',
+   sym:`<g stroke="${S}" stroke-width="${W}" stroke-linecap="round" fill="none">
+      <line class="live" x1="6" y1="22" x2="52" y2="22"/>
+      <line class="live" x1="52" y1="8"  x2="52" y2="36"/>
+      <line class="live" x1="60" y1="15" x2="60" y2="29" stroke-width="6"/>
+      <line class="live" x1="60" y1="22" x2="114" y2="22"/></g>
+      <text class="livef" x="44" y="9" fill="${S}" font-size="9" font-family="monospace">+</text>
+      <text class="livef" x="64" y="9" fill="${S}" font-size="9" font-family="monospace">-</text>`},
+  {name:'Battery', sub:'two or more cells in series',
+   sym:`<g stroke="${S}" stroke-width="${W}" stroke-linecap="round" fill="none">
+      <line class="live" x1="6" y1="22" x2="40" y2="22"/>
+      <line class="live" x1="40" y1="9"  x2="40" y2="35"/>
+      <line class="live" x1="48" y1="15" x2="48" y2="29" stroke-width="6"/>
+      <line class="live" x1="48" y1="22" x2="62" y2="22"/>
+      <line class="live" x1="62" y1="9"  x2="62" y2="35"/>
+      <line class="live" x1="70" y1="15" x2="70" y2="29" stroke-width="6"/>
+      <line class="live" x1="70" y1="22" x2="114" y2="22"/></g>`},
+  {name:'Electric lamp', sub:'incandescent lamp',
+   sym:`<g stroke="${S}" stroke-width="${W}" stroke-linecap="round" fill="none">
+      ${wireLeads()}
+      <circle class="live" cx="60" cy="22" r="14"/>
+      <line class="live" x1="50" y1="12" x2="70" y2="32"/>
+      <line class="live" x1="50" y1="32" x2="70" y2="12"/></g>`},
+  {name:'Light Emitting Diode (LED)', sub:'glows in one direction only',
+   sym:`<g stroke="${S}" stroke-width="${W}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      ${wireLeads()}
+      <path class="livef" d="M52 12 L52 32 L68 22 Z" fill="${S}" stroke="none"/>
+      <line class="live" x1="68" y1="12" x2="68" y2="32"/>
+      <line class="live" x1="58" y1="6" x2="64" y2="0" stroke-width="1.8"/>
+      <path class="livef" d="M64 0 l-3 .3 l1.6 2.4 z" fill="${S}" stroke="none"/>
+      <line class="live" x1="65" y1="7" x2="71" y2="1" stroke-width="1.8"/>
+      <path class="livef" d="M71 1 l-3 .3 l1.6 2.4 z" fill="${S}" stroke="none"/></g>`},
+  {name:'Switch in ‘ON’ position', sub:'circuit closed — current flows',
+   sym:`<g stroke="${S}" stroke-width="${W}" stroke-linecap="round" fill="none">
+      <line class="live" x1="6" y1="22" x2="46" y2="22"/>
+      <line class="live" x1="74" y1="22" x2="114" y2="22"/>
+      <line class="live" x1="46" y1="22" x2="74" y2="22"/></g>
+      <circle class="livef" cx="46" cy="22" r="3.2" fill="${S}"/>
+      <circle class="livef" cx="74" cy="22" r="3.2" fill="${S}"/>`},
+  {name:'Switch in ‘OFF’ position', sub:'circuit open — air gap',
+   sym:`<g stroke="${S}" stroke-width="${W}" stroke-linecap="round" fill="none">
+      <line class="live" x1="6" y1="22" x2="46" y2="22"/>
+      <line class="live" x1="74" y1="22" x2="114" y2="22"/>
+      <line class="live" x1="46" y1="22" x2="71" y2="9"/></g>
+      <circle class="livef" cx="46" cy="22" r="3.2" fill="${S}"/>
+      <circle class="livef" cx="74" cy="22" r="3.2" fill="${S}"/>`},
+  {name:'Wire', sub:'a connecting wire',
+   sym:`<g stroke="${S}" stroke-width="${W}" stroke-linecap="round" fill="none">
+      <line class="live" x1="6" y1="22" x2="114" y2="22"/></g>`},
+];
+
+let selected=-1;
+const tbody=document.getElementById('tbody');
+function build(){
+  tbody.innerHTML='';
+  rows.forEach((r,i)=>{
+    const band=document.createElement('div');
+    band.className='band'+(i===selected?' sel':'');
+    band.innerHTML=`<div class="cols">
+      <div class="sno">${i+1}</div>
+      <div class="cname">${r.name}<small>${r.sub}</small></div>
+      <div class="symcell"><svg viewBox="0 0 120 44">${r.sym}</svg></div>
+    </div>`;
+    band.addEventListener('click',()=>{selected=i;build();});
+    tbody.appendChild(band);
+  });
+}
+build();
+</script>

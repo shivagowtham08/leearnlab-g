@@ -1,0 +1,26 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "The Ever-Evolving World of Science",
+  "topic": "Happy Exploring!",
+  "topicId": "ch1_s1_1",
+  "experiment": "happy_exploring",
+  "activityAfterSlide": 1,
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "Activity 1.1: Question the Answer",
+      "body": "In school or during tests, you're usually given questions and expected to find the answers. But let's turn that around! To think like a scientist, it is equally important to ask interesting questions! Great scientists don't just answer questions — they ask amazing ones! (Remember last year we had said, \"To be a wise person, you must be a whys person\".)"
+    },
+    {
+      "template": "introduce",
+      "heading": "Let Your Imagination Run Wild!",
+      "body": "Look at the answers below. Your task is to come up with a curious, creative, and fun question or situations that could lead to these answers. There are never any wrong questions, so let your imagination run wild! Since such exercises might not be very familiar, here is an example to help you!\n\nSuppose the answer was 'just make it half!' — what all could this be a response to? Well, it could range from \"How do we ensure getting equal shares of cake?\" to \"My essay is too long\", or \"I can't fit this in the envelope\" or even \"I cannot dance to such a long song\"... all very different! So, let's see what kind of creative questions you can ask!"
+    },
+    {
+      "template": "web",
+      "heading": "Activity 1.1: Question the Answer — fill in your questions",
+      "figure": "happy_table"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Electricity — Circuits and their Components",
+  "topic": "Circuit Diagrams",
+  "topicId": "ch3_circuit_diagrams",
+  "experiment": "circuit_symbols",
+  "activityAfterSlide": 2,
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "3.3 Circuit Diagrams",
+      "body": "Can we represent the circuits in a simpler manner? The various components of an electrical circuit can be represented by symbols shown in Table 3.2. The electrical components and their symbols include: the electric cell, the battery, the electric lamp, the Light Emitting Diode (LED), a switch in 'ON' position, a switch in 'OFF' position, and a wire.\n\nIn the symbol for an electric cell, the long line represents the positive terminal, while the short line represents the negative terminal (Fig. 3.13a).",
+      "imageCaption": "Table 3.2: Electrical components and their symbols"
+    },
+    {
+      "template": "web",
+      "heading": "Table 3.2: Electrical components and their symbols",
+      "figure": "ch3_symbols_table"
+    },
+    {
+      "template": "introduce",
+      "heading": "Symbols Make Circuits Easier to Draw",
+      "body": "In the symbol for an LED, the triangle points to the direction in which the current can flow. The two arrows indicate that an LED emits light (Fig. 3.13b).\n\nBy using symbols to represent electrical components, it is easier to draw and understand electrical circuits. A representation of an electrical circuit using symbols is called its circuit diagram.\n\nActivity 3.10: Let us draw — Using symbols shown in Table 3.2, draw the circuit diagram of an electrical circuit given in Fig. 3.12a and Fig. 3.10c. Are your circuit diagrams similar to Fig. 3.14a and Fig. 3.14b respectively?\n\nDive Deeper: International organisations, such as the International Electrotechnical Commission (IEC), American National Standards Institute (ANSI), and the Institute of Electrical and Electronics Engineers (IEEE) create standard symbols for electrical and electronic parts. Using the same symbols across the world helps people from different countries and industries understand each other easily.",
+      "imageCaption": "Fig. 3.14: A circuit diagram (a) with an incandescent lamp (b) with an LED lamp"
+    }
+  ]
+}

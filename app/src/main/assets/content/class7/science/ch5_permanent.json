@@ -1,0 +1,26 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Changes Around Us — Physical and Chemical",
+  "topic": "Are Changes Permanent?",
+  "topicId": "ch5_permanent",
+  "experiment": "changes",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "5.5 Are Changes Permanent? — Activity 5.8",
+      "body": "Once something has undergone a change, can we get it back in its original form?\n\nActivity 5.8: Let us think — Think again about all the changes that we have discussed or talked about so far. In which of these can we get back the object or substance in the form we started with? Record your observations in Table 5.2.\n\nTable 5.2 — Can changes be reversed? For example: melting ice cubes (Yes); chopping vegetables (No); boiling water (Yes); making popcorn from corn (No); and so on.",
+      "imageCaption": "Table 5.2: Can changes be reversed?"
+    },
+    {
+      "template": "fill_table",
+      "heading": "Table 5.2: Can changes be reversed?",
+      "rows": []
+    },
+    {
+      "template": "introduce",
+      "heading": "Reversible and Irreversible Changes",
+      "body": "Returning to the original object or substance with which we started shows that the changes we brought can be reversed. For example, when ice melts, it can be refrozen into ice. Similarly, when water evaporates, it can be condensed back into liquid water. However, some changes cannot be reversed since we cannot get the original object or substance back after the change. For example, chopped vegetables cannot return to their original size and shape, and making popcorn cannot go back to its original form. Thus, changes around us could be grouped into those that can be reversed and those that cannot be reversed."
+    }
+  ]
+}

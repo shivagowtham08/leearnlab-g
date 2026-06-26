@@ -1,0 +1,22 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Electricity — Circuits and their Components",
+  "topic": "Electric Cell",
+  "topicId": "ch3_electric_cell",
+  "experiment": "electric_cell",
+  "activityAfterSlide": 0,
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "3.2.1 Electric Cell",
+      "body": "To understand how a torch works, let us first find out about its components.\n\nActivity 3.2: Let us observe — Take an electric cell, turn it around and look at it carefully (Fig. 3.2). Do you notice a positive (+) sign and a negative (–) sign marked on the electric cell? Do you also notice that it has a small protruding metal cap on one side and a flat metal disc on the other side?",
+      "imageCaption": "Fig. 3.2: An electric cell"
+    },
+    {
+      "template": "introduce",
+      "heading": "The Two Terminals of a Cell",
+      "body": "All electric cells have two terminals; one is called positive (+ ve) while the other is negative (– ve). The metal cap is the positive terminal of the electric cell and the metal disc is the negative terminal. The electric cell is a portable source of electrical energy."
+    }
+  ]
+}

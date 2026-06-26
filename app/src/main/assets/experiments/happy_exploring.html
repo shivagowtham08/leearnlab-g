@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Happy Exploring · Question the Answer</title>
+<link rel="stylesheet" href="fonts.css"><!-- bundled offline fonts (no internet needed) -->
+<style>
+  :root{
+    --bg-0:#0c0805; --bg-1:#181009;
+    --card:rgba(34,25,13,.7); --card-2:rgba(38,28,15,.62);
+    --ink:#f4ede1; --dim:#a2937c; --faint:#6a5c44;
+    --line:rgba(230,162,60,.11); --line-2:rgba(230,162,60,.2);
+    --amber:#E6A23C; --amber-2:#ffc24d; --amber-deep:#b9781a; --amber-ink:#2a1c06;
+    --green:#9DBB7A;
+  }
+  html{font-size:clamp(8px, min(1.05vw, 1.86vh), 17px)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  body{margin:0;height:100vh;overflow:hidden;font-family:'Hanken Grotesk',sans-serif;color:var(--ink);user-select:none;
+    -webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(1000px 560px at 50% -10%,rgba(230,162,60,.06),transparent 60%),#070503}
+
+  .screen{position:relative;width:min(97vw,calc(95vh*16/9));aspect-ratio:16/9;overflow:hidden;
+    background:linear-gradient(168deg,var(--bg-1),var(--bg-0));
+    border:1px solid var(--line);border-radius:1.5rem;
+    box-shadow:0 2rem 5rem rgba(0,0,0,.6);
+    display:flex;flex-direction:column;padding:1.4rem 1.9rem 1.3rem}
+
+  /* ── header ── */
+  .toprow{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-shrink:0}
+  .back{flex:none;font-weight:700;font-size:1.05rem;line-height:1;cursor:pointer;border:1px solid var(--line-2);
+    background:var(--card);color:var(--ink);padding:.6rem .9rem;border-radius:.8rem;transition:transform .14s}
+  .back:active{transform:scale(.94)}
+  .tt{flex:1;min-width:0}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;margin:.1rem 0 0;line-height:1.05;letter-spacing:-.012em}
+  h1 em{font-style:italic;color:var(--amber-2)}
+  .hbtns{display:flex;gap:.6rem;align-items:center}
+  .ghost{display:flex;align-items:center;gap:.45rem;min-height:2.5rem;padding:0 1.1rem;border-radius:.85rem;cursor:pointer;
+    background:transparent;border:1px solid var(--line);color:var(--dim);font-family:'Hanken Grotesk';font-weight:600;font-size:.8rem;
+    transition:border-color .2s,color .2s,transform .14s}
+  .ghost:active{transform:scale(.96)}
+  .ghost svg{width:.95rem;height:.95rem}
+
+  /* progress pill */
+  .prog{display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);border-radius:2rem;padding:.45rem .95rem;background:var(--card-2)}
+  .prog .lbl{font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .prog .lbl b{color:var(--amber-2)}
+  .dots{display:flex;gap:.35rem}
+  .dot{width:.55rem;height:.55rem;border-radius:50%;background:rgba(230,162,60,.18);transition:background .3s,box-shadow .3s}
+  .dot.on{background:var(--amber);box-shadow:0 0 .6rem rgba(230,162,60,.7)}
+
+  /* ── 2×2 answer cards ── */
+  .grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:.9rem;min-height:0}
+  .card{position:relative;display:flex;flex-direction:column;gap:.5rem;text-align:left;cursor:pointer;
+    background:var(--card);border:1px solid var(--line-2);border-radius:1.1rem;padding:1rem 1.2rem;overflow:hidden;
+    box-shadow:0 1.5rem 3rem -1.8rem rgba(0,0,0,.7), inset 0 1px 0 rgba(255,210,120,.06);
+    transition:transform .16s,border-color .25s,background .25s;font-family:inherit;color:inherit}
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--amber),var(--amber-deep));opacity:.7;transition:opacity .25s}
+  .card:active{transform:scale(.985)}
+  .card.done{border-color:rgba(157,187,122,.38);background:rgba(28,26,13,.72)}
+  .card.done::before{background:linear-gradient(90deg,var(--green),#6e8a50)}
+
+  .qrow{display:flex;align-items:center;gap:.7rem}
+  .num{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--amber-ink);
+    background:radial-gradient(circle at 35% 28%,var(--amber-2),var(--amber-deep));box-shadow:0 .4rem .9rem -.3rem rgba(240,169,43,.6)}
+  .done .num{background:radial-gradient(circle at 35% 28%,#c4dba4,#6e8a50);color:#15200a}
+  .qstate{font-family:'Space Mono',monospace;font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .done .qstate{color:var(--green)}
+  .tap{margin-left:auto;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);opacity:.85}
+  .done .tap{color:var(--green)}
+
+  .yourq{font-size:.95rem;font-weight:600;line-height:1.3;color:var(--amber-2);min-height:1.1em}
+  .yourq.empty{color:var(--faint);font-weight:500}
+  .yourq.empty b{color:var(--amber);font-weight:700}
+  .spacer{flex:1}
+  .answer{font-family:'Fraunces',serif;font-size:1.12rem;line-height:1.25}
+  .answer .tag{font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:.2rem}
+  .done .answer .tag{color:var(--green)}
+  .hint{color:var(--faint);font-size:.7rem;line-height:1.35}
+
+  /* ── composer overlay ── */
+  .veil{position:absolute;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:1.2rem;
+    background:rgba(7,5,3,.9);
+    opacity:0;pointer-events:none;transition:opacity .3s}
+  .veil.show{opacity:1;pointer-events:auto}
+  .panel{position:relative;width:min(54rem,94%);max-height:94%;display:flex;flex-direction:column;gap:.8rem;overflow:hidden;
+    background:linear-gradient(168deg,#1d1309,#100a05);border:1px solid var(--line-2);border-radius:1.3rem;
+    padding:1.4rem 1.6rem 1.3rem;box-shadow:0 2rem 5rem rgba(0,0,0,.7)}
+  .panel::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--amber),var(--amber-deep))}
+  .panel .peyebrow{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+  .panel .pans{font-family:'Fraunces',serif;font-size:1.55rem;line-height:1.15;margin:.1rem 0 .2rem}
+  .panel .phint{color:var(--dim);font-size:.82rem;line-height:1.45}
+  .panel .phint b{color:var(--amber-2)}
+
+  .field{display:flex;gap:.7rem;align-items:stretch}
+  .field input{flex:1;min-width:0;background:rgba(255,255,255,.035);border:1px solid var(--line-2);border-radius:.9rem;
+    color:var(--ink);font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:1rem;padding:.85rem 1.05rem;outline:none}
+  .field input::placeholder{color:var(--faint);font-weight:500}
+  .field input:focus{border-color:rgba(230,162,60,.5);box-shadow:0 0 0 3px rgba(230,162,60,.12)}
+
+  .ideas .ilbl{font-family:'Space Mono',monospace;font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:.45rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip{cursor:pointer;border:1px dashed rgba(230,162,60,.32);background:rgba(230,162,60,.06);color:var(--dim);
+    border-radius:2rem;padding:.42rem .9rem;font-family:inherit;font-size:.78rem;font-weight:600;line-height:1.2;
+    transition:transform .14s,border-color .2s,color .2s,background .2s}
+  .chip:active{transform:scale(.96)}
+  .chip.picked{border-style:solid;border-color:var(--amber);color:var(--amber-2);background:rgba(230,162,60,.13)}
+
+  .pactions{display:flex;gap:.7rem;justify-content:flex-end;align-items:center;margin-top:.2rem}
+  .btn{cursor:pointer;border-radius:.9rem;font-family:inherit;font-weight:700;font-size:.88rem;padding:.7rem 1.5rem;
+    transition:transform .14s,opacity .2s;border:1px solid var(--line-2);background:transparent;color:var(--dim)}
+  .btn:active{transform:scale(.96)}
+  .btn.primary{border:none;color:var(--amber-ink);background:linear-gradient(135deg,var(--amber-2),var(--amber-deep));
+    box-shadow:0 .7rem 1.6rem -.6rem rgba(240,169,43,.65)}
+  .btn.primary[disabled]{opacity:.4;pointer-events:none}
+
+  /* ── intro overlay ── */
+  .intro{position:absolute;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;
+    background:rgba(7,5,3,.94);transition:opacity .4s}
+  .intro.hide{opacity:0;pointer-events:none}
+  .intro-card{position:relative;width:min(56rem,94%);max-height:94%;overflow:hidden;display:flex;flex-direction:column;
+    border-radius:1.4rem;padding:1.5rem 1.8rem 1.4rem;
+    background:linear-gradient(168deg,#1d1309,#100a05);border:1px solid var(--line-2);box-shadow:0 2rem 5rem rgba(0,0,0,.75)}
+  .intro-card::before{content:"";position:absolute;left:1.9rem;top:-.55rem;width:6rem;height:1.2rem;border-radius:3px;
+    background:linear-gradient(90deg,var(--amber),var(--amber-deep));opacity:.85}
+  .intro-eyebrow{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+  .intro-card h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.7rem;margin:.25rem 0 .4rem;letter-spacing:-.012em}
+  .intro-card h2 span{font-style:italic;color:var(--amber-2)}
+  .intro-aim{color:var(--dim);font-size:.88rem;line-height:1.5;margin:0 0 .9rem}
+  .intro-aim b{color:var(--ink)}
+  .exbox{border:1px solid var(--line);border-radius:1rem;background:rgba(230,162,60,.05);padding:.9rem 1.1rem;overflow-y:auto;min-height:0}
+  .exbox .xlbl{font-family:'Space Mono',monospace;font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:.4rem}
+  .exbox .xans{font-family:'Fraunces',serif;font-size:1.15rem;margin-bottom:.45rem}
+  .exbox .xq{color:var(--dim);font-size:.82rem;line-height:1.55}
+  .exbox .xq b{color:var(--amber-2);font-weight:600}
+  .intro-actions{display:flex;gap:.8rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);flex-shrink:0}
+
+  /* ── celebration banner ── */
+  .fin{position:absolute;left:50%;bottom:1.2rem;transform:translate(-50%,140%);z-index:90;display:flex;align-items:center;gap:.9rem;
+    background:linear-gradient(135deg,rgba(157,187,122,.16),rgba(110,138,80,.12));border:1px solid rgba(157,187,122,.4);
+    border-radius:1.1rem;padding:.8rem 1.3rem;box-shadow:0 1.2rem 3rem rgba(0,0,0,.55);
+    transition:transform .5s cubic-bezier(.2,.9,.3,1.2);max-width:88%}
+  .fin.show{transform:translate(-50%,0)}
+  .fin .star{font-size:1.4rem}
+  .fin .ft b{display:block;color:#c4dba4;font-size:.95rem;margin-bottom:.1rem}
+  .fin .ft span{color:var(--dim);font-size:.78rem;line-height:1.3}
+</style>
+</head>
+<body>
+<div class="screen">
+  <!-- header -->
+  <div class="toprow">
+    <button class="back" onclick="window.LearnLab&&LearnLab.exit()" aria-label="Back" title="Back to lesson">&#8592;</button>
+    <div class="tt">
+      <div class="eyebrow">Activity 1.1 &middot; Virtual Activity &middot; Think like a scientist</div>
+      <h1>Question the <em>Answer</em></h1>
+    </div>
+    <div class="hbtns">
+      <div class="prog">
+        <span class="lbl"><b id="pcount">0</b>/4 questions</span>
+        <span class="dots" id="pdots"></span>
+      </div>
+      <button class="ghost" id="howbtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        How to play
+      </button>
+      <button class="ghost" id="resetbtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg>
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <!-- 2×2 answer cards -->
+  <section class="grid" id="grid"></section>
+
+  <!-- composer -->
+  <div class="veil" id="veil">
+    <div class="panel">
+      <div class="peyebrow">The answer is&hellip;</div>
+      <div class="pans" id="cans"></div>
+      <div class="phint" id="chint">What curious question could lead to this answer? <b>Type your own</b>, or tap an idea below to get started &mdash; then make it yours!</div>
+      <div class="field">
+        <input id="qinput" type="text" maxlength="160" placeholder="Type your class&rsquo;s question here&hellip;" autocomplete="off">
+      </div>
+      <div class="ideas">
+        <div class="ilbl">Need a spark? Tap an idea</div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="pactions">
+        <button class="btn" id="cancelbtn">Cancel</button>
+        <button class="btn primary" id="savebtn" disabled>Save question</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- intro -->
+  <div class="intro" id="intro">
+    <div class="intro-card">
+      <div class="intro-eyebrow">Virtual Activity &middot; Read before you begin</div>
+      <h2>Question the <span>Answer</span></h2>
+      <p class="intro-aim"><b>Your task:</b> in school you&rsquo;re usually given questions and asked for answers &mdash; let&rsquo;s turn that around! Each card gives you an <b>answer</b>. Invent a curious, creative, fun question that could lead to it. There are never any wrong questions, so let your imagination run wild!</p>
+      <div class="exbox">
+        <div class="xlbl">Worked example</div>
+        <div class="xans">&ldquo;Just make it half!&rdquo;</div>
+        <div class="xq">What could this be a response to? It could range from <b>&ldquo;How do we ensure getting equal shares of cake?&rdquo;</b> to <b>&ldquo;My essay is too long&rdquo;</b>, or <b>&ldquo;I can&rsquo;t fit this in the envelope&rdquo;</b> or even <b>&ldquo;I cannot dance to such a long song&rdquo;</b>&hellip; all very different!</div>
+      </div>
+      <div class="intro-actions">
+        <button class="btn primary" id="startbtn">Start asking &rarr;</button>
+        <button class="btn" onclick="window.LearnLab&&LearnLab.exit()">Back to lesson</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- celebration -->
+  <div class="fin" id="fin">
+    <div class="star">&#127881;</div>
+    <div class="ft">
+      <b>Wonderful — 4 curious questions asked!</b>
+      <span>Great scientists don&rsquo;t just answer questions, they ask amazing ones. To be a wise person, you must be a <i>whys</i> person!</span>
+    </div>
+  </div>
+</div>
+
+<script>
+var ITEMS=[
+  {ans:'Just add some milk.',
+   ideas:['My tea is too strong — what should I do?','How can I make this kheer creamier?','The curry is too spicy! Any quick fix?']},
+  {ans:'Because the cat’s teeth were crooked.',
+   ideas:['Why did the cat’s smile look so funny in the photo?','Why couldn’t the cat whistle a tune?','Why did the mouse escape the cat’s bite?']},
+  {ans:'Don’t panic, I have my towel.',
+   ideas:['The water pipe just burst — what now?!','We spilled a whole bucket in the corridor!','It’s pouring and the windows are open!']},
+  {ans:'42',
+   hint:'Ask something interesting and not obvious — not “What is 32 + 10?”. Maybe even “What is the answer to life, the universe, and everything?”',
+   ideas:['What is the answer to life, the universe, and everything?','How many steps is it from our class to the library?','What jersey number does your favourite player wear?']}
+];
+var saved=[null,null,null,null];
+var current=-1;
+
+var grid=document.getElementById('grid'),
+    veil=document.getElementById('veil'),
+    cans=document.getElementById('cans'),
+    chint=document.getElementById('chint'),
+    chips=document.getElementById('chips'),
+    qinput=document.getElementById('qinput'),
+    savebtn=document.getElementById('savebtn'),
+    pcount=document.getElementById('pcount'),
+    pdots=document.getElementById('pdots'),
+    fin=document.getElementById('fin'),
+    intro=document.getElementById('intro');
+
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+function buildGrid(){
+  grid.innerHTML='';
+  ITEMS.forEach(function(it,i){
+    var done=!!saved[i];
+    var card=document.createElement('button');
+    card.className='card'+(done?' done':'');
+    card.innerHTML=
+      '<div class="qrow"><div class="num">'+(done?'&#10003;':(i+1))+'</div>'+
+      '<div class="qstate">'+(done?'Question asked':'Awaiting your question')+'</div>'+
+      '<div class="tap">'+(done?'Tap to change':'Tap to ask')+'</div></div>'+
+      (done
+        ? '<div class="yourq">'+esc(saved[i])+'</div>'
+        : '<div class="yourq empty">Question: <b>__________________________</b>?</div>')+
+      '<div class="spacer"></div>'+
+      '<div class="answer"><span class="tag">Answer</span>'+esc(it.ans)+'</div>'+
+      (it.hint?'<div class="hint">'+esc(it.hint)+'</div>':'');
+    card.addEventListener('click',function(){openComposer(i);});
+    grid.appendChild(card);
+  });
+  var n=saved.filter(Boolean).length;
+  pcount.textContent=n;
+  pdots.innerHTML='';
+  for(var d=0;d<4;d++){var dot=document.createElement('span');dot.className='dot'+(d<n?' on':'');pdots.appendChild(dot);}
+  if(n===4){fin.classList.add('show');}else{fin.classList.remove('show');}
+}
+
+function openComposer(i){
+  current=i;
+  var it=ITEMS[i];
+  cans.textContent='“'+it.ans+'”';
+  qinput.value=saved[i]||'';
+  savebtn.disabled=!qinput.value.trim();
+  chips.innerHTML='';
+  it.ideas.forEach(function(idea){
+    var c=document.createElement('button');
+    c.className='chip';c.textContent=idea;
+    c.addEventListener('click',function(){
+      qinput.value=idea;
+      savebtn.disabled=false;
+      var all=chips.querySelectorAll('.chip');
+      for(var k=0;k<all.length;k++)all[k].classList.remove('picked');
+      c.classList.add('picked');
+    });
+    chips.appendChild(c);
+  });
+  veil.classList.add('show');
+}
+
+qinput.addEventListener('input',function(){savebtn.disabled=!qinput.value.trim();});
+qinput.addEventListener('keydown',function(e){if(e.key==='Enter'&&qinput.value.trim())save();});
+function save(){
+  if(current<0)return;
+  saved[current]=qinput.value.trim();
+  veil.classList.remove('show');
+  qinput.blur();
+  buildGrid();
+}
+savebtn.addEventListener('click',save);
+document.getElementById('cancelbtn').addEventListener('click',function(){veil.classList.remove('show');qinput.blur();});
+veil.addEventListener('click',function(e){if(e.target===veil){veil.classList.remove('show');qinput.blur();}});
+
+document.getElementById('resetbtn').addEventListener('click',function(){
+  saved=[null,null,null,null];buildGrid();
+});
+document.getElementById('howbtn').addEventListener('click',function(){
+  intro.style.display='';intro.classList.remove('hide');
+});
+document.getElementById('startbtn').addEventListener('click',function(){
+  intro.classList.add('hide');
+  setTimeout(function(){if(intro.classList.contains('hide'))intro.style.display='none';},450);
+});
+
+buildGrid();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Changes Around Us — Physical and Chemical",
+  "topic": "Are All Changes Desirable?",
+  "topicId": "ch5_desirable",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "5.6 Are All Changes Desirable?",
+      "body": "Many useful changes happen in our daily life. For example, the changing of milk into curd, ripening of fruits, cutting of fruits, and cooking of food. All these are desirable changes. Can you think of some other desirable changes happening around you?"
+    },
+    {
+      "template": "introduce",
+      "heading": "Undesirable Changes and Their Impact",
+      "body": "On the other hand, some changes may be undesirable, such as the rusting of iron or the decay of food during its storage. A change that is undesirable in some situations may be desirable in other situations. For example, decomposition of food can be very useful in converting food waste into compost.\n\nSome changes occurring over the years due to human activity can have a long-term environmental impact. For example, the increased consumption of fuels in cars, trains, aeroplanes, etc., is increasing the amount of carbon dioxide in the atmosphere. Drying of paint on walls, doors, furniture, etc., releases many substances through evaporation, causing atmospheric pollution."
+    }
+  ]
+}

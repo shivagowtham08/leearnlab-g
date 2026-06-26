@@ -1,0 +1,139 @@
+<!-- LearnLab — Activity 1.1 : Question the Answer table (banded, litmus_table style) -->
+<!-- Offline-hardened: uses bundled experiments/fonts.css. Rendered full-bleed in a
+     teach slide via FigureWebView (template "web", figure: "happy_table"). -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../experiments/fonts.css">
+<style>
+:root{
+  --bg-0:#0c0805; --ink:#f4ede1; --dim:#a2937c; --faint:#6a5c44;
+  --amber:#E6A23C; --amber-soft:#D99A4A;
+  --line:rgba(230,162,60,.11);
+  --green:#9DBB7A;
+}
+html{font-size:clamp(8px, min(1.05vw, 1.86vh), 17px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;height:100vh;overflow:hidden;font-family:'Hanken Grotesk',sans-serif;color:var(--ink);user-select:none;
+  -webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1000px 560px at 50% -10%,rgba(230,162,60,.05),transparent 60%),#070503}
+
+.screen{position:relative;width:min(97vw,calc(95vh*16/9));aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(168deg,#181009,var(--bg-0));
+  border:1px solid var(--line);border-radius:1.5rem;
+  box-shadow:0 2rem 5rem rgba(0,0,0,.6);
+  display:flex;flex-direction:column;padding:1.7rem 2.1rem 1.5rem}
+
+/* ── title ── */
+.toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.3rem}
+.tt h1{font-family:'Hanken Grotesk';font-weight:800;font-size:1.3rem;margin:0 0 .4rem;letter-spacing:-.2px;line-height:1.15;max-width:42ch}
+.tt h1 b{color:var(--amber)}
+.tt .cap{font-size:.76rem;color:var(--dim);letter-spacing:.2px}
+.replay{display:flex;align-items:center;gap:.5rem;min-height:2.7rem;padding:0 1.3rem;border-radius:.85rem;cursor:pointer;
+  background:transparent;border:1px solid var(--line);color:var(--dim);font-family:'Hanken Grotesk';font-weight:600;font-size:.82rem;
+  transition:border-color .2s,color .2s,transform .14s;flex-shrink:0}
+.replay:active{transform:scale(.96)}
+.replay svg{width:1rem;height:1rem}
+
+/* ── table card ── */
+.tbl-card{flex:1;display:flex;flex-direction:column;min-height:0}
+.cols{display:grid;grid-template-columns:3.6rem 1.35fr 1fr;gap:1rem;align-items:center}
+
+.thead{flex-shrink:0;padding:0 1.1rem .75rem;margin-bottom:.6rem;border-bottom:1px solid var(--line)}
+.thead .h{font-size:.68rem;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--amber)}
+.thead .h.c{text-align:center}
+
+.tbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;
+  padding:.25rem .4rem .4rem;scrollbar-width:thin;scrollbar-color:rgba(230,162,60,.25) transparent}
+.tbody::-webkit-scrollbar{width:.4rem}.tbody::-webkit-scrollbar-thumb{background:rgba(230,162,60,.25);border-radius:2rem}
+
+/* ── band row ── */
+.band{border-radius:.9rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.045);
+  padding:.78rem .85rem;cursor:pointer;
+  transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .25s,border-color .25s,background .25s}
+.band:active{transform:scale(.992)}
+.band.sel{background:rgba(230,162,60,.07);border-color:rgba(230,162,60,.32);
+  box-shadow:0 .5rem 1.5rem rgba(0,0,0,.35)}
+.band.ex{background:rgba(157,187,122,.05);border-color:rgba(157,187,122,.22)}
+.band.ex.sel{background:rgba(157,187,122,.1);border-color:rgba(157,187,122,.4)}
+
+.sno{font-family:'Space Mono';font-weight:700;font-size:.78rem;color:var(--faint);text-align:center}
+.band.sel .sno{color:var(--amber)}
+.band.ex .sno{color:var(--green);font-size:.62rem;letter-spacing:.6px}
+
+.qcell{font-size:.92rem;font-weight:600;letter-spacing:-.1px;line-height:1.35}
+.qcell.blank{color:var(--faint);font-weight:500}
+.qcell.blank b{color:var(--amber-soft);font-weight:700}
+.qcell .qmark{color:var(--amber)}
+.ex .qcell{color:var(--green)}
+
+.ans{font-family:'Fraunces',serif;font-size:.98rem;line-height:1.3;color:var(--ink)}
+.ans .tag{font-family:'Hanken Grotesk';font-weight:700;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:.15rem}
+.ex .ans .tag{color:var(--green)}
+.note{font-size:.72rem;color:var(--faint);margin-top:.3rem;line-height:1.35}
+
+/* footer */
+.hint{display:flex;align-items:center;gap:.6rem;margin-top:.9rem;font-size:.74rem;color:var(--faint)}
+</style>
+
+<div class="screen">
+  <div class="toprow">
+    <div class="tt">
+      <h1>Activity 1.1: <b>Question the Answer</b> — write a question that could lead to each answer</h1>
+      <div class="cap">Class 7 Science · Chapter 1 · The Ever-Evolving World of Science</div>
+    </div>
+    <button class="replay" id="replay">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg>
+      Replay
+    </button>
+  </div>
+
+  <div class="tbl-card">
+    <div class="thead">
+      <div class="cols">
+        <div class="h c">S.No.</div>
+        <div class="h">Your curious, creative question</div>
+        <div class="h">Answer (given)</div>
+      </div>
+    </div>
+    <div class="tbody" id="tbody"></div>
+  </div>
+
+  <div class="hint">
+    <span>There are never any wrong questions — let your imagination run wild! Tap a row to highlight it.</span>
+  </div>
+</div>
+
+<script>
+const rows=[
+  {ex:true, sno:'EX', q:'&ldquo;How do we ensure getting equal shares of cake?&rdquo;', ans:'Just make it half!'},
+  {q:null, ans:'Just add some milk.'},
+  {q:null, ans:'Because the cat&rsquo;s teeth were crooked.'},
+  {q:null, ans:'Don&rsquo;t panic, I have my towel.'},
+  {q:null, ans:'42',
+   note:'Please ask a more interesting, and not obvious questions like &ldquo;What is 32+10?&rdquo;, or even &ldquo;What is the answer to life, the universe, and everything?&rdquo;'}
+];
+let selected=-1;
+const tbody=document.getElementById('tbody');
+
+function build(){
+  tbody.innerHTML='';
+  let n=0;
+  rows.forEach((r,i)=>{
+    const band=document.createElement('div');
+    band.className='band'+(r.ex?' ex':'')+(i===selected?' sel':'');
+    const sno=r.ex?r.sno:String(++n).padStart(2,'0');
+    const qcell=r.q
+      ? `<div class="qcell">${r.q}</div>`
+      : `<div class="qcell blank">Question: <b>____________________________________</b><span class="qmark">?</span></div>`;
+    band.innerHTML=`<div class="cols">
+      <div class="sno">${sno}</div>
+      ${qcell}
+      <div class="ans"><span class="tag">${r.ex?'Example answer':'Answer'}</span>${r.ans}${r.note?`<div class="note">${r.note}</div>`:''}</div>
+    </div>`;
+    band.addEventListener('click',()=>{selected=i;build();});
+    tbody.appendChild(band);
+  });
+}
+document.getElementById('replay').addEventListener('click',()=>{selected=-1;build();});
+build();
+</script>

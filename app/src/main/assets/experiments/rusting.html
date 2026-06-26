@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Will the Iron Nail Rust? · Interactive</title>
+<link rel="stylesheet" href="fonts.css"><!-- bundled offline fonts (no internet needed) -->
+<style>
+  :root{
+    --bg0:#0c100f; --bg1:#101a19; --card:#14211f;
+    --line:rgba(58,210,200,.18); --line-soft:rgba(58,210,200,.10);
+    --txt:#f4ece2; --txt-2:#c4b6a6; --txt-3:#7a8a86;
+    --cyan:#3ad2c8; --cyan-deep:#1fa9a0; --rust:#9a4a1e; --shiny:#b9c2d0;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    font-family:'Hanken Grotesk',sans-serif;color:var(--txt);height:100vh;overflow:hidden;
+    background:
+      radial-gradient(1000px 520px at 50% -12%, rgba(58,210,200,.16) 0%, transparent 60%),
+      radial-gradient(760px 560px at 100% 115%, rgba(31,169,160,.12) 0%, transparent 58%),
+      linear-gradient(180deg,var(--bg1),var(--bg0));
+  }
+  .wrap{height:100%;display:flex;flex-direction:column;gap:12px;padding:18px clamp(16px,3vw,40px)}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.25rem,2.6vw,1.8rem);margin:3px 0 0;line-height:1.05;color:var(--txt)}
+  .lead{color:var(--txt-2);font-size:.9rem;margin:4px 0 0;max-width:820px;line-height:1.4}
+  .jars{flex:1;display:flex;gap:20px;min-height:0}
+  .jar{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--card);
+    border:1px solid var(--line-soft);border-radius:18px;padding:16px}
+  .jar h3{margin:0;font-size:1.05rem;font-weight:700;color:var(--txt)}
+  .glass{flex:1;width:96px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
+    border-radius:10px 10px 22px 22px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;min-height:0}
+  .water{position:absolute;left:0;right:0;bottom:0;height:55%;background:rgba(91,140,255,.22)}
+  .nail{position:relative;width:12px;height:70%;margin-bottom:14px;border-radius:3px;background:var(--shiny);transition:background-color .6s ease}
+  .cond{font-size:.78rem;color:var(--txt-3);line-height:1.35;text-align:center;min-height:34px}
+  .status{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--txt-2)}
+  .status.rusted{color:var(--rust)}
+  .controls{display:flex;align-items:center;gap:16px}
+  .btn{border:none;border-radius:12px;padding:11px 22px;font-size:.95rem;font-weight:700;cursor:pointer;
+    background:linear-gradient(90deg,var(--cyan),var(--cyan-deep));color:#06201e;user-select:none}
+  .result{flex:1;border-radius:14px;padding:12px 18px;border:1px solid var(--rust);background:rgba(154,74,30,.14);display:none}
+  .result.show{display:block}
+  .result .t{font-size:1rem;font-weight:700;color:#d4824f}
+  .result .d{font-size:.9rem;color:var(--txt-2);line-height:1.4;margin-top:3px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Virtual Experiment</div>
+      <h1>Will the Iron Nail Rust?</h1>
+      <p class="lead">Three iron nails are kept in different conditions. Tap below to wait 8–10 days and see which one rusts.</p>
+    </header>
+    <div class="jars" id="jars"></div>
+    <div class="controls">
+      <button class="btn" id="waitBtn">⏩  Wait 8–10 days</button>
+      <div class="result" id="result">
+        <div class="t">Only Bottle C rusted!</div>
+        <div class="d">The nails in dry air alone (A) and water alone (B) stay shiny. Only the nail exposed to BOTH air and water (C) develops a brown deposit — rust. So moist air is responsible for rusting.</div>
+      </div>
+    </div>
+  </div>
+<script>
+  var JARS=[
+    {label:"Bottle A",cond:"Dry air only (silica gel, capped)",water:false,air:true},
+    {label:"Bottle B",cond:"Water only (oil layer keeps air out, capped)",water:true,air:false},
+    {label:"Bottle C",cond:"Both air and water (open, nail half-dipped)",water:true,air:true}
+  ];
+  JARS.forEach(function(j){ j.rusts = j.water && j.air; });
+  var SHINY="#b9c2d0", RUST="#9a4a1e";
+  var waited=false;
+  var jarsEl=document.getElementById('jars');
+  JARS.forEach(function(j,i){
+    var col=document.createElement('div'); col.className='jar';
+    col.innerHTML='<h3>'+j.label+'</h3>'+
+      '<div class="glass">'+(j.water?'<div class="water"></div>':'')+'<div class="nail" id="nail'+i+'"></div></div>'+
+      '<div class="cond">'+j.cond+'</div>'+
+      '<div class="status" id="status'+i+'">shiny nail</div>';
+    jarsEl.appendChild(col);
+  });
+  var btn=document.getElementById('waitBtn'), result=document.getElementById('result');
+  function render(){
+    JARS.forEach(function(j,i){
+      var rusted = waited && j.rusts;
+      document.getElementById('nail'+i).style.background = rusted ? RUST : SHINY;
+      var st=document.getElementById('status'+i);
+      st.textContent = !waited ? "shiny nail" : (j.rusts ? "RUSTED 🟤" : "still shiny");
+      st.className = "status" + (rusted ? " rusted" : "");
+    });
+    btn.textContent = waited ? "↺  Reset (fresh nails)" : "⏩  Wait 8–10 days";
+    result.className = "result" + (waited ? " show" : "");
+  }
+  btn.onclick=function(){ waited=!waited; render(); };
+  render();
+</script>
+</body>
+</html>

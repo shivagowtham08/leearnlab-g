@@ -1,0 +1,50 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "HTML Preview: experiments",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const MT={'.html':'text/html;charset=utf-8','.css':'text/css;charset=utf-8','.woff2':'font/woff2','.js':'text/javascript'};require('http').createServer((q,r)=>{const fs=require('fs'),path=require('path');let p=q.url==='/'?'happy_exploring.html':q.url.split('?')[0];let f=path.join('/Users/shivagowtham/Desktop/leearnlab G/app/src/main/assets/experiments',p);fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'Content-Type':e?'text/plain':(MT[path.extname(f)]||'application/octet-stream')});r.end(e?'Not found':d)})}).listen(3132,()=>console.log('Serving at http://localhost:3132'))"
+      ],
+      "port": 3132
+    },
+    {
+      "name": "HTML Preview: lesson-bar",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "require('http').createServer((q,r)=>{const fs=require('fs'),path=require('path');let f=path.join('/Users/shivagowtham/Desktop/leearnlab G/.claude',q.url==='/'?'lesson-bar.html':q.url);fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'Content-Type':'text/html;charset=utf-8'});r.end(e?'Not found':d)})}).listen(3131,()=>console.log('Serving at http://localhost:3131'))"
+      ],
+      "port": 3131
+    },
+    {
+      "name": "Android: Assemble Debug APK",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const {spawn}=require('child_process');const GRADLE='/Users/shivagowtham/.gradle/wrapper/dists/gradle-8.6-bin/afr5mpiioh2wthjmwnkmdsd5w/gradle-8.6/bin/gradle';const CWD='/Users/shivagowtham/Desktop/leearnlab G';process.chdir(CWD);const env={...process.env,JAVA_HOME:'/Applications/Android Studio.app/Contents/jbr/Contents/Home',ANDROID_HOME:'/Users/shivagowtham/Library/Android/sdk'};const p=spawn(GRADLE,[':app:assembleDebug','--project-dir',CWD],{cwd:CWD,env,stdio:'inherit'});p.on('exit',c=>{console.log('Build finished with code',c);process.exit(c)})"
+      ],
+      "port": 8686
+    },
+    {
+      "name": "Android: Install & Run on Emulator",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const {spawn}=require('child_process');const GRADLE='/Users/shivagowtham/.gradle/wrapper/dists/gradle-8.6-bin/afr5mpiioh2wthjmwnkmdsd5w/gradle-8.6/bin/gradle';const CWD='/Users/shivagowtham/Desktop/leearnlab G';process.chdir(CWD);const env={...process.env,JAVA_HOME:'/Applications/Android Studio.app/Contents/jbr/Contents/Home',ANDROID_HOME:'/Users/shivagowtham/Library/Android/sdk'};const p=spawn(GRADLE,[':app:installDebug','--project-dir',CWD],{cwd:CWD,env,stdio:'inherit'});p.on('exit',c=>{console.log('Install finished with code',c);process.exit(c)})"
+      ],
+      "port": 5554
+    },
+    {
+      "name": "Android: ADB Logcat",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const {spawn}=require('child_process');const ADB='/Users/shivagowtham/Library/Android/sdk/platform-tools/adb';const p=spawn(ADB,['logcat','-s','com.learnlab.g:*','AndroidRuntime:E'],{stdio:'inherit'});p.on('exit',c=>process.exit(c))"
+      ],
+      "port": 5037
+    }
+  ]
+}

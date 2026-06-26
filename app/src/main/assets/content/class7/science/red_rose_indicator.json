@@ -1,0 +1,48 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Exploring Substances: Acidic, Basic, and Neutral",
+  "topic": "Red Rose as an Indicator",
+  "topicId": "red_rose_indicator",
+  "experiment": "redrose",
+  "activityAfterSlide": 2,
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "Red Rose as an Indicator",
+      "body": "You might have observed many coloured flowers in your surroundings. Try making your indicators using these flowers."
+    },
+    {
+      "template": "introduce",
+      "heading": "Activity 2.3: Let us prepare",
+      "body": "Collect some fallen petals of red roses available in your surroundings (Fig. 2.5). It is advised not to pluck flowers. You may pick petals or flowers fallen on the ground.\n\nTake a fistful of the collected petals of red roses and wash them with water.\n\nCrush the petals using a mortar and pestle.\n\nPlace them in a glass tumbler.\n\nPour some hot water into the glass tumbler to ensure that the crushed flower petals are completely immersed.\n\nCaution — Perform this step under the supervision of an adult.\n\nCover the glass tumbler with a lid. Wait for 5–10 minutes till the water becomes coloured (Fig. 2.6), and filter it.\n\nThe filtrate (liquid after filtration) is the required flower extract (Fig. 2.7) to be used as an acid-base indicator.",
+      "imageCaption": "Fig. 2.6: Red rose petals immersed in hot water"
+    },
+    {
+      "template": "introduce",
+      "heading": "Activity 2.4: Let us find out",
+      "body": "Place 10–20 drops of the prepared red rose extract in each of two small transparent bottles or test tubes. Mark them A and B.\n\nAdd 20–30 drops of lemon juice in test tube A and 20–30 drops of soap solution in test tube B with the help of droppers.\n\nObserve and record any colour changes (Fig. 2.8) to the extract in Table 2.3.\n\nRepeat the same with the other samples used in Activity 2.1 and record your observations in Table 2.3.",
+      "imageCaption": "Fig. 2.8: The changes in colour of the red rose extract on adding lemon juice (A) and soap solution (B)"
+    },
+    {
+      "template": "fill_table",
+      "heading": "Table 2.3: Testing the nature of samples with the red rose extract",
+      "rows": []
+    },
+    {
+      "template": "introduce",
+      "heading": "What We Conclude",
+      "body": "Discuss your observations with your classmates.\n\nAre the samples that change the colour of the flower extract to a shade of red the same as those that changed the colour of blue litmus paper to red? (Group A, Table 2.2)\n\nAre the samples that change the colour of the flower extract to a shade of green the same as those that changed the colour of red litmus paper to blue? (Group B, Table 2.2)\n\nAre the samples that do not change the colour of the flower extract the same as those that did not change the colour of red and blue litmus papers? (Group C, Table 2.2)\n\nFrom the above activity, we can conclude that the red rose extract can also be used to test the nature of the substances; hence, it is another example of an acid-base indicator. We can conclude that the red rose extract seems to give red colour in an acidic solution and green colour in a basic solution.\n\nCan you now fill in the nature of the substances in Table 2.3?"
+    },
+    {
+      "template": "introduce",
+      "heading": "Try Other Natural Indicators",
+      "body": "We are sure that you will be excited about the above results. You may repeat the process of preparing the extract and testing substances with some vegetables, fruits, or flowers, such as beetroot, purple cabbage, turmeric, Indian blackberry (jamun), and red hibiscus (gudhal) flower. They can also act as acid-base indicators."
+    },
+    {
+      "template": "introduce",
+      "heading": "Fascinating Facts: Hydrangea",
+      "body": "Hydrangea is a plant that grows in cooler climates in the Himalayan region and the North-eastern states. It gives flowers of different colours, depending on the nature of the soil. Acidic soil produces blue-coloured flowers, whereas in basic soil, the flowers are pink or red. Can gardeners alter the colour of hydrangea flowers by adjusting the acidic or basic nature of the soil?"
+    }
+  ]
+}

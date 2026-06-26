@@ -1,0 +1,221 @@
+<!-- LearnLab — Table 3.1 : Trying to make the lamp glow (banded, litmus_table style) -->
+<!-- Offline-hardened: uses bundled experiments/fonts.css. Rendered full-bleed in a
+     teach slide via FigureWebView (template "web", figure: "ch3_lampglow_table").
+     4 columns per NCERT: S.No / Arrangement of Cell and Lamp / Prediction / Observation.
+     Lamp glows only at S.No 1 and 6 (both lamp terminals on DIFFERENT cell terminals). -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../experiments/fonts.css">
+<style>
+:root{
+  --bg-0:#0c0805; --ink:#f4ede1; --dim:#a2937c; --faint:#6a5c44;
+  --amber:#E6A23C;
+  --line:rgba(230,162,60,.11);
+  --glow:#F2C14E; --no:#8FA0B8; --wire:#9a8a70;
+}
+html{font-size:clamp(8px, min(1.05vw, 1.86vh), 17px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;height:100vh;overflow:hidden;font-family:'Hanken Grotesk',sans-serif;color:var(--ink);user-select:none;
+  -webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1000px 560px at 50% -10%,rgba(230,162,60,.05),transparent 60%),#070503}
+
+.screen{position:relative;width:min(97vw,calc(95vh*16/9));aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(168deg,#181009,var(--bg-0));
+  border:1px solid var(--line);border-radius:1.5rem;
+  box-shadow:0 2rem 5rem rgba(0,0,0,.6);
+  display:flex;flex-direction:column;padding:1.5rem 2rem 1.3rem}
+
+.toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.tt h1{font-family:'Hanken Grotesk';font-weight:800;font-size:1.25rem;margin:0 0 .35rem;letter-spacing:-.2px;line-height:1.15;max-width:38ch}
+.tt h1 b{color:var(--amber)}
+.tt .cap{font-size:.74rem;color:var(--dim);letter-spacing:.2px}
+.reveal{display:flex;align-items:center;gap:.5rem;min-height:2.6rem;padding:0 1.2rem;border-radius:.85rem;cursor:pointer;
+  background:transparent;border:1px solid var(--line);color:var(--dim);font-family:'Hanken Grotesk';font-weight:600;font-size:.82rem;
+  transition:border-color .2s,color .2s,transform .14s,background .2s;flex-shrink:0}
+.reveal:active{transform:scale(.96)}
+.reveal.on{border-color:rgba(242,193,78,.5);color:var(--glow);background:rgba(242,193,78,.08)}
+.reveal svg{width:1rem;height:1rem}
+
+.tbl-card{flex:1;display:flex;flex-direction:column;min-height:0}
+.cols{display:grid;grid-template-columns:3rem 1.5fr 9.5rem 10rem;gap:1rem;align-items:center}
+
+.thead{flex-shrink:0;padding:0 1rem .6rem;margin-bottom:.5rem;border-bottom:1px solid var(--line)}
+.thead .h{font-size:.66rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--amber)}
+.thead .h.c{text-align:center}
+
+.tbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.45rem;
+  padding:.25rem .4rem .4rem;scrollbar-width:thin;scrollbar-color:rgba(230,162,60,.25) transparent}
+.tbody::-webkit-scrollbar{width:.4rem}.tbody::-webkit-scrollbar-thumb{background:rgba(230,162,60,.25);border-radius:2rem}
+
+.band{border-radius:.9rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.045);
+  padding:.5rem .85rem;cursor:pointer;
+  transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .25s,border-color .25s,background .25s}
+.band:active{transform:scale(.992)}
+.band.sel{background:rgba(230,162,60,.07);border-color:rgba(230,162,60,.32);box-shadow:0 .5rem 1.5rem rgba(0,0,0,.35)}
+
+.sno{font-family:'Space Mono';font-weight:700;font-size:.78rem;color:var(--faint);text-align:center}
+.band.sel .sno{color:var(--amber)}
+
+.arr{display:flex;align-items:center;gap:.85rem}
+.arr svg{flex:none;width:6.3rem;height:3.1rem}
+.arr .desc{font-size:.82rem;color:var(--dim);line-height:1.3}
+.rescell{display:flex;justify-content:center}
+
+.chip{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .85rem;border-radius:2rem;
+  font-size:.76rem;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.chip .cd{width:.5rem;height:.5rem;border-radius:50%}
+.chip.glow{background:rgba(242,193,78,.14);color:var(--glow)} .chip.glow .cd{background:var(--glow);box-shadow:0 0 .5rem var(--glow)}
+.chip.no{background:rgba(143,160,184,.12);color:var(--no)} .chip.no .cd{background:var(--no)}
+
+/* prediction = interactive guess (tap to cycle) */
+.guess{cursor:pointer;border:1.5px dashed rgba(230,162,60,.3);background:transparent;color:var(--faint);
+  border-radius:2rem;padding:.3rem .85rem;font-family:inherit;font-size:.76rem;font-weight:700;letter-spacing:.3px;
+  transition:.15s;min-width:6.6rem}
+.guess:active{transform:scale(.95)}
+.guess.g-yes{border-style:solid;border-color:rgba(242,193,78,.5);color:var(--glow);background:rgba(242,193,78,.1)}
+.guess.g-no{border-style:solid;border-color:rgba(143,160,184,.45);color:var(--no);background:rgba(143,160,184,.1)}
+.guess .mk{margin-left:.35rem;font-size:.82rem}
+.ph{display:inline-flex;align-items:center;justify-content:center;min-width:6rem;padding:.3rem .85rem;border-radius:2rem;
+  border:1.5px dashed rgba(230,162,60,.28);color:var(--faint);font-size:.76rem;font-weight:700;letter-spacing:.4px}
+
+.hint{display:flex;align-items:center;gap:.6rem;margin-top:.7rem;font-size:.73rem;color:var(--faint)}
+</style>
+
+<div class="screen">
+  <div class="toprow">
+    <div class="tt">
+      <h1>Table 3.1: Trying to make the <b>lamp glow</b></h1>
+      <div class="cap">Class 7 Science · Chapter 3 · Activity 3.6 — predict, then observe each arrangement</div>
+    </div>
+    <button class="reveal" id="reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span id="revlbl">Reveal observation</span>
+    </button>
+  </div>
+
+  <div class="tbl-card">
+    <div class="thead">
+      <div class="cols">
+        <div class="h c">S.No.</div>
+        <div class="h">Arrangement of Cell and Lamp</div>
+        <div class="h c">Prediction (tap your guess)</div>
+        <div class="h c">Observation</div>
+      </div>
+    </div>
+    <div class="tbody" id="tbody"></div>
+  </div>
+
+  <div class="hint">
+    <span>Tap the <b style="color:var(--amber)">Prediction</b> cell to set the class's guess, then <b style="color:var(--glow)">Reveal observation</b> to check. The lamp glows only when its two terminals touch <b>different</b> terminals of the cell.</span>
+  </div>
+</div>
+
+<script>
+/* Each arrangement: how the lamp's two terminals (tip ● and case ◯) connect to the
+   cell's + and − terminals. Glows only when the two lamp terminals go to DIFFERENT
+   cell terminals (S.No 1 and 6). */
+const rows=[
+  {desc:'Lamp’s tip and case each joined to a different terminal of the cell.', glow:true},
+  {desc:'Both wires from the cell joined to the lamp’s metal tip only.',        glow:false},
+  {desc:'Both wires from the cell joined to the lamp’s metal case only.',       glow:false},
+  {desc:'Only one wire connects the cell to the lamp; the other end is left free.',  glow:false},
+  {desc:'Both cell terminals joined together; lamp touches only one point.',         glow:false},
+  {desc:'Lamp’s tip and case joined to the cell’s terminals the other way round.', glow:true},
+];
+
+/* mini schematic — cell (left) + bulb (right); leads show the connection */
+function diagram(type, lit){
+  const bulb = lit ? '#F2C14E' : '#2a2519';
+  const bstroke = lit ? '#F2C14E' : '#6a5c44';
+  const fil = lit ? '#8a5a00' : '#6a5c44';
+  const w = '#9a8a70';
+  // cell at x~14, bulb centre at (108,26)
+  const cell =
+    '<line x1="14" y1="14" x2="14" y2="38" stroke="'+w+'" stroke-width="3"/>'+    // long plate (+)
+    '<line x1="24" y1="20" x2="24" y2="32" stroke="'+w+'" stroke-width="6"/>'+    // short plate (-)
+    '<text x="9" y="11" fill="'+w+'" font-size="9" font-family="monospace">+</text>'+
+    '<text x="27" y="11" fill="'+w+'" font-size="9" font-family="monospace">-</text>';
+  const bulbG =
+    (lit?'<circle cx="108" cy="24" r="20" fill="#F2C14E" opacity=".18"/>':'')+
+    '<circle cx="108" cy="24" r="11" fill="'+bulb+'" stroke="'+bstroke+'" stroke-width="2"/>'+
+    '<line x1="102" y1="29" x2="114" y2="19" stroke="'+fil+'" stroke-width="1.6"/>'+
+    '<line x1="102" y1="19" x2="114" y2="29" stroke="'+fil+'" stroke-width="1.6"/>'+
+    // base: tip (bottom) and case (left ring)
+    '<rect x="101" y="35" width="14" height="7" rx="1.5" fill="none" stroke="'+w+'" stroke-width="1.6"/>'+
+    '<circle cx="108" cy="45" r="2.2" fill="'+w+'"/>';  // tip node
+  // wires per arrangement
+  let wires='';
+  if(type===0){ // tip & case, different terminals -> glow
+    wires='<path d="M14 8 H108 V13" fill="none" stroke="'+w+'" stroke-width="2.4"/>'+
+          '<path d="M24 38 V52 H108 V47" fill="none" stroke="'+w+'" stroke-width="2.4"/>';
+  } else if(type===1){ // both to tip
+    wires='<path d="M14 8 H88 V45 H106" fill="none" stroke="'+w+'" stroke-width="2.4"/>'+
+          '<path d="M24 38 V52 H106 V47" fill="none" stroke="'+w+'" stroke-width="2.4"/>';
+  } else if(type===2){ // both to case
+    wires='<path d="M14 8 H101 V18" fill="none" stroke="'+w+'" stroke-width="2.4"/>'+
+          '<path d="M24 38 H92 V18 H101" fill="none" stroke="'+w+'" stroke-width="2.4"/>';
+  } else if(type===3){ // one wire only, other free
+    wires='<path d="M14 8 H108 V13" fill="none" stroke="'+w+'" stroke-width="2.4"/>'+
+          '<path d="M24 38 V50 H70" fill="none" stroke="'+w+'" stroke-width="2.4" stroke-dasharray="3 3"/>'+
+          '<circle cx="70" cy="50" r="2.4" fill="none" stroke="'+w+'" stroke-width="1.6"/>';
+  } else if(type===4){ // cell shorted, lamp one point
+    wires='<path d="M14 8 H24 V14" fill="none" stroke="'+w+'" stroke-width="2.4"/>'+
+          '<path d="M24 38 V52 H108 V47" fill="none" stroke="'+w+'" stroke-width="2.4"/>';
+  } else { // type 5: reversed, still different -> glow
+    wires='<path d="M14 8 H92 V35" fill="none" stroke="'+w+'" stroke-width="2.4"/>'+
+          '<path d="M24 38 V52 H108 V45" fill="none" stroke="'+w+'" stroke-width="2.4"/>';
+  }
+  return '<svg viewBox="0 0 130 58">'+wires+cell+bulbG+'</svg>';
+}
+
+let selected=-1, revealed=false;
+const preds=[null,null,null,null,null,null]; // null | true(glow) | false(no)
+const tbody=document.getElementById('tbody');
+
+function obsChip(g){return g
+  ? '<span class="chip glow"><span class="cd"></span>Glows</span>'
+  : '<span class="chip no"><span class="cd"></span>Does not glow</span>';}
+
+function guessCell(i){
+  const p=preds[i];
+  let cls='guess', txt='Tap to guess', mk='';
+  if(p===true){cls+=' g-yes';txt='Will glow';}
+  if(p===false){cls+=' g-no';txt='Won’t glow';}
+  if(revealed && p!==null){ mk='<span class="mk">'+(p===rows[i].glow?'✓':'✗')+'</span>'; }
+  return '<button class="'+cls+'" data-i="'+i+'">'+txt+mk+'</button>';
+}
+
+function build(){
+  tbody.innerHTML='';
+  rows.forEach((r,i)=>{
+    const band=document.createElement('div');
+    band.className='band'+(i===selected?' sel':'');
+    band.innerHTML=`<div class="cols">
+      <div class="sno">${i+1}</div>
+      <div class="arr">${diagram(i,revealed&&r.glow)}<div class="desc">${r.desc}</div></div>
+      <div class="rescell">${guessCell(i)}</div>
+      <div class="rescell">${revealed?obsChip(r.glow):'<span class="ph">— ?</span>'}</div>
+    </div>`;
+    band.addEventListener('click',(e)=>{
+      if(e.target.closest('.guess')) return;
+      selected=i;build();
+    });
+    tbody.appendChild(band);
+  });
+  tbody.querySelectorAll('.guess').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const i=+b.dataset.i;
+      preds[i] = preds[i]===null ? true : (preds[i]===true ? false : null);
+      build();
+    });
+  });
+}
+const revBtn=document.getElementById('reveal'), revLbl=document.getElementById('revlbl');
+revBtn.addEventListener('click',()=>{
+  revealed=!revealed;
+  revBtn.classList.toggle('on',revealed);
+  revLbl.textContent=revealed?'Hide observation':'Reveal observation';
+  build();
+});
+build();
+</script>

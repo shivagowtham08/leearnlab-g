@@ -1,0 +1,19 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "The World of Metals and Non-metals",
+  "topic": "Sonority",
+  "topicId": "ch4_sonority",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "4.1.3 Sonority — Activity 4.2",
+      "body": "Have you ever noticed the sound produced when a metal spoon, or a metal plate, or a metal coin is dropped on the floor? How is it different from the sound produced when a piece of coal or wood is dropped on the floor?\n\nActivity 4.2: Let us investigate — (Caution: be careful while dropping the objects.) Take a few objects, such as a metal spoon, a coin, a piece of coal, and a block of wood. Drop them one by one from a certain height. Do you notice any difference in the sound produced by these objects?"
+    },
+    {
+      "template": "introduce",
+      "heading": "The Ringing Sound of Metals",
+      "body": "You would observe that the metal spoon and the metal coin produce a ringing sound. Coal and wood, on the other hand, produce dull sounds.\n\nThis property of metals that enables them to produce a ringing sound is called sonority, and metals are said to be sonorous in nature.\n\nThe ringing sound of ghungroos is also due to the sonority of metals. The ringing sound of the school bell is also due to the sonority of metals."
+    }
+  ]
+}

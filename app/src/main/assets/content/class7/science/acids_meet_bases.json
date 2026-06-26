@@ -1,0 +1,27 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Exploring Substances: Acidic, Basic, and Neutral",
+  "topic": "What Happens When Acids Meet Bases?",
+  "topicId": "acids_meet_bases",
+  "experiment": "neutralisation",
+  "activityAfterSlide": 1,
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "What Happens When Acidic Substances Mix with Basic Substances?",
+      "body": "Let us investigate by performing the following experiment."
+    },
+    {
+      "template": "introduce",
+      "heading": "Activity 2.7: Let us experiment",
+      "body": "Take one drop of lemon juice in a test tube and add around twenty drops of water to it. Observe the colour.\n\nAdd a drop of blue litmus solution to it.\n\nDo you observe any colour change (Fig. 2.10a)?\n\nSlowly add drops of lime water to this test tube with the help of a dropper and swirl it well.\n\nWhat do you observe? Is there any change in the colour of the solution?\n\nA stage comes when the colour of the solution changes from red to blue (Fig. 2.10b).\n\nAgain, add one drop of lemon juice to the above solution.\n\nCan you predict why there is a change in colour?",
+      "imageCaption": "Fig. 2.10: The colour of the solution on adding blue litmus solution (a) and lime water (b)"
+    },
+    {
+      "template": "introduce",
+      "heading": "Neutralisation",
+      "body": "Initially, when a drop of blue litmus solution is added to the lemon juice solution, the colour of the solution turns red. When lime water is added to this test tube, the colour of the solution eventually changes from red to blue. This shows that the solution in the test tube is no longer acidic. Lime water has neutralised the effect of the acid.\n\nWhen the solution of an acid is mixed with the solution of a base in sufficient quantity, we find that the resulting solution is neither acidic nor basic. Such reactions are called neutralisation reactions. In a neutralisation reaction, salt and water are formed with the evolution (i.e., release) of heat.\n\nAcid + Base → Salt + Water + Heat\n\nThere are many examples in everyday life where you can observe the use of neutralisation processes. Let us find out!"
+    }
+  ]
+}

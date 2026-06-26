@@ -1,0 +1,45 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Electricity — Circuits and their Components",
+  "topic": "Making an Electric Lamp Glow Using a Cell/Battery",
+  "topicId": "ch3_lamp_glow",
+  "experiment": "circuit",
+  "activityAfterSlide": 2,
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "3.2.4 Setting Up the Cell",
+      "body": "Activity 3.6: Let us construct — Take an electric cell, an incandescent lamp used in a torch, a cell holder, a lamp holder, and four lengths of electric wire. Remove about 1 cm of the plastic covering from both ends of each wire to expose the metal. Attach two wires to the two ends of the cell holder as shown in Fig. 3.7a. Insert the cell in the holder such that its negative terminal is towards the spring side of the holder (Fig. 3.7b). In case a cell holder is not available, fix the two wires to the cell using electrical tape (Fig. 3.7c).",
+      "imageCaption": "Fig. 3.7: (a) An electric cell holder with two wires attached (b) an electric cell inside the cell holder (c) wires connected to an electric cell using electrical tape"
+    },
+    {
+      "template": "introduce",
+      "heading": "Setting Up the Lamp and Predicting",
+      "body": "Attach two wires to the screws of the lamp holder as shown in Fig. 3.8a. Fix the lamp in the holder by turning it around in the holder (Fig. 3.8b). In case a lamp holder is not available, use electrical tape to attach two wires to the two ends of the lamp (Fig. 3.8c).\n\nNow, we are ready to connect the cell to the lamp to make it glow. We will conduct this activity in two parts — prediction and observation. Some of the ways in which the lamp and the cell can be connected are shown in Table 3.1. Predict, for each arrangement, if the lamp will glow or not and write your prediction in Table 3.1. Now, connect the lamp and the cell, and observe if the lamp glows or not. Note down your observation in Table 3.1. Also, for the lamps which glow, colour their glass bulbs yellow.",
+      "imageCaption": "Fig. 3.8: (a) An electric lamp holder with wires attached (b) an incandescent lamp inside the lamp holder (c) wires connected to an incandescent torch lamp with electrical tape"
+    },
+    {
+      "template": "introduce",
+      "heading": "When Does the Lamp Glow?",
+      "body": "The lamp glows in the arrangements at S.No. 1 and 6 and does not glow in the remaining arrangements. Now, carefully look at the arrangements in which the lamp glows. Compare these with those in which the lamp does not glow. Can you find the reason for the difference?",
+      "imageCaption": "Table 3.1: Trying to make the lamp glow (the lamps are not shown glowing in any circuit)"
+    },
+    {
+      "template": "web",
+      "heading": "Table 3.1: Trying to make the lamp glow",
+      "figure": "ch3_lampglow_table"
+    },
+    {
+      "template": "introduce",
+      "heading": "Making an LED Glow",
+      "body": "Let us now try to make an LED glow.\n\nActivity 3.7: Let us experiment — Take two electric cells, an LED of any colour, a cell holder that can fit two cells (Fig. 3.10a), and two lengths of electric wire. Remove about 1 cm of the plastic covering from both ends of each wire to expose the metal. Connect the two wires to the cell holder as shown in Fig. 3.10a. Insert two cells in the holder, taking care that for each cell, its negative terminal is towards the spring side of the holder (Fig. 3.10b) and the battery is ready to use. How will you decide which is the positive terminal of this battery? The terminal of the holder which is connected to the positive terminal of one cell is positive and the one connected to the negative terminal of the other cell is the negative terminal.\n\nNow, connect the free end of the battery positive terminal wire to the longer wire of LED, and the free end of the second wire to the shorter wire of LED (Fig. 3.10c). Does the LED glow? Repeat the above step but interchange the wires connected to the LED (Fig. 3.10d). Does the LED glow again?",
+      "imageCaption": "Fig. 3.10: Making an LED glow"
+    },
+    {
+      "template": "introduce",
+      "heading": "An LED Glows in One Direction Only",
+      "body": "You would have observed that the LED glows in the first case (Fig. 3.10c) and does not glow in the other (Fig. 3.10d). It is because the current can pass through the LED in one direction only. The current passes through the LED only when the positive terminal (longer wire) of the LED is connected to the positive terminal of the battery, and negative terminal (shorter wire) of the LED is connected to the negative terminal of the battery. When current passes through the LED, it glows. Always take care to connect an LED correctly in a circuit to make it glow.\n\nDive Deeper: Sometimes you may come across a device in which the cells are placed side by side. Then, how are the terminals of the cells connected? If you carefully look inside the battery compartment, you will usually see a thick wire or metal strip connecting the positive terminal of one cell to the negative terminal of the next. To help with proper placement, '+' and '–' symbols are typically printed inside."
+    }
+  ]
+}

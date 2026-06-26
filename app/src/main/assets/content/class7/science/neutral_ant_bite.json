@@ -1,0 +1,20 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "Exploring Substances: Acidic, Basic, and Neutral",
+  "topic": "Neutralising an Ant Bite",
+  "topicId": "neutral_ant_bite",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "Neutralisation in Daily Life — Situation 1",
+      "body": "Keerthi was observing a butterfly in the garden with her hand resting on a tree trunk. Suddenly, a red ant bit her, leaving her skin red with stinging pain (Fig. 2.11). Her brother helped her by applying moist baking soda to the affected area, which relieved the pain. What do you think might be the reason for this?",
+      "imageCaption": "Fig. 2.11: Stinging effect of an ant bite"
+    },
+    {
+      "template": "introduce",
+      "heading": "Why Baking Soda Helps",
+      "body": "When an ant bites, it injects an acidic liquid (formic acid) into the skin. The effect of the acid can be neutralised by rubbing moist baking soda, which is a base.\n\nWhat remedies do people use to treat ant bites in your region?"
+    }
+  ]
+}

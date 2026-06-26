@@ -1,0 +1,134 @@
+[
+  {
+    "id": "ch1",
+    "number": 1,
+    "name": "The Ever-Evolving World of Science",
+    "topics": [
+      { "id": "ch1_body", "name": "Chapter Introduction", "estimatedMinutes": 18 },
+      { "id": "ch1_s1_1", "code": "1.1", "name": "Happy Exploring!", "estimatedMinutes": 12 }
+    ]
+  },
+  {
+    "id": "ch2",
+    "number": 2,
+    "name": "Exploring Substances: Acidic, Basic, and Neutral",
+    "topics": [
+      { "id": "litmus_indicator", "code": "1.1", "section": "Nature — Our Science Laboratory", "name": "Litmus as an Indicator", "estimatedMinutes": 16 },
+      { "id": "red_rose_indicator", "code": "1.2", "section": "Nature — Our Science Laboratory", "name": "Red Rose as an Indicator", "estimatedMinutes": 10 },
+      { "id": "turmeric_indicator", "code": "1.3", "section": "Nature — Our Science Laboratory", "name": "Turmeric as an Indicator", "estimatedMinutes": 12 },
+      { "id": "acids_meet_bases", "code": "2", "section": "Acidic Substances Mixing with Basic Substances", "name": "What Happens When Acids Meet Bases?", "estimatedMinutes": 12 },
+      { "id": "neutral_ant_bite", "code": "3.1", "section": "Neutralisation in Daily Life", "name": "Neutralising an Ant Bite", "estimatedMinutes": 8 },
+      { "id": "neutral_soil", "code": "3.2", "section": "Neutralisation in Daily Life", "name": "Neutralising Soil", "estimatedMinutes": 8 },
+      { "id": "neutral_factory", "code": "3.3", "section": "Neutralisation in Daily Life", "name": "Neutralising Factory Waste", "estimatedMinutes": 8 }
+    ]
+  },
+  {
+    "id": "ch3",
+    "number": 3,
+    "name": "Electricity — Circuits and their Components",
+    "topics": [
+      { "id": "ch3_torchlight", "code": "1", "name": "A Torchlight", "estimatedMinutes": 8 },
+      { "id": "ch3_electric_cell", "code": "2.1", "section": "A Simple Electrical Circuit", "name": "Electric Cell", "estimatedMinutes": 8 },
+      { "id": "ch3_battery", "code": "2.2", "section": "A Simple Electrical Circuit", "name": "Battery", "estimatedMinutes": 8 },
+      { "id": "ch3_electric_lamp", "code": "2.3", "section": "A Simple Electrical Circuit", "name": "Electric Lamp", "estimatedMinutes": 8 },
+      { "id": "ch3_lamp_glow", "code": "2.4", "section": "A Simple Electrical Circuit", "name": "Making an Electric Lamp Glow Using a Cell/Battery", "estimatedMinutes": 10 },
+      { "id": "ch3_circuit", "code": "2.5", "section": "A Simple Electrical Circuit", "name": "Electrical Circuit", "estimatedMinutes": 10 },
+      { "id": "ch3_switch", "code": "2.6", "section": "A Simple Electrical Circuit", "name": "Electric Switch", "estimatedMinutes": 8 },
+      { "id": "ch3_circuit_diagrams", "code": "3", "name": "Circuit Diagrams", "estimatedMinutes": 10 },
+      { "id": "ch3_conductors_insulators", "code": "4", "name": "Electrical Conductors and Insulators", "estimatedMinutes": 12 }
+    ]
+  },
+  {
+    "id": "ch4",
+    "number": 4,
+    "name": "The World of Metals and Non-metals",
+    "topics": [
+      { "id": "ch4_malleability", "code": "1.1", "section": "Properties of Materials", "name": "Malleability", "estimatedMinutes": 8 },
+      { "id": "ch4_ductility", "code": "1.2", "section": "Properties of Materials", "name": "Ductility", "estimatedMinutes": 8 },
+      { "id": "ch4_sonority", "code": "1.3", "section": "Properties of Materials", "name": "Sonority", "estimatedMinutes": 8 },
+      { "id": "ch4_heat_conduction", "code": "1.4", "section": "Properties of Materials", "name": "Conduction of Heat", "estimatedMinutes": 8 },
+      { "id": "ch4_electricity_conduction", "code": "1.5", "section": "Properties of Materials", "name": "Conduction of Electricity", "estimatedMinutes": 8 },
+      { "id": "ch4_iron_air_water", "code": "2", "name": "Effect of Air and Water on Metals: Iron", "estimatedMinutes": 10 },
+      { "id": "ch4_other_metals", "code": "3", "name": "Effect of Air and Water on Other Metals", "estimatedMinutes": 10 },
+      { "id": "ch4_different_substances", "code": "4", "name": "Substances that Behave Differently from Metals in Air and Water", "estimatedMinutes": 10 },
+      { "id": "ch4_nonmetals_life", "code": "5", "name": "Are Non-metals Essential in Everyday Life?", "estimatedMinutes": 10 }
+    ]
+  },
+  {
+    "id": "ch5",
+    "number": 5,
+    "name": "Changes Around Us — Physical and Chemical",
+    "topics": [
+      { "id": "ch5_appearance_same", "code": "1", "name": "A Substance May Change in Appearance but Remain the Same", "estimatedMinutes": 10 },
+      { "id": "ch5_appearance_not_same", "code": "2", "name": "A Substance May Change in Appearance and Not Remain the Same", "estimatedMinutes": 10 },
+      { "id": "ch5_rusting", "code": "3.1", "section": "Some Other Processes Involving Chemical Changes", "name": "Rusting", "estimatedMinutes": 8 },
+      { "id": "ch5_combustion", "code": "3.2", "section": "Some Other Processes Involving Chemical Changes", "name": "Combustion", "estimatedMinutes": 8 },
+      { "id": "ch5_both_changes", "code": "4", "name": "Can Physical and Chemical Changes Occur in the Same Process?", "estimatedMinutes": 8 },
+      { "id": "ch5_permanent", "code": "5", "name": "Are Changes Permanent?", "estimatedMinutes": 8 },
+      { "id": "ch5_desirable", "code": "6", "name": "Are All Changes Desirable?", "estimatedMinutes": 8 },
+      { "id": "ch5_weathering", "code": "7.1", "section": "Some Slow Natural Changes", "name": "Weathering of Rocks", "estimatedMinutes": 8 },
+      { "id": "ch5_erosion", "code": "7.2", "section": "Some Slow Natural Changes", "name": "Erosion", "estimatedMinutes": 8 }
+    ]
+  },
+  {
+    "id": "ch6",
+    "number": 6,
+    "name": "Adolescence: A Stage of Growth and Change",
+    "topics": [
+      { "id": "adolescence_intro", "name": "What is Adolescence?", "estimatedMinutes": 12 },
+      { "id": "body_changes", "name": "Changes in the Body", "estimatedMinutes": 15 },
+      { "id": "reproductive_health", "name": "Reproductive Health", "estimatedMinutes": 12 }
+    ]
+  },
+  {
+    "id": "ch7",
+    "number": 7,
+    "name": "Heat Transfer in Nature",
+    "topics": [
+      { "id": "conduction", "name": "Conduction", "estimatedMinutes": 12 },
+      { "id": "convection", "name": "Convection", "estimatedMinutes": 12 },
+      { "id": "radiation", "name": "Radiation", "estimatedMinutes": 12 }
+    ]
+  },
+  {
+    "id": "ch8",
+    "number": 8,
+    "name": "Measurement of Time and Motion",
+    "topics": [
+      { "id": "time_measurement", "name": "Measuring Time", "estimatedMinutes": 12 },
+      { "id": "types_of_motion", "name": "Types of Motion", "estimatedMinutes": 15 },
+      { "id": "speed", "name": "Speed and its Calculation", "estimatedMinutes": 15 }
+    ]
+  },
+  {
+    "id": "ch9",
+    "number": 9,
+    "name": "Life Processes in Animals",
+    "topics": [
+      { "id": "nutrition_animals", "name": "Nutrition in Animals", "estimatedMinutes": 15 },
+      { "id": "respiration_animals", "name": "Respiration in Animals", "estimatedMinutes": 12 },
+      { "id": "transportation_animals", "name": "Transportation in Animals", "estimatedMinutes": 12 },
+      { "id": "excretion_animals", "name": "Excretion in Animals", "estimatedMinutes": 10 }
+    ]
+  },
+  {
+    "id": "ch10",
+    "number": 10,
+    "name": "Life Processes in Plants",
+    "topics": [
+      { "id": "nutrition_plants", "name": "Nutrition in Plants", "estimatedMinutes": 15 },
+      { "id": "respiration_plants", "name": "Respiration in Plants", "estimatedMinutes": 12 },
+      { "id": "transportation_plants", "name": "Transportation in Plants", "estimatedMinutes": 12 }
+    ]
+  },
+  {
+    "id": "ch11",
+    "number": 11,
+    "name": "Shadows and Reflections",
+    "topics": [
+      { "id": "formation_shadows", "name": "Formation of Shadows", "estimatedMinutes": 12, "labId": "light_shadows_lab" },
+      { "id": "reflection_light", "name": "Reflection of Light", "estimatedMinutes": 15 },
+      { "id": "mirrors", "name": "Plane and Curved Mirrors", "estimatedMinutes": 12 }
+    ]
+  }
+]

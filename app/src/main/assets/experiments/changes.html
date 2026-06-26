@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Physical or Chemical? · Interactive</title>
+<link rel="stylesheet" href="fonts.css"><!-- bundled offline fonts (no internet needed) -->
+<style>
+  :root{
+    --bg0:#0c100f; --bg1:#101a19; --card:#14211f;
+    --line:rgba(58,210,200,.18); --line-soft:rgba(58,210,200,.10);
+    --txt:#f4ece2; --txt-2:#c4b6a6; --txt-3:#7a8a86;
+    --cyan:#3ad2c8; --amber:#f0a92b; --red:#e0654e;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    font-family:'Hanken Grotesk',sans-serif;color:var(--txt);height:100vh;overflow:hidden;
+    background:
+      radial-gradient(1000px 520px at 50% -12%, rgba(58,210,200,.16) 0%, transparent 60%),
+      radial-gradient(760px 560px at 100% 115%, rgba(31,169,160,.12) 0%, transparent 58%),
+      linear-gradient(180deg,var(--bg1),var(--bg0));
+  }
+  .wrap{height:100%;display:flex;flex-direction:column;gap:14px;padding:20px clamp(16px,3vw,40px)}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.3rem,2.8vw,1.9rem);margin:3px 0 0;line-height:1.05;color:var(--txt)}
+  .lead{color:var(--txt-2);font-size:.92rem;margin:5px 0 0;max-width:780px;line-height:1.4}
+  .lab{flex:1;display:flex;gap:24px;min-height:0}
+  .list{width:330px;flex:none;display:flex;flex-direction:column;gap:6px;background:var(--card);
+    border:1px solid var(--line-soft);border-radius:18px;padding:12px;overflow-y:auto}
+  .list .lbl{font-size:.66rem;font-weight:700;letter-spacing:.18em;color:var(--txt-3);text-transform:uppercase;margin-bottom:2px}
+  .item{border:1px solid var(--line-soft);background:rgba(255,255,255,.03);border-radius:11px;
+    padding:9px 13px;font-size:.9rem;color:var(--txt-2);cursor:pointer;transition:.15s;user-select:none}
+  .item:hover{border-color:var(--line)}
+  .item.on{background:rgba(58,210,200,.16);border-color:rgba(58,210,200,.5);color:var(--cyan);font-weight:600}
+  .verdict{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+  .empty{color:var(--txt-3);font-size:1.02rem}
+  .card{width:100%;border-radius:20px;padding:26px;border:1px solid;display:flex;flex-direction:column;gap:14px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.4rem;margin:0;color:var(--txt)}
+  .tags{display:flex;gap:10px;flex-wrap:wrap}
+  .tag{font-size:.72rem;font-weight:700;letter-spacing:.08em;border-radius:9px;padding:7px 12px;border:1px solid}
+  .why{font-size:1rem;line-height:1.55;color:var(--txt-2)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Virtual Experiment</div>
+      <h1>Physical or Chemical?</h1>
+      <p class="lead">Tap a change to find out whether it is physical or chemical, and whether it can be reversed.</p>
+    </header>
+    <div class="lab">
+      <div class="list" id="list"><div class="lbl">Changes</div></div>
+      <div class="verdict" id="verdict"><div class="empty">Pick a change from the list to classify it.</div></div>
+    </div>
+  </div>
+<script>
+  var CHANGES=[
+    {n:"Melting ice cubes",chem:false,rev:true,why:"Only the state changes (solid → liquid). No new substance is formed, and the water can be refrozen into ice."},
+    {n:"Boiling water",chem:false,rev:true,why:"Water changes from liquid to vapour. No new substance forms, and the vapour can be condensed back into water."},
+    {n:"Folding paper",chem:false,rev:true,why:"Only the shape of the paper changes — you get the same paper back when you unfold it."},
+    {n:"Cutting a piece of paper",chem:false,rev:false,why:"Only the size and shape change; it is still paper. But the pieces cannot be joined back into the original sheet."},
+    {n:"Crushing chalk into powder",chem:false,rev:false,why:"The chalk is still chalk — only its size changes — but you cannot get the chalk piece back from the powder."},
+    {n:"Dissolving sugar in water",chem:false,rev:true,why:"The sugar is still sugar; it can be recovered by evaporating the water. No new substance is formed."},
+    {n:"Making popcorn from corn",chem:false,rev:false,why:"Heat changes the corn's shape and texture but no new substance forms; it cannot return to its original form."},
+    {n:"Rusting of iron",chem:true,rev:false,why:"A new brown substance, iron oxide (rust), is formed. It needs both air and water and cannot be reversed."},
+    {n:"Burning of wood / candle vapour",chem:true,rev:false,why:"New substances are formed along with heat and light — this is combustion, a chemical change."},
+    {n:"Cooking food",chem:true,rev:false,why:"New substances are formed, so cooking is a chemical change that cannot be reversed."},
+    {n:"Curdling of milk",chem:true,rev:false,why:"Milk turns into curd — a new substance — so it is a chemical change and cannot be reversed."},
+    {n:"Ripening of fruits",chem:true,rev:false,why:"New substances form as the fruit ripens (and over-ripens), so it is a chemical change."},
+    {n:"Mixing vinegar and baking soda",chem:true,rev:false,why:"A new gas, carbon dioxide, is formed (it turns lime water milky), so it is a chemical change."}
+  ];
+  var CYAN="#3ad2c8", AMBER="#f0a92b", RED="#e0654e";
+  var list=document.getElementById('list'), verdict=document.getElementById('verdict');
+  CHANGES.forEach(function(c,i){
+    var b=document.createElement('div'); b.className='item'; b.textContent=c.n;
+    b.onclick=function(){ select(i,b); };
+    list.appendChild(b);
+  });
+  function tag(label,color){
+    return '<span class="tag" style="color:'+color+';border-color:'+color+'80;background:'+color+'29">'+label+'</span>';
+  }
+  function select(i,el){
+    var c=CHANGES[i];
+    [].forEach.call(list.querySelectorAll('.item'),function(x){x.classList.remove('on')});
+    el.classList.add('on');
+    var tint = c.chem ? AMBER : CYAN;
+    verdict.innerHTML =
+      '<div class="card" style="border-color:'+tint+'66;background:'+tint+'1a">'+
+        '<h2>'+c.n+'</h2>'+
+        '<div class="tags">'+
+          tag(c.chem?'CHEMICAL CHANGE':'PHYSICAL CHANGE', tint)+
+          tag(c.rev?'CAN BE REVERSED':'CANNOT BE REVERSED', c.rev?CYAN:RED)+
+        '</div>'+
+        '<div class="why">'+c.why+'</div>'+
+      '</div>';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!-- LearnLab — Table 2.1 : clean banded table (refined) -->
+<!-- Offline-hardened for the app: Google-Fonts CDN replaced with the bundled
+     experiments/fonts.css (Hanken Grotesk + Space Mono). Rendered full-bleed in a
+     teach slide via FigureWebView (template "web", figure: "litmus_table"). -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../experiments/fonts.css">
+<style>
+:root{
+  --bg-0:#0c0805; --ink:#f4ede1; --dim:#a2937c; --faint:#6a5c44;
+  --amber:#E6A23C; --amber-soft:#D99A4A;
+  --line:rgba(230,162,60,.11);
+  /* calmer, desaturated result + nature colors */
+  --blue:#7AA6D6; --red:#D87A6E; --acid:#D38A52; --neutral:#a89c80;
+}
+html{font-size:clamp(8px, min(1.05vw, 1.86vh), 17px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;height:100vh;overflow:hidden;font-family:'Hanken Grotesk',sans-serif;color:var(--ink);user-select:none;
+  -webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1000px 560px at 50% -10%,rgba(230,162,60,.05),transparent 60%),#070503}
+
+.screen{position:relative;width:min(97vw,calc(95vh*16/9));aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(168deg,#181009,var(--bg-0));
+  border:1px solid var(--line);border-radius:1.5rem;
+  box-shadow:0 2rem 5rem rgba(0,0,0,.6);
+  display:flex;flex-direction:column;padding:1.7rem 2.1rem 1.5rem}
+
+/* ── title ── */
+.toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.3rem}
+.tt h1{font-family:'Hanken Grotesk';font-weight:800;font-size:1.3rem;margin:0 0 .4rem;letter-spacing:-.2px;line-height:1.15;max-width:36ch}
+.tt h1 b{color:var(--amber)}
+.tt .cap{font-size:.76rem;color:var(--dim);letter-spacing:.2px}
+.replay{display:flex;align-items:center;gap:.5rem;min-height:2.7rem;padding:0 1.3rem;border-radius:.85rem;cursor:pointer;
+  background:transparent;border:1px solid var(--line);color:var(--dim);font-family:'Hanken Grotesk';font-weight:600;font-size:.82rem;
+  transition:border-color .2s,color .2s,transform .14s;flex-shrink:0}
+.replay:active{transform:scale(.96)}
+.replay svg{width:1rem;height:1rem}
+
+/* ── table card ── */
+.tbl-card{flex:1;display:flex;flex-direction:column;min-height:0}
+
+.cols{display:grid;grid-template-columns:3.6rem 1fr 11rem 11rem;gap:1rem;align-items:center}
+
+/* header */
+.thead{flex-shrink:0;padding:0 1.1rem .75rem;margin-bottom:.6rem;border-bottom:1px solid var(--line)}
+.thead .h{font-size:.68rem;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--amber)}
+.thead .h.c{text-align:center}
+
+/* body */
+.tbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;
+  padding:.25rem .4rem .4rem;scrollbar-width:thin;scrollbar-color:rgba(230,162,60,.25) transparent}
+.tbody::-webkit-scrollbar{width:.4rem}.tbody::-webkit-scrollbar-thumb{background:rgba(230,162,60,.25);border-radius:2rem}
+
+/* ── band row ── */
+.band{border-radius:.9rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.045);
+  padding:.65rem .85rem;cursor:pointer;
+  transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .25s,border-color .25s,background .25s}
+.band:active{transform:scale(.992)}
+.band.sel{background:rgba(230,162,60,.07);border-color:rgba(230,162,60,.32);
+  box-shadow:0 .5rem 1.5rem rgba(0,0,0,.35)}
+
+.sno{font-family:'Space Mono';font-weight:700;font-size:.78rem;color:var(--faint);text-align:center}
+.band.sel .sno{color:var(--amber)}
+.name{font-size:.92rem;font-weight:600;letter-spacing:-.1px}
+.name em{font-style:italic;color:var(--dim)}
+.rescell{display:flex;justify-content:center}
+
+/* ── pill chips (calm) ── */
+.chip{display:inline-flex;align-items:center;gap:.45rem;padding:.32rem .85rem;border-radius:2rem;
+  font-size:.77rem;font-weight:600;letter-spacing:.2px;white-space:nowrap}
+.chip .cd{width:.5rem;height:.5rem;border-radius:50%}
+.chip.blue{background:rgba(122,166,214,.13);color:var(--blue)} .chip.blue .cd{background:var(--blue)}
+.chip.red{background:rgba(216,122,110,.13);color:var(--red)} .chip.red .cd{background:var(--red)}
+.chip.acid{background:rgba(211,138,82,.14);color:var(--acid);font-weight:700}
+.chip.base{background:rgba(122,166,214,.13);color:var(--blue);font-weight:700}
+.chip.neutral{background:rgba(168,156,128,.13);color:var(--neutral);font-weight:700}
+
+/* dashed placeholder */
+.ph{display:inline-flex;align-items:center;justify-content:center;min-width:5rem;padding:.32rem .8rem;border-radius:2rem;
+  border:1.5px dashed rgba(230,162,60,.25);color:var(--faint);font-size:.74rem;font-weight:600;letter-spacing:.4px}
+
+/* footer */
+.hint{display:flex;align-items:center;gap:.6rem;margin-top:.9rem;font-size:.74rem;color:var(--faint)}
+.hint .k{display:inline-flex;align-items:center;gap:.4rem;padding:.22rem .65rem;border:1px solid var(--line);border-radius:2rem}
+.hint .k .sw{width:.55rem;height:.55rem;border-radius:50%}
+</style>
+
+<div class="screen">
+  <div class="toprow">
+    <div class="tt">
+      <h1>Table 2.1: Testing the nature of samples with <b>blue and red litmus</b> papers</h1>
+      <div class="cap">Class 7 Science · Chapter 2 · Acidic, Basic &amp; Neutral</div>
+    </div>
+    <button class="replay" id="replay">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg>
+      Replay
+    </button>
+  </div>
+
+  <div class="tbl-card">
+    <div class="thead">
+      <div class="cols">
+        <div class="h c">S.No.</div>
+        <div class="h">Name of the sample</div>
+        <div class="h c">Colour of blue litmus paper after putting a drop of sample</div>
+        <div class="h c">Colour of red litmus paper after putting a drop of sample</div>
+      </div>
+    </div>
+    <div class="tbody" id="tbody"></div>
+  </div>
+
+  <div class="hint">
+    <span>Each sample was tested with both blue and red litmus paper. Tap a row to highlight it.</span>
+  </div>
+</div>
+
+<script>
+const rows=[
+  {name:'Lemon juice',            blue:'Red', red:'Red',  nat:'acid'},
+  {name:'Soap solution',          blue:'Blue',red:'Blue', nat:'base'},
+  {name:'<em>Amla</em> juice',    blue:'Red', red:'Red',  nat:'acid'},
+  {name:'Tamarind water',         blue:'Red', red:'Red',  nat:'acid'},
+  {name:'Vinegar',                blue:'Red', red:'Red',  nat:'acid'},
+  {name:'Baking soda solution',   blue:'Blue',red:'Blue', nat:'base'},
+  {name:'Lime water',             blue:'Blue',red:'Blue', nat:'base'},
+  {name:'Tap water',              blue:'Blue',red:'Red',  nat:'neutral'},
+  {name:'Washing powder solution',blue:'Blue',red:'Blue', nat:'base'},
+  {name:'Sugar solution',         blue:'Blue',red:'Red',  nat:'neutral'},
+  {name:'Salt solution',          blue:'Blue',red:'Red',  nat:'neutral'},
+  {name:'Any other',              blue:null,  red:null,   nat:null},
+];
+const litClass=v=>v==='Blue'?'blue':'red';
+let selected=0;
+const tbody=document.getElementById('tbody');
+
+const litChip=v=> v ? `<span class="chip ${litClass(v)}"><span class="cd"></span>${v}</span>` : `<span class="ph">— —</span>`;
+
+function build(){
+  tbody.innerHTML='';
+  rows.forEach((r,i)=>{
+    const band=document.createElement('div');
+    band.className='band'+(i===selected?' sel':'');
+    band.innerHTML=`<div class="cols">
+      <div class="sno">${String(i+1).padStart(2,'0')}</div>
+      <div class="name">${r.name}</div>
+      <div class="rescell">${litChip(r.blue)}</div>
+      <div class="rescell">${litChip(r.red)}</div>
+    </div>`;
+    band.addEventListener('click',()=>{selected=i;build();});
+    tbody.appendChild(band);
+  });
+}
+document.getElementById('replay').addEventListener('click',build);
+build();
+</script>

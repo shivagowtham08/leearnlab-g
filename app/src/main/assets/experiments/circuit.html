@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Build the Circuit · Virtual Experiment</title>
+<link rel="stylesheet" href="fonts.css"><!-- bundled offline fonts (no internet needed) -->
+<style>
+  :root{
+    --bg-0:#0c0805; --bg-1:#181009;
+    --card:rgba(34,25,13,.7); --card-2:rgba(38,28,15,.62);
+    --ink:#f4ede1; --dim:#a2937c; --faint:#6a5c44;
+    --line:rgba(230,162,60,.11); --line-2:rgba(230,162,60,.2);
+    --amber:#E6A23C; --amber-2:#ffc24d; --amber-deep:#b9781a; --amber-ink:#2a1c06;
+    --glow:#F2C14E; --wire:#9a8a70; --off:#8FA0B8; --green:#9DBB7A;
+  }
+  html{font-size:clamp(8px, min(1.05vw, 1.86vh), 17px)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  body{margin:0;height:100vh;overflow:hidden;font-family:'Hanken Grotesk',sans-serif;color:var(--ink);user-select:none;
+    -webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(1000px 560px at 50% -10%,rgba(230,162,60,.06),transparent 60%),#070503}
+
+  .screen{position:relative;width:min(97vw,calc(95vh*16/9));aspect-ratio:16/9;overflow:hidden;
+    background:linear-gradient(168deg,var(--bg-1),var(--bg-0));
+    border:1px solid var(--line);border-radius:1.5rem;box-shadow:0 2rem 5rem rgba(0,0,0,.6);
+    display:flex;flex-direction:column;padding:1.3rem 1.7rem 1.2rem}
+
+  /* header */
+  .toprow{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem;flex-shrink:0}
+  .back{flex:none;font-weight:700;font-size:1.05rem;line-height:1;cursor:pointer;border:1px solid var(--line-2);
+    background:var(--card);color:var(--ink);padding:.55rem .85rem;border-radius:.8rem;transition:transform .14s}
+  .back:active{transform:scale(.94)}
+  .tt{flex:1;min-width:0}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:1.4rem;margin:.1rem 0 0;line-height:1.05;letter-spacing:-.012em}
+  h1 em{font-style:italic;color:var(--amber-2)}
+  .hbtns{display:flex;gap:.6rem;align-items:center}
+  .prog{display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);border-radius:2rem;padding:.4rem .9rem;background:var(--card-2)}
+  .prog .lbl{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .prog .lbl b{color:var(--amber-2)}
+  .dots{display:flex;gap:.35rem}
+  .dot{width:.55rem;height:.55rem;border-radius:50%;background:rgba(230,162,60,.18);transition:.3s}
+  .dot.on{background:var(--amber);box-shadow:0 0 .6rem rgba(230,162,60,.7)}
+  .ghost{display:flex;align-items:center;gap:.4rem;min-height:2.4rem;padding:0 1rem;border-radius:.8rem;cursor:pointer;
+    background:transparent;border:1px solid var(--line);color:var(--dim);font-family:inherit;font-weight:600;font-size:.78rem;transition:.18s}
+  .ghost:active{transform:scale(.96)}
+  .ghost svg{width:.9rem;height:.9rem}
+
+  /* body: stage + side panel */
+  .body{flex:1;display:grid;grid-template-columns:1.5fr 1fr;gap:1.2rem;min-height:0}
+  .stage{position:relative;border:1px solid var(--line);border-radius:1.2rem;background:rgba(0,0,0,.22);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
+  .stage svg{width:100%;height:100%}
+  .statebadge{position:absolute;left:1rem;top:1rem;font-family:'Space Mono',monospace;font-size:.66rem;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;padding:.35rem .8rem;border-radius:2rem;border:1px solid var(--line-2);background:rgba(0,0,0,.35)}
+
+  .panel{display:flex;flex-direction:column;gap:.7rem;min-height:0}
+  .ctrls{display:flex;flex-direction:column;gap:.55rem}
+  .seg{display:flex;flex-direction:column;gap:.3rem}
+  .seg .slbl{font-family:'Space Mono',monospace;font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .row{display:flex;gap:.5rem}
+  .btn{flex:1;cursor:pointer;border-radius:.8rem;font-family:inherit;font-weight:700;font-size:.85rem;padding:.6rem .5rem;text-align:center;
+    border:1px solid var(--line-2);background:var(--card);color:var(--dim);transition:.16s}
+  .btn:active{transform:scale(.97)}
+  .btn.sel{border-color:transparent;color:var(--amber-ink);background:linear-gradient(135deg,var(--amber-2),var(--amber-deep));box-shadow:0 .5rem 1.2rem -.5rem rgba(240,169,43,.6)}
+  .btn.wide{flex:none;width:100%}
+  .btn[disabled]{opacity:.32;pointer-events:none}
+
+  .swbtn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;cursor:pointer;border-radius:.9rem;
+    font-family:inherit;font-weight:800;font-size:1rem;padding:.8rem;border:1px solid var(--line-2);background:var(--card);color:var(--ink);transition:.18s}
+  .swbtn:active{transform:scale(.98)}
+  .swbtn.on{border-color:transparent;color:var(--amber-ink);background:linear-gradient(135deg,var(--glow),var(--amber-deep));box-shadow:0 .6rem 1.4rem -.5rem rgba(242,193,78,.7)}
+  .swbtn .ic{width:1.1rem;height:1.1rem}
+
+  .result{border:1px solid var(--line);border-radius:.9rem;padding:.7rem .9rem;background:var(--card-2);transition:.2s}
+  .result .t{font-size:.95rem;font-weight:800;line-height:1.2}
+  .result .d{font-size:.8rem;color:var(--dim);line-height:1.4;margin-top:.25rem}
+
+  .quests{margin-top:auto;border-top:1px solid var(--line);padding-top:.6rem;display:flex;flex-direction:column;gap:.4rem}
+  .quests .qh{font-family:'Space Mono',monospace;font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .q{display:flex;align-items:center;gap:.55rem;font-size:.82rem;color:var(--dim)}
+  .q .ck{flex:none;width:1.1rem;height:1.1rem;border-radius:50%;border:1.5px solid var(--faint);display:grid;place-items:center;font-size:.7rem;color:transparent;transition:.2s}
+  .q.done{color:var(--ink)}
+  .q.done .ck{border-color:var(--green);background:rgba(157,187,122,.18);color:var(--green)}
+
+  /* intro overlay */
+  .intro{position:absolute;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;
+    background:rgba(7,5,3,.94);transition:opacity .4s}
+  .intro.hide{opacity:0;pointer-events:none}
+  .intro-card{position:relative;width:min(54rem,94%);max-height:94%;overflow:hidden;display:flex;flex-direction:column;
+    border-radius:1.4rem;padding:1.5rem 1.8rem 1.4rem;background:linear-gradient(168deg,#1d1309,#100a05);border:1px solid var(--line-2);box-shadow:0 2rem 5rem rgba(0,0,0,.75)}
+  .intro-card::before{content:"";position:absolute;left:1.9rem;top:-.55rem;width:6rem;height:1.2rem;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--amber-deep));opacity:.85}
+  .intro-eyebrow{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+  .intro-card h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.7rem;margin:.25rem 0 .4rem;letter-spacing:-.012em}
+  .intro-card h2 span{font-style:italic;color:var(--amber-2)}
+  .intro-aim{color:var(--dim);font-size:.88rem;line-height:1.5;margin:0 0 .9rem}
+  .intro-aim b{color:var(--ink)}
+  .steps{border:1px solid var(--line);border-radius:1rem;background:rgba(230,162,60,.05);padding:.9rem 1.1rem;overflow-y:auto;min-height:0}
+  .steps .xlbl{font-family:'Space Mono',monospace;font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem}
+  .steps ol{margin:0;padding-left:1.1rem;color:var(--dim);font-size:.84rem;line-height:1.7}
+  .steps ol b{color:var(--amber-2);font-weight:600}
+  .intro-actions{display:flex;gap:.8rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);flex-shrink:0}
+  .pbtn{cursor:pointer;border-radius:.9rem;font-family:inherit;font-weight:700;font-size:.88rem;padding:.7rem 1.5rem;transition:transform .14s;border:1px solid var(--line-2);background:transparent;color:var(--dim)}
+  .pbtn:active{transform:scale(.96)}
+  .pbtn.primary{border:none;color:var(--amber-ink);background:linear-gradient(135deg,var(--amber-2),var(--amber-deep));box-shadow:0 .7rem 1.6rem -.6rem rgba(240,169,43,.65)}
+
+  /* celebration */
+  .fin{position:absolute;left:50%;bottom:1.1rem;transform:translate(-50%,140%);z-index:90;display:flex;align-items:center;gap:.9rem;
+    background:linear-gradient(135deg,rgba(157,187,122,.16),rgba(110,138,80,.12));border:1px solid rgba(157,187,122,.4);
+    border-radius:1.1rem;padding:.8rem 1.3rem;box-shadow:0 1.2rem 3rem rgba(0,0,0,.55);transition:transform .5s cubic-bezier(.2,.9,.3,1.2);max-width:80%}
+  .fin.show{transform:translate(-50%,0)}
+  .fin .star{font-size:1.4rem}
+  .fin .ft b{display:block;color:#c4dba4;font-size:.95rem;margin-bottom:.1rem}
+  .fin .ft span{color:var(--dim);font-size:.78rem;line-height:1.3}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="toprow">
+    <button class="back" onclick="window.LearnLab&&LearnLab.exit()" title="Back to lesson">&#8592;</button>
+    <div class="tt">
+      <div class="eyebrow">Virtual Experiment · Activities 3.6, 3.7 &amp; 3.9</div>
+      <h1>Build the <em>Circuit</em></h1>
+    </div>
+    <div class="hbtns">
+      <div class="prog"><span class="lbl"><b id="pcount">0</b>/3 discovered</span><span class="dots" id="pdots"></span></div>
+      <button class="ghost" id="howbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>How to play</button>
+      <button class="ghost" id="resetbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg>Reset</button>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="stage">
+      <div class="statebadge" id="badge">Circuit open</div>
+      <svg viewBox="0 0 520 380" id="svg">
+        <defs>
+          <radialGradient id="bglow"><stop offset="0%" stop-color="#F2C14E" stop-opacity=".55"/><stop offset="100%" stop-color="#F2C14E" stop-opacity="0"/></radialGradient>
+          <path id="flow" d="M90 300 L90 80 L430 80 L430 300 Z"/>
+        </defs>
+
+        <!-- wires (rectangular loop with gaps for lamp, switch, battery) -->
+        <g stroke="#9a8a70" stroke-width="4.5" fill="none" stroke-linecap="round">
+          <path d="M90 300 L90 80 L216 80"/>          <!-- bottom-left up, to lamp left -->
+          <path d="M304 80 L430 80 L430 158"/>        <!-- lamp right to top-right to switch top -->
+          <path d="M430 222 L430 300 L304 300"/>      <!-- switch bottom to battery right -->
+          <path d="M216 300 L90 300"/>                <!-- battery left to bottom-left -->
+        </g>
+
+        <!-- animated current dots -->
+        <g id="current" style="display:none">
+          <circle r="4.5" fill="#F2C14E"><animateMotion dur="2.6s" repeatCount="indefinite" rotate="0"><mpath href="#flow"/></animateMotion></circle>
+          <circle r="4.5" fill="#F2C14E"><animateMotion dur="2.6s" begin="0.43s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+          <circle r="4.5" fill="#F2C14E"><animateMotion dur="2.6s" begin="0.86s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+          <circle r="4.5" fill="#F2C14E"><animateMotion dur="2.6s" begin="1.29s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+          <circle r="4.5" fill="#F2C14E"><animateMotion dur="2.6s" begin="1.72s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+          <circle r="4.5" fill="#F2C14E"><animateMotion dur="2.6s" begin="2.15s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+        </g>
+
+        <!-- ===== LAMP (top centre, on the wire at y=80) ===== -->
+        <g id="lamp">
+          <!-- incandescent -->
+          <g id="incLamp">
+            <circle cx="260" cy="52" r="26" fill="url(#bglow)" id="incGlow" opacity="0"/>
+            <line x1="236" y1="80" x2="246" y2="66" stroke="#9a8a70" stroke-width="4"/>
+            <line x1="284" y1="80" x2="274" y2="66" stroke="#9a8a70" stroke-width="4"/>
+            <circle id="incBulb" cx="260" cy="52" r="22" fill="#2a2519" stroke="#9a8a70" stroke-width="2.5"/>
+            <path id="incFil" d="M250 60 Q256 44 260 54 Q264 64 270 48" fill="none" stroke="#6a5c44" stroke-width="2.4"/>
+          </g>
+          <!-- LED -->
+          <g id="ledLamp" style="display:none">
+            <circle cx="260" cy="50" r="26" fill="url(#bglow)" id="ledGlow" opacity="0"/>
+            <line x1="244" y1="80" x2="244" y2="62" stroke="#9a8a70" stroke-width="4"/>     <!-- long leg (left) -->
+            <line x1="276" y1="80" x2="276" y2="70" stroke="#9a8a70" stroke-width="4"/>     <!-- short leg (right) -->
+            <path id="ledBody" d="M240 62 a20 20 0 0 1 40 0 v8 h-40 z" fill="#2a2519" stroke="#9a8a70" stroke-width="2.5"/>
+            <text id="ledPlus" x="234" y="58" fill="#9a8a70" font-size="13" font-family="monospace" font-weight="700">+</text>
+            <text id="ledMinus" x="282" y="58" fill="#9a8a70" font-size="13" font-family="monospace" font-weight="700">-</text>
+          </g>
+        </g>
+
+        <!-- ===== SWITCH (right edge, gap 158-222) ===== -->
+        <g id="switch">
+          <circle cx="430" cy="158" r="6" fill="#9a8a70"/>
+          <circle cx="430" cy="222" r="6" fill="#9a8a70"/>
+          <line id="lever" x1="430" y1="158" x2="486" y2="126" stroke="#9a8a70" stroke-width="6" stroke-linecap="round"/>
+        </g>
+
+        <!-- ===== BATTERY (bottom centre, gap 216-304) ===== -->
+        <g id="battery" stroke="#9a8a70" stroke-linecap="round">
+          <line x1="226" y1="288" x2="226" y2="312" stroke-width="3.5"/>   <!-- + long plate (left) -->
+          <line x1="244" y1="294" x2="244" y2="306" stroke-width="9"/>     <!-- - short plate -->
+          <line x1="276" y1="288" x2="276" y2="312" stroke-width="3.5"/>   <!-- + long plate -->
+          <line x1="294" y1="294" x2="294" y2="306" stroke-width="9"/>     <!-- - short plate -->
+          <line x1="216" y1="300" x2="226" y2="300" stroke-width="4.5"/>
+          <line x1="244" y1="300" x2="276" y2="300" stroke-width="4.5"/>
+          <line x1="294" y1="300" x2="304" y2="300" stroke-width="4.5"/>
+          <text x="206" y="293" fill="#9a8a70" font-size="13" font-family="monospace" font-weight="700" stroke="none">+</text>
+          <text x="308" y="293" fill="#9a8a70" font-size="13" font-family="monospace" font-weight="700" stroke="none">&#8722;</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="panel">
+      <button class="swbtn" id="swbtn">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg>
+        <span id="swlbl">Switch OFF — tap to close</span>
+      </button>
+
+      <div class="ctrls">
+        <div class="seg">
+          <div class="slbl">Lamp in the circuit</div>
+          <div class="row">
+            <button class="btn sel" id="lampInc">Incandescent</button>
+            <button class="btn" id="lampLed">LED</button>
+          </div>
+        </div>
+        <div class="seg" id="incActions">
+          <div class="slbl">Try a fault</div>
+          <button class="btn wide" id="fuseBtn">Break the filament (fuse the lamp)</button>
+        </div>
+        <div class="seg" id="ledActions" style="display:none">
+          <div class="slbl">LED orientation</div>
+          <button class="btn wide" id="flipBtn">Reverse the LED in the circuit</button>
+        </div>
+      </div>
+
+      <div class="result" id="result"></div>
+
+      <div class="quests">
+        <div class="qh">Discover all three</div>
+        <div class="q" id="q1"><span class="ck">&#10003;</span>Close the switch to light the lamp</div>
+        <div class="q" id="q2"><span class="ck">&#10003;</span>A fused lamp will not glow</div>
+        <div class="q" id="q3"><span class="ck">&#10003;</span>An LED glows in one direction only</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- intro -->
+  <div class="intro" id="intro">
+    <div class="intro-card">
+      <div class="intro-eyebrow">Virtual Experiment · Read before you begin</div>
+      <h2>Build the <span>Circuit</span></h2>
+      <p class="intro-aim"><b>Aim:</b> connect a cell, a lamp and a switch into a complete path, and find out exactly when the lamp glows — just like Activities 3.6, 3.7 and 3.9 in your textbook, but on screen.</p>
+      <div class="steps">
+        <div class="xlbl">What to try</div>
+        <ol>
+          <li>Tap the big <b>Switch</b> button to close the circuit — watch the current flow and the lamp glow.</li>
+          <li>With the incandescent lamp, <b>break the filament</b> and see why a “fused” lamp stays dark.</li>
+          <li>Switch the lamp to an <b>LED</b>, then <b>reverse it</b> — an LED lets current pass in one direction only.</li>
+        </ol>
+      </div>
+      <div class="intro-actions">
+        <button class="pbtn primary" id="startbtn">Start the experiment &rarr;</button>
+        <button class="pbtn" id="introBack">Back to lesson</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- celebration -->
+  <div class="fin" id="fin">
+    <div class="star">&#9889;</div>
+    <div class="ft">
+      <b>Brilliant — you found all three!</b>
+      <span>A lamp glows only when current flows through a complete circuit — and an LED only one way round.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+var state={on:false, type:'inc', fused:false, flipped:false};
+var found={q1:false,q2:false,q3:false}, ledSeenGlow=false, ledSeenDark=false;
+
+var $=function(id){return document.getElementById(id);};
+var current=$('current'), badge=$('badge'), result=$('result'),
+    incLamp=$('incLamp'), ledLamp=$('ledLamp'),
+    incBulb=$('incBulb'), incFil=$('incFil'), incGlow=$('incGlow'),
+    ledBody=$('ledBody'), ledGlow=$('ledGlow'), ledPlus=$('ledPlus'), ledMinus=$('ledMinus'),
+    lever=$('lever');
+
+function glows(){
+  if(!state.on) return false;
+  return state.type==='inc' ? !state.fused : !state.flipped;
+}
+function render(){
+  var g=glows();
+  // switch lever
+  lever.setAttribute('x2', state.on?'430':'486');
+  lever.setAttribute('y2', state.on?'222':'126');
+  lever.setAttribute('stroke', state.on?'#F2C14E':'#9a8a70');
+  // current
+  current.style.display = g ? '' : 'none';
+  // lamp visuals
+  incLamp.style.display = state.type==='inc' ? '' : 'none';
+  ledLamp.style.display = state.type==='led' ? '' : 'none';
+  if(state.type==='inc'){
+    incBulb.setAttribute('fill', g?'#F2C14E':'#2a2519');
+    incBulb.setAttribute('stroke', g?'#F2C14E':'#9a8a70');
+    incFil.setAttribute('stroke', g?'#8a5a00':(state.fused?'#c25a4a':'#6a5c44'));
+    // fused: draw a broken filament
+    incFil.setAttribute('d', state.fused
+      ? 'M250 60 Q255 46 259 56 M261 52 Q265 64 270 48'   // gap in the middle
+      : 'M250 60 Q256 44 260 54 Q264 64 270 48');
+    incGlow.setAttribute('opacity', g?'1':'0');
+  } else {
+    ledBody.setAttribute('fill', g?'#F2C14E':'#2a2519');
+    ledBody.setAttribute('stroke', g?'#F2C14E':'#9a8a70');
+    ledGlow.setAttribute('opacity', g?'1':'0');
+    // + sign sits on the long-leg (left) when normal, swaps when flipped
+    ledPlus.setAttribute('x', state.flipped?'282':'234');
+    ledMinus.setAttribute('x', state.flipped?'234':'282');
+  }
+  // badge
+  badge.textContent = !state.on ? 'Circuit open' : (g?'Circuit closed · lamp glowing':'Circuit closed · lamp off');
+  badge.style.color = g?'#F2C14E':(state.on?'#8FA0B8':'#a2937c');
+  badge.style.borderColor = g?'rgba(242,193,78,.45)':'rgba(230,162,60,.2)';
+  // switch button
+  var sw=$('swbtn'), swlbl=$('swlbl');
+  sw.classList.toggle('on', state.on);
+  swlbl.textContent = state.on ? 'Switch ON — tap to open' : 'Switch OFF — tap to close';
+  // result text
+  var t,d,col;
+  if(!state.on){ col='#a2937c'; t='Circuit is open'; d='There is a gap at the switch, so current cannot flow. Tap the switch to close the circuit.'; }
+  else if(g){ col='#F2C14E';
+    t = state.type==='inc' ? 'The lamp glows!' : 'The LED glows!';
+    d = state.type==='inc'
+      ? 'The switch closes the gap, completing the path. Current flows from the cell’s + terminal to the − terminal through the filament, which gets hot and glows.'
+      : 'The LED’s + terminal (longer leg) is connected to the battery’s + terminal, so current passes through and it lights up.'; }
+  else {
+    if(state.type==='inc'){ col='#c25a4a'; t='The lamp is “fused”'; d='The filament is broken, so even with the circuit closed the current cannot pass. A fused lamp does not glow — replace it to light up again.'; }
+    else { col='#8FA0B8'; t='The LED stays dark'; d='The LED is reversed — its + terminal is joined to the battery’s − terminal. Current passes through an LED in one direction only, so it does not glow. Reverse it back.'; }
+  }
+  result.style.borderColor=col+'55';
+  result.innerHTML='<div class="t" style="color:'+col+'">'+t+'</div><div class="d">'+d+'</div>';
+
+  // discoveries
+  if(g) found.q1=true;
+  if(state.type==='inc' && state.fused && state.on) found.q2=true;
+  if(state.type==='led' && state.on){ if(state.flipped) ledSeenDark=true; else ledSeenGlow=true; }
+  if(ledSeenDark && ledSeenGlow) found.q3=true;
+  renderQuests();
+}
+function renderQuests(){
+  ['q1','q2','q3'].forEach(function(k){ $(k).classList.toggle('done',found[k]); });
+  var n=(found.q1?1:0)+(found.q2?1:0)+(found.q3?1:0);
+  $('pcount').textContent=n;
+  var dd=$('pdots'); dd.innerHTML='';
+  for(var i=0;i<3;i++){var s=document.createElement('span');s.className='dot'+(i<n?' on':'');dd.appendChild(s);}
+  $('fin').classList.toggle('show', n===3);
+}
+
+$('swbtn').onclick=function(){ state.on=!state.on; render(); };
+$('lampInc').onclick=function(){ state.type='inc'; this.classList.add('sel'); $('lampLed').classList.remove('sel');
+  $('incActions').style.display=''; $('ledActions').style.display='none'; render(); };
+$('lampLed').onclick=function(){ state.type='led'; this.classList.add('sel'); $('lampInc').classList.remove('sel');
+  $('incActions').style.display='none'; $('ledActions').style.display=''; render(); };
+$('fuseBtn').onclick=function(){ state.fused=!state.fused; this.classList.toggle('sel',state.fused);
+  this.textContent=state.fused?'Repair the filament':'Break the filament (fuse the lamp)'; render(); };
+$('flipBtn').onclick=function(){ state.flipped=!state.flipped; this.classList.toggle('sel',state.flipped);
+  this.textContent=state.flipped?'Put the LED back the right way':'Reverse the LED in the circuit'; render(); };
+
+$('resetbtn').onclick=function(){
+  state={on:false,type:'inc',fused:false,flipped:false};
+  found={q1:false,q2:false,q3:false}; ledSeenGlow=false; ledSeenDark=false;
+  $('lampInc').classList.add('sel'); $('lampLed').classList.remove('sel');
+  $('incActions').style.display=''; $('ledActions').style.display='none';
+  $('fuseBtn').classList.remove('sel'); $('fuseBtn').textContent='Break the filament (fuse the lamp)';
+  $('flipBtn').classList.remove('sel'); $('flipBtn').textContent='Reverse the LED in the circuit';
+  render();
+};
+var helpMode=false;
+function hideIntro(){ var i=$('intro'); i.classList.add('hide'); setTimeout(function(){ if(i.classList.contains('hide')) i.style.display='none'; },450); }
+$('howbtn').onclick=function(){ helpMode=true; $('startbtn').textContent='Got it!'; $('introBack').textContent='Close'; var i=$('intro'); i.style.display=''; i.classList.remove('hide'); };
+$('startbtn').onclick=function(){ hideIntro(); };
+$('introBack').onclick=function(){ if(helpMode){ helpMode=false; hideIntro(); } else { window.LearnLab&&LearnLab.exit(); } };
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "classId": "7",
+  "subject": "science",
+  "chapter": "The World of Metals and Non-metals",
+  "topic": "Malleability",
+  "topicId": "ch4_malleability",
+  "slides": [
+    {
+      "template": "introduce",
+      "heading": "A Visit to the Ironsmiths",
+      "body": "Yashwant and Anandi live in a village in Rajasthan. Their school has assigned them a project to learn about craftspersons who work with metals. They decide to visit the local ironsmiths who practise this craft. Yashwant and Anandi request their grandfather to accompany them (Fig. 4.1). They are curious to learn how these ironsmiths make different items of daily use. They interact with an elderly craftsperson, Sudarshan uncle.\n\nYashwant: Which items do you generally make?\nSudarshan: Generally, we make items of daily use, such as flat pans (tawas), buckets (baltis), tongs (chimtas), and farming tools like spades (phawras), axes (kulhadis), trowels (khurpis), and rakes (jeles).\nAnandi: What materials are they made of?",
+      "imageCaption": "Fig. 4.1: Ironsmith making various items"
+    },
+    {
+      "template": "introduce",
+      "heading": "Beating Iron into Shape",
+      "body": "Sudarshan: We use iron metal to make these items. We also use wood to prepare handles wherever required. Additionally, we use coal in our furnaces to heat the iron.\n\nSudarshan is heating an iron block in the furnace. It has become red hot. He starts beating it hard with a hammer.\nAnandi is amazed and asks, \"Why are you beating it?\"\nSudarshan: I am beating it to shape it into an axe.\nAnandi: Wow, a piece of iron can be beaten into a flat shape! Can we do this with other metals as well?\n\nYou may also have many such questions — let us explore what else we can do with metals."
+    },
+    {
+      "template": "introduce",
+      "heading": "4.1.1 Malleability — Activity 4.1",
+      "body": "Activity 4.1: Let us explore — (Caution: conduct this activity under the supervision of your teacher or an adult.) Collect some waste pieces of copper and aluminium, an iron nail, a piece of coal, a pea-sized lump of sulfur (gandhak), and a block of wood. Recall the chapter 'Materials Around Us' in the Grade 6 Science textbook Curiosity and observe the appearances of these items. Are they hard or soft? Also, note whether they are lustrous and record your observations in Table 4.1. Now, place each of these items one by one on any hard surface and beat them with a hammer (Fig. 4.2). What do you think will happen? Do the objects become slightly flattened or do they break into pieces? Record your observations in Table 4.1.",
+      "imageCaption": "Fig. 4.2: Beating an iron nail with a hammer"
+    },
+    {
+      "template": "fill_table",
+      "heading": "Table 4.1: Appearance, hardness, and effect of hammering on different objects or materials",
+      "rows": []
+    },
+    {
+      "template": "introduce",
+      "heading": "Lustrous and Hard — Metals",
+      "body": "Analyse Table 4.1. Identify the objects that are lustrous in appearance and hard. You might have observed that objects made from copper, aluminium, and iron are lustrous in appearance and are hard. Lustre shown by metals is known as metallic lustre. Materials like copper, aluminium, and iron are known as metals, whereas, coal, sulfur, and wood are non-lustrous and not as hard as metals.\n\nAre all metals hard and solid? Not really; some metals like sodium and potassium are so soft that they can be cut with a knife. There is one metal, mercury, that is found in a liquid state at room temperature, which you might have seen in thermometers. Recall the chapter 'Temperature and its Measurement' from the Grade 6 Science textbook Curiosity.",
+      "imageCaption": "Table 4.1: Appearance, hardness, and effect of hammering on different objects or materials"
+    },
+    {
+      "template": "introduce",
+      "heading": "Malleability",
+      "body": "Which objects did you find become flat on beating with a hammer? You must have observed that objects such as a piece of copper, an iron nail, and a piece of aluminium become flat when beaten; whereas other objects or materials behave differently. This property by which materials can be beaten into thin sheets is called malleability. Most metals possess this property. Can you give some examples of metal sheets? You might have seen thin silver foil on some sweets and aluminium foil used for wrapping food items. These are formed due to their malleability. Gold and silver are the most malleable metals.\n\nA piece of coal or a lump of sulfur does not show this behaviour. They break into pieces and are said to be brittle. On the other hand, wood neither gets flattened into a sheet nor breaks into pieces. Therefore, wood is neither malleable nor brittle."
+    },
+    {
+      "template": "introduce",
+      "heading": "Holistic Lens: Iron and the Progress of India",
+      "body": "The impact of iron on the progress of civilisation of India — In the Grade 6 Social Science textbook Exploring Society India and Beyond, you learnt about the Harappans. They knew how to use metals like copper and gold. They used these metals to make various objects, from utensils to jewellery. However, you would hardly find any evidence of the Harappans using a very prominent metal iron, which you see a lot around you today. This is because it took a long time before iron was used in day-to-day activities.\n\nHowever, once the use of iron gained prominence in the times that followed, it contributed significantly to the progress of civilisation in India. For instance, due to its strength, agricultural tools like ploughs made from iron were much superior to those used previously.\n\nWhat could be the potential reason that it is generally considered that copper was discovered earlier as compared to iron?"
+    }
+  ]
+}
